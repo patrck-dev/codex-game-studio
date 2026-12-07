@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Índice dos projetos de jogos em desenvolvimento do Codex Game Studio.">
+  <title>Codex Game Studio — Índice de projetos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f1;
+      --paper: #fffefa;
+      --ink: #20211f;
+      --muted: #666961;
+      --line: #dedfd7;
+      --accent: #b84d28;
+      --dark: #191b1b;
+      --radius: 18px;
+      --max-width: 1120px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; min-height: 100vh; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .container { width: min(var(--max-width), calc(100% - 96px)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 15px; font-weight: 750; letter-spacing: -.035em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; background: var(--ink); border-radius: 9px; color: #fffefa; }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .header-label { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .header-label::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+    main { flex: 1; padding-block: 82px 100px; }
+    .intro { max-width: 740px; margin-bottom: 64px; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .16em; }
+    .eyebrow::before { content: ''; width: 19px; height: 2px; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(48px, 7.8vw, 92px); line-height: .99; letter-spacing: -.075em; font-weight: 750; }
+    .intro p:last-child { max-width: 560px; margin: 24px 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 18px); line-height: 1.7; }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+    .section-heading h2 { margin: 0; font-size: 18px; letter-spacing: -.035em; }
+    .section-heading span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .project-grid { display: grid; gap: 20px; }
+    .project-card { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); text-decoration: none; min-height: 350px; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .project-card:hover { border-color: #b5b8ae; box-shadow: 0 12px 38px #25271c0c; transform: translateY(-3px); }
+    .project-content { padding: 35px 38px 34px; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .project-meta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; width: 100%; justify-content: space-between; }
+    .project-number { color: var(--muted); font: 600 11px/1.4 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: .08em; }
+    .status { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 650; color: #7e482f; background: #f5e8dc; padding: 7px 10px; border-radius: 5px; }
+    .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #b75b33; }
+    .project-content h3 { margin: 31px 0 8px; font-size: clamp(35px, 4.8vw, 53px); font-weight: 750; letter-spacing: -.065em; line-height: 1.04; }
+    .genre { margin: 0; font-size: 13px; color: var(--accent); font-weight: 700; }
+    .description { font-size: 15px; line-height: 1.65; color: var(--muted); max-width: 420px; margin: 18px 0 23px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .tags li { border: 1px solid var(--line); border-radius: 5px; padding: 5px 9px; font-size: 11px; font-weight: 550; color: #555950; }
+    .project-link { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: auto; border-top: 1px solid var(--line); padding-top: 18px; width: 100%; font-size: 14px; font-weight: 700; }
+    .arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: white; transition: background .2s ease, transform .2s ease; }
+    .project-card:hover .arrow { transform: translateX(3px); background: var(--accent); }
+    .project-art { position: relative; isolation: isolate; min-width: 0; overflow: hidden; background: #1c201f; display: grid; place-items: center; min-height: 300px; }
+    .project-art::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 50%, #70432e65, transparent 61%), linear-gradient(140deg, #282b27, #171918 75%); }
+    .project-art::after { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .16; background-image: linear-gradient(#a0a28d26 1px, transparent 1px), linear-gradient(90deg, #a0a28d26 1px, transparent 1px); background-size: 27px 27px; mask-image: radial-gradient(ellipse at center, black, transparent 78%); }
+    .emblem { width: min(74%, 330px); height: auto; display: block; }
+    .art-caption { position: absolute; bottom: 22px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; font: 500 9px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: #b7b5a5; }
+    .art-caption span:last-child { color: #dd9266; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-block: 25px; color: var(--muted); font-size: 12px; }
+    .footer-inner strong { color: var(--ink); font-weight: 700; }
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 48px); }
+      main { padding-block: 58px 65px; }
+      .intro { margin-bottom: 43px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-art { grid-row: 1; min-height: 250px; }
+      .emblem { max-width: 240px; }
+      .project-content { padding: 26px; }
+      .project-content h3 { margin-top: 25px; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 32px); }
+      .header-inner { min-height: 65px; }
+      .header-label { font-size: 10px; }
+      .project-content { padding: 21px; }
+      .footer-inner { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .project-card:hover, .project-card:hover .arrow { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Codex Game Studio — página inicial">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m12 7 5 5-5 5-5-5 5-5Z"/></svg></span>
+        Codex Game Studio<span style="color:#b84d28;margin-left:-11px">.</span>
+      </a>
+      <span class="header-label">Desenvolvimento de jogos</span>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Portfólio de desenvolvimento</p>
+      <h1 id="page-title">Projetos<span style="color:var(--accent)">.</span></h1>
+      <p>Um espaço para acompanhar a criação e a evolução dos nossos jogos. Explore cada projeto e conheça sua proposta.</p>
+    </section>
+    <section aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Todos os projetos</h2>
+        <span>01 projeto</span>
+      </div>
+      <div class="project-grid">
+        <!-- Para adicionar um jogo, duplique o card abaixo e ajuste o link, os textos e a arte. -->
+        <a class="project-card" href="./ashen-souls/" aria-labelledby="ashen-title ashen-link" aria-describedby="ashen-description">
+          <div class="project-content">
+            <div class="project-meta">
+              <span class="project-number">PROJETO / 001</span>
+              <span class="status">Em desenvolvimento</span>
+            </div>
+            <h3 id="ashen-title">Ashen Souls</h3>
+            <p class="genre">Tower Survivor Defense</p>
+            <p class="description" id="ashen-description">Uma combinação de sobrevivência a hordas e tower defense, em que a resistência às ondas de inimigos se une à estratégia de defesa.</p>
+            <ul class="tags" aria-label="Gêneros e mecânicas">
+              <li>Horde Survival</li>
+              <li>Tower Defense</li>
+              <li>Estratégia</li>
+            </ul>
+            <div class="project-link">
+              <span id="ashen-link">Explorar projeto</span>
+              <span class="arrow" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </div>
+          </div>
+          <div class="project-art" aria-hidden="true">
+            <!-- Emblema vetorial conceitual, provisório: substituível pela key art oficial. -->
+            <svg class="emblem" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ember" x1="160" y1="65" x2="160" y2="237" gradientUnits="userSpaceOnUse"><stop stop-color="#f1c196"/><stop offset=".58" stop-color="#d48452"/><stop offset="1" stop-color="#8d482f"/></linearGradient>
+                <radialGradient id="halo"><stop stop-color="#b86b3e" stop-opacity=".18"/><stop offset="1" stop-color="#b86b3e" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="160" cy="145" r="142" fill="url(#halo)"/>
+              <circle cx="160" cy="145" r="113" stroke="#a48666" stroke-opacity=".24"/>
+              <circle cx="160" cy="145" r="99" stroke="#a48666" stroke-opacity=".25" stroke-dasharray="2 8"/>
+              <path d="M160 22V48m0 194v25M37 145h26m194 0h26" stroke="#ae9072" stroke-opacity=".55"/>
+              <path d="m160 47 98 98-98 98-98-98 98-98Z" stroke="#b48e68" stroke-opacity=".28"/>
+              <path d="m160 62 76 40v58c0 40-28 67-76 89-48-22-76-49-76-89v-58l76-40Z" fill="#222422" stroke="url(#ember)" stroke-width="1.6"/>
+              <path d="m160 75 64 34v50c0 33-23 58-64 77-41-19-64-44-64-77v-50l64-34Z" stroke="#c28c62" stroke-opacity=".32"/>
+              <path d="M160 88c8 23-10 32-10 48 0 9 5 15 10 17-2-14 9-21 17-32-2 15 15 24 15 42 0 19-14 32-32 32s-32-13-32-32c0-30 27-41 32-75Z" fill="url(#ember)"/>
+              <path d="M161 152c-9 13-13 20-13 28 0 7 5 13 12 13 8 0 13-6 13-13 0-9-8-15-12-28Z" fill="#272622"/>
+              <path d="M115 207h90M133 213h54" stroke="#d69d73" stroke-opacity=".65" stroke-linecap="round"/>
+              <path d="m160 37 4 8-4 8-4-8 4-8Zm0 203 4 8-4 8-4-8 4-8ZM52 141l8 4-8 4-8-4 8-4Zm216 0 8 4-8 4-8-4 8-4Z" fill="#bc8d69"/>
+              <g fill="#dd9568"><path d="m73 78 2 4-2 4-2-4 2-4Zm174 109 2 4-2 4-2-4 2-4Z"/><circle cx="235" cy="72" r="1.7" opacity=".65"/><circle cx="79" cy="211" r="1.5" opacity=".65"/><circle cx="261" cy="113" r="1"/><circle cx="59" cy="178" r="1"/></g>
+            </svg>
+            <div class="art-caption"><span>Ashen Souls</span><span>Concept / 001</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><span><strong>Codex Game Studio.</strong> — Índice de projetos</span><span>Da ideia ao jogo.</span></div>
+  </footer>
+</body>
+</html>
