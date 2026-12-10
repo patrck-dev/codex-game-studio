@@ -25,12 +25,12 @@ Tipo de pacote (Common/Rare/Epic) ≠ tier da classe (1–3) ≠ raridade do per
 | Tier | Classes | Common Pack (3) | Rare Pack (5) | Epic Pack (7) |
 | --- | --- | --- | --- | --- |
 | 1 | Knight, Archer, Mage, Assassin | C/R/E | R/E | E |
-| 2 | Tank, Barbarian | C/R | C/R/E | R/E |
+| 2 | Guardian, Barbarian | C/R | C/R/E | R/E |
 | 2 | Cleric, Firemage, Bard | — | C/R/E | R/E |
 | 3 | Paladin, Druid | — | C/R | C/R/E |
 | 3 | Lancer, Necromancer, Alchemist | — | — | C/R/E |
 
-C = Common, R = Rare, E = Epic; — = indisponível. Common: 6 classes/16 variantes; Rare: 11/27; Epic: 14/29. Disponibilidade não representa chance. Validar allowlist de par (class_id, rarity) por pack_type antes de sortear; permitir apenas pares da matriz, mesmo após upgrades. Ex.: Common jamais Alchemist ou T3, Tank Epic proibido; Rare Paladin Epic proibido; Epic Knight C/R proibido. Verificar todos os pares permitidos/proibidos, seeds e pesos, zero peso e fronteiras.
+C = Common, R = Rare, E = Epic; — = indisponível. Common: 6 classes/16 variantes; Rare: 11/27; Epic: 14/29. Disponibilidade não representa chance. Validar allowlist de par (class_id, rarity) por pack_type antes de sortear; permitir apenas pares da matriz, mesmo após upgrades. Ex.: Common jamais Alchemist ou T3, Guardian Epic proibido; Rare Paladin Epic proibido; Epic Knight C/R proibido. Verificar todos os pares permitidos/proibidos, seeds e pesos, zero peso e fronteiras.
 
 O upgrade de chance atua sobre o tier elegível, não sobre a raridade da unidade, e jamais altera a matriz de classe + raridade. Common só admite T1/T2; Rare admite T1/T2/T3 (T3 apenas Paladin/Druid C/R); Epic admite T1/T2/T3 (T1 apenas E). Os pesos base não foram fornecidos. Inspecionar configuração existente, apresentar proposta de distribuição e confirmar se +5%/+10% significa pontos percentuais ou aumento relativo, se os nós acumulam ou substituem, e como redistribuir peso dos tiers inferiores. Recomenda-se +5 e +10 pontos percentuais cumulativos (+15 p.p.) transferidos dos tiers inferiores para o maior tier elegível com limite de 100%, mas não é regra aprovada. Renormalizar sem pesos negativos; nunca criar classe/raridade proibida, mesmo com todos os upgrades. Não usar a antiga fixture Common 85/14/1 (T3 proibido) nem sorteio irrestrito. A matriz é disponibilidade, não probabilidade.
 
