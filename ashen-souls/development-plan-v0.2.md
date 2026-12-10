@@ -1,6 +1,6 @@
 # Ashen Souls — Plano operacional v0.2 · revisão de fechamento
 
-> **Atualização de 10/12/2026 — Cristais:** [Crystal Drop & Collection System 1.0](crystal-system.html) é a especificação vigente de drop por nível, coleta e contabilização. Prevalece sobre regras anteriores conflitantes, inclusive drop exclusivamente branco. Os limiares e o escopo histórico de níveis não são ampliados por este update. O estado da implementação deve ser verificado no projeto local.
+> **Atualização de 10/12/2026 — Cristais:** [Crystal Drop & Collection System 1.1](crystal-system.html) é a especificação vigente de drop por nível, coleta e contabilização. Prevalece sobre regras anteriores conflitantes: exatamente um cristal por inimigo derrotado, com cor sorteada por nível; um colorido substitui o branco e nunca é adicional. O drop exclusivamente branco e o branco garantido mais extra são históricos. Os limiares e o escopo histórico de níveis não são ampliados por este update. O estado da implementação deve ser verificado no projeto local.
 
 **Revisão 2 — 09/12/2026.** O usuário informou que chegamos à etapa final da v0.2. Não reiniciar o projeto, a interface ou etapas já realizadas. Verificar código, documentação, Git e testes locais para confirmar o estado. Esta revisão substitui a ordem anterior de execução: inserir A01–A03 antes do aceite de B04. Histórico da revisão anterior preservado no Git.
 
