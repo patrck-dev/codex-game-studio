@@ -33,7 +33,7 @@ Preservar o fluxo acordado: autonomia técnica dentro da entrega autorizada, sem
 | Tier | Classes | Common Pack (3) | Rare Pack (5) | Epic Pack (7) |
 | --- | --- | --- | --- | --- |
 | 1 | Knight, Archer, Mage, Assassin | C/R/E | R/E | E |
-| 2 | Tank, Barbarian | C/R | C/R/E | R/E |
+| 2 | Guardian, Barbarian | C/R | C/R/E | R/E |
 | 2 | Cleric, Firemage, Bard | — | C/R/E | R/E |
 | 3 | Paladin, Druid | — | C/R | C/R/E |
 | 3 | Lancer, Necromancer, Alchemist | — | — | C/R/E |
