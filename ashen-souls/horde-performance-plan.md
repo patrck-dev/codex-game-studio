@@ -1,14 +1,22 @@
-# Ashen Souls — Horde Simulation & Performance Plan 1.0
+# Ashen Souls — Horde Simulation & Performance Plan 1.1
 
 **Data:** 11/12/2026  
-**Estado:** plano aprovado para desenvolvimento incremental; nenhuma etapa implementada ou validada por este documento.  
-**Etapa autorizada inicialmente:** P01 — FPS overlay e diagnóstico.  
+**Estado:** histórico P01–P03.x preservado como referência; reconstrução Enemy System 2.0 aprovada em 11/12/2026. Implementação E01–E11 pendente.  
+**Próxima etapa:** E01 — ver [Enemy System 2.0](enemy-system-2.md).  
 **Contexto:** no Hero Lab, com torre invulnerável e mais de ~200 inimigos concentrados na torre, o FPS cai após algum tempo. Colisões e movimento redundante são hipóteses, não causas confirmadas.
 
-## 1. Objetivo e limites
+## Atualização de direção — 11/12/2026
+
+Os testes manuais mostraram 1.000 entidades minimalistas com física e caminhada original a 60 FPS (sem colisão entre comuns, benchmark D), 2.000 a 6 FPS nesse modo e 2.000 com movimento direto a 60 FPS. No inimigo real, P03.4 removeu varreduras de SkillVisuals e permitiu 500 a 60 FPS no cenário de movimento contínuo, segundo o desenvolvedor. A P03.3 e P03.6 reduziram trabalho redundante de corrosão/status; 1.000 inimigos reais ainda não atingiram a meta. Esses resultados não comprovam combate completo.
+
+Direção aprovada: [Enemy System 2.0](enemy-system-2.md) e [Persistent Damage Area](damage-area-system.md). Reconstruir comuns a partir da base minimalista e eliminar status negativos/vulnerabilidades vinculados aos inimigos. Preservar suporte dos heróis e cristais. Suspender novas P03.x e antecipação de P04/P05 até necessidade demonstrada na nova arquitetura. As etapas E01–E11 e seus critérios substituem o roteiro de implementação abaixo, mantido para histórico e técnicas condicionais. Não importar automaticamente flags/experimentos do legado.
+
+Meta principal: 500 comuns em combate completo a 60 FPS com distribuição/colisão aceitável. 1.000 desejável, não obrigatório; não perseguir 2.000. Hardware mínimo ainda não definido. Priorizar margem futura sem sacrificar funcionalidades essenciais. **Restrições prevalentes:** Codex não gera builds/exportações, não executa benchmarks automatizados, nenhum teste técnico >30 s, nenhuma bateria extensa; playtests e medições de FPS pelo desenvolvedor. Testes longos e validação exportada anteriormente previstos abaixo são históricos e não constituem tarefas automáticas do Codex. Uma etapa por aprovação.
+
+## 1. Objetivo e limites (referência histórica, subordinada à atualização acima)
 
 - Meta obrigatória: 500 inimigos comuns simultâneos, com gameplay completo, a 60 FPS sustentados no hardware mínimo de referência (a definir e registrar).
-- Meta desejada: 1.000 inimigos a 60 FPS; 2.000 apenas como stress test exploratório. Nenhuma dessas capacidades está comprovada.
+- Meta desejada: 1.000 inimigos a 60 FPS; 2.000 fora do escopo atual. Nenhuma dessas capacidades está comprovada em combate completo.
 - Buscar margem de processamento (idealmente custo de frame abaixo de 10 ms em teste sem cap, quando viável), sem sacrificar regras de gameplay.
 - A meta de 500 atualiza o objetivo técnico de longo prazo; não altera retroativamente os critérios de aceite da entrega Display & Rendering 1.0.
 - Manter Godot 4, sprites originais 1×, filtro Linear/Smooth fixo, resolução lógica 1280×720 e câmera/HUD responsivos. Não mudar configurações de vídeo, VSync, cap de FPS ou frequência de física como solução automática.
