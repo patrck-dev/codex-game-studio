@@ -2,7 +2,7 @@
 
 **Revisão 1.1 — 11/12/2026.** Especificação autorizada para orientar a implementação da especialização de heróis. Catálogo, custos, topologia e fórmulas adicionais abaixo são baseline de implementação/playtest, não balanceamento final nem comprovação de código entregue.
 
-**Migração Lightweight Combat:** as melhorias de Mage, Guardian, Druid e Alchemist abaixo substituem efeitos de status negativos removidos pelo [Enemy System 2.0](enemy-system-2.md). Manter IDs estáveis, custos e pré-requisitos, inclusive nós já comprados; atualizar descrições/tooltips, consumidores e testes. Valores são baseline proposto para playtest. Não invalidar saves nem criar nós adicionais. Buffs de aliados permanecem.
+**Migração Lightweight Combat:** as melhorias de Mage, Guardian, Druid e Alchemist abaixo substituem efeitos de status negativos removidos pelo [Enemy System 2.0](enemy-system-2.md). Manter IDs estáveis, custos e pré-requisitos, inclusive nós já comprados; atualizar descrições/tooltips, consumidores e testes. Valores implementados e aprovados na E10, permanecendo baseline para balanceamento futuro. Segundo a auditoria do Codex, sete das 56 maestrias foram atualizadas e 49 preservadas; partidas e Hero Lab usam o mesmo resolver. IDs, custos, pré-requisitos, aquisições e saves preservados. Não invalidar saves nem criar nós adicionais. Buffs de aliados permanecem.
 
 ## 1. Escopo e fontes
 
