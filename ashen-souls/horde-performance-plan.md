@@ -1,7 +1,7 @@
 # Ashen Souls — Horde Simulation & Performance Plan 1.1
 
 **Data:** 11/12/2026  
-**Estado:** histórico P01–P03.x preservado como referência; reconstrução Enemy System 2.0 aprovada em 11/12/2026. Implementação E01–E11 pendente.  
+**Estado:** histórico P01–P03.x preservado como referência; reconstrução Enemy System 2.0 aprovada em 11/12/2026. E01–E10, incluindo E08.1, implementadas e aprovadas segundo relatórios e playtests do desenvolvedor; E11 pendente.  
 **Próxima etapa:** E01 — ver [Enemy System 2.0](enemy-system-2.md).  
 **Contexto:** no Hero Lab, com torre invulnerável e mais de ~200 inimigos concentrados na torre, o FPS cai após algum tempo. Colisões e movimento redundante são hipóteses, não causas confirmadas.
 
@@ -10,6 +10,8 @@
 Os testes manuais mostraram 1.000 entidades minimalistas com física e caminhada original a 60 FPS (sem colisão entre comuns, benchmark D), 2.000 a 6 FPS nesse modo e 2.000 com movimento direto a 60 FPS. No inimigo real, P03.4 removeu varreduras de SkillVisuals e permitiu 500 a 60 FPS no cenário de movimento contínuo, segundo o desenvolvedor. A P03.3 e P03.6 reduziram trabalho redundante de corrosão/status; 1.000 inimigos reais ainda não atingiram a meta. Esses resultados não comprovam combate completo.
 
 Direção aprovada: [Enemy System 2.0](enemy-system-2.md) e [Persistent Damage Area](damage-area-system.md). Reconstruir comuns a partir da base minimalista e eliminar status negativos/vulnerabilidades vinculados aos inimigos. Preservar suporte dos heróis e cristais. Suspender novas P03.x e antecipação de P04/P05 até necessidade demonstrada na nova arquitetura. As etapas E01–E11 e seus critérios substituem o roteiro de implementação abaixo, mantido para histórico e técnicas condicionais. Não importar automaticamente flags/experimentos do legado.
+
+**Resultado aprovado:** E08 + E08.1 preservam colisões físicas com raio de 7 px e espera de aproximadamente 200 ms após três tentativas consecutivas bloqueadas com deslocamento inferior a 15% do esperado. Retentativas escalonadas; sem Soft Separation ou Spatial Hash Grid. O desenvolvedor relatou 60 FPS praticamente todo o tempo após E08.1 (quantidade e composição não informadas). E09 integrou partidas reais e E10 integrou as maestrias; ambas aprovadas. E11 removerá os experimentos antigos sem consumidores e preservará diagnósticos úteis. A meta de 500 comuns a 60 FPS em combate completo continua sem medição final documentada.
 
 Meta principal: 500 comuns em combate completo a 60 FPS com distribuição/colisão aceitável. 1.000 desejável, não obrigatório; não perseguir 2.000. Hardware mínimo ainda não definido. Priorizar margem futura sem sacrificar funcionalidades essenciais. **Restrições prevalentes:** Codex não gera builds/exportações, não executa benchmarks automatizados, nenhum teste técnico >30 s, nenhuma bateria extensa; playtests e medições de FPS pelo desenvolvedor. Testes longos e validação exportada anteriormente previstos abaixo são históricos e não constituem tarefas automáticas do Codex. Uma etapa por aprovação.
 
