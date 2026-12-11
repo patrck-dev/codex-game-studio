@@ -32,7 +32,7 @@ O Studio v0.1.0 está operacional segundo a documentação. Não é necessário 
 | Código | GDScript tipado |
 | Ferramentas | Aseprite, Python 3.12, Git/GitHub Desktop |
 | Viewport / janela inicial | 640 × 360 / 1280 × 720; 16:9 |
-| Escala / filtro | integer scaling / nearest neighbor |
+| Escala / filtro | Referência histórica: integer scaling / nearest neighbor. Substituída pelo padrão atual [Display & Rendering System](display-rendering.md): Linear (Smooth), escala proporcional. |
 | Plataforma | Windows x64 |
 | Versão inicial proposta | 0.1.0 |
 
