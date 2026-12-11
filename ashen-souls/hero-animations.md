@@ -1,11 +1,15 @@
-# Ashen Souls — Hero Animation System 1.0
+# Ashen Souls — Hero Animation System 1.1
 
-**Data:** 10/12/2026 · **Status:** especificação para implementação; não validada no jogo.
+**Data:** 10/12/2026 · **Status:** especificação para implementação; não validada no jogo. Revisão 1.1: caminho real dos assets, migração das subpastas legadas e Stagger Protection.
 **Escopo:** 14 classes, todas as raridades, run real e Hero Lab. Substitui o uso de sprites estáticos e a regra de congelar o frame anterior à morte dos heróis. Não modifica inimigos, economia, atributos, geometria de combate ou habilidades.
 
 ## 1. Assets e convenção de arquivos
 
-Diretório canônico proposto no projeto Godot (raiz contendo project.godot): `res://assets/sprites/heroes/`. Criar se necessário; conferir referências existentes e migrar apenas as necessárias. Não confundir com o repositório de documentação. Para cada ID de classe em minúsculas, dois PNGs RGBA: `<id>.png` e `<id>-attack.png`. 28 arquivos. Exportar barbarian.aseprite como barbarian.png; não depender do arquivo fonte no runtime. Não inventar assets ausentes. Validar existência, extensão, dimensões e transparência; reportar erros específicos e preservar fallback visual existente se possível, sem declarar classe validada.
+Diretório canônico confirmado pelo responsável do projeto: `res://assets/runtime/heroes/` (C:\GameDev\projects\ashen-souls\assets\runtime\heroes\). Os 28 PNGs ficam diretamente nessa pasta, não nas subpastas por classe. Não criar `assets/sprites/`. Para cada ID de classe em minúsculas, dois PNGs RGBA: `<id>.png` e `<id>-attack.png`. O barbarian.png já foi exportado e o .aseprite removido. Validar existência, extensão, dimensões e transparência; não inventar assets ausentes. Reportar erros específicos, sem declarar classe validada.
+
+### Migração e limpeza de assets legados
+
+O responsável autorizou remover as 14 subpastas legadas `assets/runtime/heroes/<id>/` (IDs da tabela abaixo). Antes da remoção, inventariar seu conteúdo e auditar referências estáticas/dinâmicas (cenas, recursos, scripts, catálogos, UI, cartas, loja, retratos, Mastery Tree, variantes, invocações e Hero Lab). Migrar dependências para os novos spritesheets/AtlasTexture, preservando a apresentação e funcionalidades; se houver recurso exclusivo ainda necessário, realocá-lo sem perda antes de remover a pasta, ou manter a pasta e reportar o bloqueio. Apagar apenas as subpastas legadas que estiverem livres de dependências; preservar os 28 PNGs na raiz, .gitkeep e demais assets não relacionados. Não remover fallback necessário enquanto houver assets faltantes. Verificar importação e referências ausentes após limpeza.
 
 ### Sheet principal: 256 × 192, células 64 × 64
 
@@ -65,9 +69,15 @@ Preservar ATK SPD e Skill CDR independentes, carga inicial, prioridade e regras 
 
 ## 4. Hit reaction
 
-Ao receber dano efetivo não fatal, mostrar imediatamente o único frame hit e suspender locomoção autônoma por 0,5 s de simulação. Enquanto durar, manter o frame e a orientação, sem novos inícios de ataques/casts (decisão de integração inicial para preservar a leitura do congelamento); timers de carga/cadência continuam correndo, sem reset ou consumo por tentativa bloqueada. Ação já iniciada não é duplicada, reiniciada nem cancelada por hit: preservar sua resolução lógica e, ao terminar hit, retomar apresentação somente se ainda pertinente. A morte continua cancelando efeitos ainda não executados. Não tornar invulnerável, não reduzir dano, não reagir a zero de dano e não usar hit em dano fatal.
+Ao receber dano efetivo não fatal, mostrar imediatamente o único frame hit e suspender locomoção autônoma por 0,5 s de simulação. Enquanto durar, manter o frame e a orientação, sem novos inícios de ataques/casts (decisão de integração inicial para preservar a leitura do congelamento); timers de carga/cadência continuam correndo, sem reset ou consumo por tentativa bloqueada. Ação já iniciada não é duplicada, reiniciada nem cancelada por hit: preservar sua resolução lógica e, ao terminar hit, retomar apresentação somente se ainda pertinente. A morte continua cancelando efeitos ainda não executados. Não tornar invulnerável, não reagir a zero de dano à vida e não usar hit em dano fatal. Na configuração inicial, não aplicar redução adicional de dano.
 
-Para evitar renovação infinita, impactos durante uma janela hit ativa continuam causando dano normalmente, mas não reiniciam nem acumulam o timer. Novo hit após o fim pode iniciar nova janela; medir risco de stunlock e redução de DPS em alta densidade antes de alterar regras adicionais. Hit e recuperação de ação são bloqueios independentes, sobrepostos (não somar durações automaticamente). Reposicionamento manual válido segue regra vigente, sem limpar nenhum bloqueio. Após liberar, reavaliar IA e escolher estado correto, sem forçar run ou restaurar alvo morto. Ações previamente emitidas seguem política vigente.
+### Stagger Protection — revisão 1.1
+
+Por herói, configurar `hit_duration = 0.5` s e `stagger_protection_duration = 1.0` s. Ao iniciar hit no instante t, congelar por 0,5 s; ao terminar, entrar imediatamente em proteção contra novas reações por mais 1,0 s, sem bloquear atuação normal por causa dessa proteção. Próxima reação elegível somente a partir de t + 1,5 s, quando houver novo dano efetivo não fatal; não enfileirar reações suprimidas, não reproduzir hit automaticamente ao expirar e não reiniciar/estender qualquer janela com novos danos. Durante ambas as janelas, todos os ataques inimigos continuam sendo processados conforme o combate vigente. Sem imunidade a dano, sem i-frames. Dano fatal tem prioridade e encerra ambas as janelas. Usar tempo de simulação e timers por unidade; pausa e velocidade devem afetá-los consistentemente. Com valores iniciais, o limite teórico de congelamento causado apenas por hit é 0,5/1,5 = 33,3% sob ataques contínuos.
+
+**Baseline A (run e Hero Lab):** `stagger_protection_damage_reduction = 0.0`, dano normal inclusive durante a proteção. **Experimento B (Hero Lab):** permitir override temporário de 0,25 (25%) exclusivamente durante o segundo de proteção após hit, nunca durante a reação inicial. Aplicar ao dano residual que atingiria HP após defesas/escudos existentes, uma única vez na rotina de dano compartilhada, antes da decisão de dano fatal; manter precisão e regras existentes. Não alterar consumo de escudo, frequência dos inimigos, imunidades existentes ou outros atributos. Parâmetro limitado a valores entre 0 e 1, sem opção de invencibilidade no playtest; limitar máximo configurável a 0,25 nesta entrega. Override isolado no Hero Lab, sem persistir ou alterar a run normal. Não promover B a baseline sem aprovação. Medir tempo vivo, DPS, tempo de congelamento e danos recebidos em cenários idênticos, especialmente Guardian/Knight/Paladin cercados. Se a arquitetura não permitir integrar a redução com segurança, entregar baseline A e reportar B como pendente.
+
+ Hit e recuperação de ação são bloqueios independentes, sobrepostos (não somar durações automaticamente). Reposicionamento manual válido segue regra vigente, sem limpar nenhum bloqueio. Após liberar, reavaliar IA e escolher estado correto, sem forçar run ou restaurar alvo morto. Ações previamente emitidas seguem política vigente.
 
 ## 5. Faint e Ashen Death Effect
 
@@ -75,14 +85,15 @@ HP zero: executar morte lógica imediatamente, uma única vez; invalidar alvo, s
 
 ## 6. Validação e aceite
 
+- Confirmar migração de referências e remoção segura das subpastas legadas; validar UI, retratos, loja e Hero Lab após a limpeza.
 - Carregar os 28 PNGs; validar recortes, contagem e ordem para as 14 classes, incluindo barbarian e guardian. Verificar ambos os sentidos e todas as raridades.
 - Idle/run em patrulha, perseguição, parada e movimento vertical; transições sem saltos de escala/pivô, corte de armas ou quadros vazios.
 - Básico usa exclusivamente o frame da tabela; skill usa os quatro quadros em ordem quando não preemptada por hit/morte ou ação válida; checar aplicação visual e lógica única, inclusive multi-hit previsto no catálogo.
 - Conferir cadência, cooldown, recuperação de 0,5 s, skill pronta, buffs, projéteis e invocações; nenhum dano adicional ou atraso imposto por animação.
-- Testar hit isolado, repetido durante janela, novo hit após janela, dano absorvido, hit durante básico/skill/recuperação, reposicionamento e pausa/velocidade de jogo; medir stunlock/DPS.
+- Testar hit isolado, dano repetido em t=0,1/0,49/0,5/1,49 s sem reiniciar reação, próximo dano em t>=1,5 s iniciando nova reação, ausência de hit automático após proteção, dano absorvido, hit durante básico/skill/recuperação, reposicionamento e pausa/velocidade de jogo; medir stunlock/DPS. Verificar dano normal durante ambas as janelas no baseline A, redução de 25% somente durante proteção no experimento B, morte fatal durante ambas, timers por herói e isolamento do Hero Lab.
 - Testar golpe fatal em todos os estados, faint antes do efeito, dissolução correta na região, mortes simultâneas, ausência de ataques póstumos não emitidos, limpeza e troca de cena.
 - Hero Lab usa exatamente controlador e lógica da run, sem modificar save/economia; permitir observar e reproduzir os estados com controles de teste existentes ou mínimos, sem lógica paralela.
 - Perfil de desempenho em cenário representativo com dezenas/centenas de entidades: comparar tempo de frame e memória antes/depois; não duplicar texturas por herói nem gerar atlas a cada ação.
 - Registrar arquivos modificados, parâmetros/offsets/frame de aplicação por classe, testes executados, limitações e pendências. Compilação não é teste funcional. Estado final somente implementado/testado conforme evidências reais.
 
-**Decisões iniciais de integração sujeitas a playtest:** caminho de assets, FPS/duração visual, 0,10 s de pré-efeito, hit sem renovação durante janela e sem início de novas ações enquanto ativo. Não alterar as regras explícitas de 0,5 s de hit e recuperação sem nova aprovação.
+**Decisões iniciais de integração sujeitas a playtest:** FPS/duração visual, 0,10 s de pré-efeito, hit sem renovação e sem início de novas ações enquanto ativo, proteção de 1 s contada após a reação e redução experimental de 25% isolada no Hero Lab. O caminho de assets foi confirmado pelo responsável. Não alterar as regras explícitas de 0,5 s de hit e recuperação ou ativar redução de dano na run sem nova aprovação.
