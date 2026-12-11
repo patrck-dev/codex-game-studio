@@ -1,6 +1,6 @@
 # Ashen Souls — Enemy Animation System 2.0
 
-**Data:** 11/12/2026. **Estado:** especificação aprovada de formato; tempos iniciais propostos para playtest. Substitui Enemy Movement Animation System 1.0 (inclusive a regra antiga de congelar o frame atual na morte). Escopo: comuns; bosses e heróis excluídos. Implementação incremental: [Enemy System 2.0](enemy-system-2.md).
+**Data:** 11/12/2026. **Estado:** formato e tempos de animação implementados e aprovados nos playtests E01–E05; integração em partidas reais aprovada na E09. Substitui Enemy Movement Animation System 1.0 (inclusive a regra antiga de congelar o frame atual na morte). Escopo: comuns; bosses e heróis excluídos. Implementação e parâmetros de locomoção: [Enemy System 2.0](enemy-system-2.md). E08.1 suspende sway/bob enquanto BLOCKED, retornando à pose Idle quando não houver Attack, Hit ou Dead de prioridade superior.
 
 ## 1. Contrato do asset
 Diretório do projeto Godot: res://assets/runtime/enemies/ (Windows: assets\runtime\enemies). Um PNG original por tipo de inimigo, dimensões exatas 160×160 px; grade 2×2 sem margens entre células; cada frame 80×80 px. Não converter para WebP, redimensionar, recortar/reempacotar, gerar atlas adicional ou modificar os originais. Referência visual de personagem continua a escala artística existente (80 px é tamanho da célula, não altura obrigatória da silhueta). Usar transparência original, filtro Linear/Smooth fixo, escala 1× de assets e câmera existentes.
