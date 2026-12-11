@@ -1,13 +1,15 @@
 # Ashen Souls — Mastery Tree 2.0 · Hero Masteries
 
-**Revisão 1.0 — 10/12/2026.** Especificação autorizada para orientar a implementação da especialização de heróis. Catálogo, custos, topologia e fórmulas adicionais abaixo são baseline de implementação/playtest, não balanceamento final nem comprovação de código entregue.
+**Revisão 1.1 — 11/12/2026.** Especificação autorizada para orientar a implementação da especialização de heróis. Catálogo, custos, topologia e fórmulas adicionais abaixo são baseline de implementação/playtest, não balanceamento final nem comprovação de código entregue.
+
+**Migração Lightweight Combat:** as melhorias de Mage, Guardian, Druid e Alchemist abaixo substituem efeitos de status negativos removidos pelo [Enemy System 2.0](enemy-system-2.md). Manter IDs estáveis, custos e pré-requisitos, inclusive nós já comprados; atualizar descrições/tooltips, consumidores e testes. Valores são baseline proposto para playtest. Não invalidar saves nem criar nós adicionais. Buffs de aliados permanecem.
 
 ## 1. Escopo e fontes
 
-- [Master GDD](index.html), [Hero Basic Attacks 1.0](hero-basic-attacks.html), [Hero Skills 1.1](hero-skills.html), [Crystal Drop & Collection 1.1](crystal-system.html), [Protótipo v0.2](prototype-v0.2.md), [Plano operacional v0.2](development-plan-v0.2.md).
+- [Master GDD](index.html), [Hero Basic Attacks 1.0](hero-basic-attacks.html), [Hero Skills 1.2](hero-skills.html), [Crystal Drop & Collection 1.1](crystal-system.html), [Protótipo v0.2](prototype-v0.2.md), [Plano operacional v0.2](development-plan-v0.2.md).
 - Adicionar exatamente 56 nós compráveis (4 por cada uma das 14 classes) à Mastery Tree existente; integrar todos os efeitos ao runtime e ao Hero Lab. Não recriar o sistema do zero. Preservar IDs, custos, efeitos, loja, probabilidade, economia, saves e UX existentes, salvo ajustes necessários de layout/dependência desta região.
 - O catálogo antigo documenta 33 nós; o planejamento 1.0 sugeriu 35. Auditar o catálogo local efetivo. Total esperado = quantidade real anterior +56, sem duplicações (89 se 33; 91 se 35). Não criar nós de raridade adicionais nem rever outras categorias neste update. O plano não autoriza reset de saves, reequilíbrio de drops, novos tiers, habilidades, spritesheets ou conclusão de outras fases.
-- Hero Skill CDR: manter arquitetura de 5 níveis de 5 p.p., teto 25% por classe, conforme Hero Skills 1.1. Apenas o nó Relentless Assassin deste catálogo concede CDR (primeiro nível); não adicionar os outros 69 nós nesta entrega. Se já houver CDR adquirido, contabilizar uma vez, respeitar teto e registrar conflito antes de cobrar por efeito nulo.
+- Hero Skill CDR: manter arquitetura de 5 níveis de 5 p.p., teto 25% por classe, conforme Hero Skills 1.2. Apenas o nó Relentless Assassin deste catálogo concede CDR (primeiro nível); não adicionar os outros 69 nós nesta entrega. Se já houver CDR adquirido, contabilizar uma vez, respeitar teto e registrar conflito antes de cobrar por efeito nulo.
 
 ## 2. Economia e preços
 
@@ -67,8 +69,8 @@ Básico: **Magic Orb**. Skill: **Arcane Bolt**. Custo total: **65 PM**.
 | --- | --- | ---: | --- | --- |
 | 1 · `hero.mage.arcane_knowledge` | Arcane Knowledge | 10 | ATK +10% | ATK efetivo e dano de básico/skill. |
 | 2 · `hero.mage.mana_flow` | Mana Flow | 12 | Velocidade dos projéteis básico e skill ×1,15 | Medir deslocamento real dos dois projéteis. |
-| 3 · `hero.mage.lingering_magic` | Lingering Magic | 18 | Lentidão de Arcane Bolt: duração 3 → 3,5 s | Medir duração; intensidade permanece 30%, sem somar. |
-| 4 · `hero.mage.arcane_empowerment` | Arcane Empowerment | 25 | Arcane Bolt: multiplicador 1,50 → 1,70 | Dano bruto/ATK; básico inalterado. |
+| 3 · `hero.mage.lingering_magic` | Arcane Reach | 18 | Arcane Bolt: alcance de lançamento ×1,10 | Alvo na faixa adicional; ataque básico inalterado. |
+| 4 · `hero.mage.arcane_empowerment` | Arcane Empowerment | 25 | Arcane Bolt: multiplicador 1,70 → 1,90 | Dano bruto/ATK; básico inalterado. |
 
 ### T1 · Assassin
 Básico: **Dagger Strike**. Skill: **Twin Strike**. Custo total: **70 PM**.
@@ -88,7 +90,7 @@ Básico: **Heavy Swing**. Skill: **Shield Bash**. Custo total: **110 PM**.
 | 1 · `hero.guardian.heavy_armor` | Heavy Armor | 16 | HP máximo +2 | HP inicial/máximo e barra. |
 | 2 · `hero.guardian.heavy_impact` | Heavy Impact | 22 | Heavy Swing: 0,70 → 0,80 × ATK/alvo | Dano dos alvos válidos; limite 3. |
 | 3 · `hero.guardian.shield_expansion` | Shield Expansion | 32 | Raio de Shield Bash: 1,2 M → 1,4 M | Alvo na faixa adicional; cone 100° e limite mantidos. |
-| 4 · `hero.guardian.reinforced_shield` | Reinforced Shield | 40 | Knockback de Shield Bash: 0,6 M → 0,75 M | Distância real em inimigo comum; resistência de boss. |
+| 4 · `hero.guardian.reinforced_shield` | Reinforced Shield | 40 | Shield Bash: 1,20 → 1,40 × ATK/alvo | Dano real em até 3 alvos do cone; sem knockback. |
 
 ### T2 · Barbarian
 Básico: **Axe Sweep**. Skill: **Whirlwind**. Custo total: **124 PM**.
@@ -157,8 +159,8 @@ Básico: **Thorn Burst**. Skill: **Nature's Grasp**. Custo total: **183 PM**.
 | --- | --- | ---: | --- | --- |
 | 1 · `hero.druid.natural_vitality` | Natural Vitality | 25 | HP máximo +2 | HP inicial/máximo e barra. |
 | 2 · `hero.druid.thorn_expansion` | Thorn Expansion | 38 | Raio de Thorn Burst ×1,15 | Área real do básico; limite 3, sem root. |
-| 3 · `hero.druid.grasp_of_nature` | Grasp of Nature | 55 | Raio de Nature's Grasp: 2 M → 2,3 M | Alvos no anel adicional; limite 8 e root 2 s mantidos. |
-| 4 · `hero.druid.ancient_roots` | Ancient Roots | 65 | Nature's Grasp: cada tick 0,50 → 0,60 × ATK | Dois ticks; impacto inicial 0,50, resistência e não acúmulo preservados. |
+| 3 · `hero.druid.grasp_of_nature` | Grasp of Nature | 55 | Raio de Nature's Grasp: 2 M → 2,3 M | Alvos no anel adicional; limite 8 por pulso e duração 2 s mantidos. |
+| 4 · `hero.druid.ancient_roots` | Ancient Roots | 65 | Nature's Grasp: cada tick 0,50 → 0,60 × ATK | Dois hits periódicos; impacto inicial 0,50, sem root nem status. |
 
 ### T3 · Necromancer
 Básico: **Shadow Bolt**. Skill: **Raise the Dead**. Custo total: **193 PM**.
@@ -178,7 +180,7 @@ Básico: **Volatile Flask**. Skill: **Corrosive Flask**. Custo total: **203 PM**
 | 1 · `hero.alchemist.light_equipment` | Light Equipment | 25 | MOVE SPD +10% | Velocidade real durante deslocamento livre. |
 | 2 · `hero.alchemist.volatile_mixture` | Volatile Mixture | 38 | Raio de Volatile Flask ×1,15 | Alvo na faixa adicional; limite 3, sem poça no básico. |
 | 3 · `hero.alchemist.concentrated_acid` | Concentrated Acid | 55 | Corrosive Flask: tick de 0,35 → 0,40 × ATK/s | Ticks reais; impacto 0,75 e duração 5 s preservados. |
-| 4 · `hero.alchemist.advanced_corrosion` | Advanced Corrosion | 85 | Vulnerabilidade externa: +20% → +25% | Dano externo real; não amplifica própria Corrosive Flask, sem acúmulo. |
+| 4 · `hero.alchemist.advanced_corrosion` | Advanced Corrosion | 85 | Corrosive Flask: duração 5 → 6 s | Seis hits a cada 1 s em vez de cinco; dano por hit e impacto preservados. |
 
 ## 5. Contrato técnico do runtime
 
