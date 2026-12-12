@@ -1,6 +1,6 @@
 # Ashen Souls — Boss System 1.0 · Chefes e recompensas
 
-**12/12/2026 — Direção e conceitos aprovados pelo desenvolvedor; implementação, parâmetros e balanceamento pendentes.** Complementa [Master GDD 0.21](index.html), [Run Progression](run-progression.md), [Enemy Catalog](enemy-catalog.md), [Ashes & Hero Souls](ashes-system.md). Não presumir que as habilidades descritas já existem no runtime.
+**12/12/2026 — Direção e conceitos aprovados pelo desenvolvedor; implementação, parâmetros e balanceamento pendentes.** Complementa [Master GDD 0.22](index.html), [Run Progression](run-progression.md), [Enemy Catalog](enemy-catalog.md), [Ashes & Hero Souls](ashes-system.md). Não presumir que as habilidades descritas já existem no runtime.
 
 ## 1. Classificação e progressão
 
@@ -74,13 +74,13 @@ Aviso de chegada; nome do chefe e barra global de HP no HUD; 1–3 caveiras sobr
 ## 5. Recompensas e transição
 | Chefe | Contrato garantido (1) | Hero Souls | Ashes | Relíquia |
 |---|---|---|---|---|
-| 1 caveira | Common | Menor quantidade | Grande quantidade | Não |
-| 2 caveiras | Rare | Média quantidade | Superior à de 1 caveira | Possível |
-| 3 caveiras | Epic | Elevada quantidade | Superior à de 2 caveiras | Não |
+| 1 caveira | Common | 5 | 10 | Não |
+| 2 caveiras | Rare | 10 | 10 | Possível |
+| 3 caveiras | Epic | 15 | 10 | Não |
 
-Recompensa de Demon Lord especial será detalhada com pós-vitória, preservando o compromisso de recompensa de chefe final; não inventar tier ou valores. Relíquias exclusivamente de baús de duas caveiras; não equipar automaticamente durante a run. Quantidades, probabilidades e duplicatas pendentes.
+Recompensa de Demon Lord especial será detalhada com pós-vitória, preservando o compromisso de recompensa de chefe final; não inventar tier ou valores. Relíquias exclusivamente de baús de duas caveiras; não equipar automaticamente durante a run. Quantidades acima aprovadas como baseline configurável para playtest; probabilidades de relíquias, duplicatas e recompensa final pendentes. Quatro baús intermediários: 40 Ashes, 35 Hero Souls, quatro contratos.
 
-Fluxo intermediário: morte lógica única → Boss Defeated → interface de baú e recompensa com Continue (simulação pausada) → confirmar uma única vez, utilizar automaticamente 1 contrato sem moeda (herói nível 1), contabilizar Hero Souls e Ashes; Ashes alimentam também Soul Bar, registrar relíquia permanente se obtida → resolver escolhas de cartas pendentes sequencialmente, inclusive mira → transição visual e breve respiro → nova fase de hordas. Não iniciar relógio de transição enquanto houver confirmação/cartas pendentes. Não abrir contrato manualmente nem curar/ressuscitar automaticamente os demais heróis. Valores de exemplos de UI não constituem balanceamento. Vitória final encerra a run, sem abrir cartas ou iniciar nova profundidade. Prioridade de derrota simultânea, persistência em abandono/crash e entrega terminal devem respeitar o contrato de encerramento; detalhar tratamento do contrato final posteriormente.
+Fluxo intermediário: morte lógica única → Boss Defeated → interface de baú e recompensa com Continue (simulação pausada) → confirmar uma única vez, utilizar automaticamente 1 contrato sem moeda (herói nível 1), contabilizar Hero Souls e Ashes; 10 Ashes alimentam também Soul Bar, registrar relíquia permanente se obtida → resolver escolhas de cartas pendentes sequencialmente, inclusive mira → transição visual e breve respiro → nova fase de hordas. Não iniciar relógio de transição enquanto houver confirmação/cartas pendentes. Não abrir contrato manualmente nem curar/ressuscitar automaticamente os demais heróis. Valores de exemplos de UI não constituem balanceamento. Vitória final encerra a run, sem abrir cartas ou iniciar nova profundidade. Prioridade de derrota simultânea, persistência em abandono/crash e entrega terminal devem respeitar o contrato de encerramento; detalhar tratamento do contrato final posteriormente.
 
 ## 6. Critérios de aceite futuros
 Seleção elegível sem repetição, atributos fixos, spawns regulares cessados, reforços limitados e exclusivos, avisos correspondentes ao hit real, pausa e relógios corretos, resolução de recompensa e escolhas sem duplicação, contrato do tier certo, relíquia somente 2 caveiras, ausência de cartas após encerramento, transição sem reset, derrota durante confronto e vitória final. Testar cada chefe no Hero Lab e em runs com diferentes composições e progressão, sem afetar save no laboratório. Medir duração, DPS, dano à torre, perdas, possibilidade de reação e desempenho. Habilidades secretas, invasões e pós-vitória fora do escopo atual.

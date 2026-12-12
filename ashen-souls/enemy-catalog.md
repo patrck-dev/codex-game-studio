@@ -1,4 +1,4 @@
-# Enemy Catalog & Balance 1.1 — classificação e Enemy Director
+# Enemy Catalog & Balance 1.2 — classificação e Enemy Director
 
 **12/12/2026 — níveis, tipos, atributos fixos, distribuição por profundidade, perfis e Threat Cost aprovados; atributos numéricos preservados como baseline para playtest, não implementados nem validados.**
 
@@ -75,7 +75,7 @@ Cada tipo possui um custo interno de ameaça positivo, inicialmente igual ao Ene
 Taxa de orçamento, intervalo de emissão, pesos, limite de entidades, tratamento de excedente/limite de capacidade e pontos de spawn serão especificados/calibrados antes da implementação. Não criar dívida ilimitada de spawns nem despejar reforços represados ao retomar após chefe ou pausa. Respeitar limites técnicos; meta de 500 comuns a 60 FPS em combate completo permanece meta de medição, não cap definido.
 
 ### Recompensa de Ashes
-Potencial de recompensa de cada inimigo depende de seu Enemy Level fixo (ou perfil de recompensa próprio a calibrar), nunca do tempo, profundidade ou nível global no spawn. Inimigos iguais têm a mesma distribuição de recompensa em qualquer etapa, inclusive eventos; níveis superiores devem ter potencial maior. Quantidades/probabilidades e integração com XP/Soul Bar serão definidas nos respectivos sistemas. Não introduzir cristais. Manter baseline de coleta e crédito único. Ver [Ashes & Hero Souls](ashes-system.md).
+Cada inimigo comum derrotado concede exatamente 1 objeto coletável de valor 1 Ashes, independentemente do nível, profundidade, momento do spawn ou poder do jogador. Esta decisão substitui o potencial crescente por Enemy Level da revisão 1.1. Não criar cores/raridades/probabilidades de drop. Valor configurável para playtest, separado do Threat Cost (inicialmente igual ao nível). Controlar o pacing da Soul Bar pela quantidade/frequência e composição das hordas em conjunto com os limiares. Não introduzir cristais. Coleta automática e crédito único. Ver [Ashes & Hero Souls 1.2](ashes-system.md).
 
 ### Aceite adicional
 Testar elegibilidade de cada profundidade, progressão gradual, composição mista, custo e orçamento, ausência de multiplicadores, interrupção durante chefes, recompensa independente do momento de spawn e proteção contra acúmulo de spawns. Testar Hero Lab com os mesmos resolvers sem afetar saves. Medir composição, densidade, Ashes/min, tempo para matar, dano à torre e perdas de heróis por profundidade. Números e pacing final continuam sujeitos a playtest.

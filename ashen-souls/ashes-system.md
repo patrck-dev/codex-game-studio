@@ -1,14 +1,30 @@
-# Ashen Souls — Ashes & Hero Souls 1.1
+# Ashen Souls — Ashes & Hero Souls 1.2
 
-**12/12/2026 — Nomenclatura e uso confirmados pelo desenvolvedor.** O jogo atual utiliza Ashes, não cristais, conforme confirmação do desenvolvedor; estado do código não auditado nesta atualização. Hero Souls é o nome correto do recurso de melhorias individuais. [Crystal Drop & Collection 1.1](crystal-system.html) é histórico e referência de coleta, não um recurso vigente.
+**12/12/2026 — Regras de economia aprovadas pelo desenvolvedor; números iniciais configuráveis para playtest.** Ashes são o recurso coletável atual; não existem cristais como moeda do jogo. [Crystal Drop & Collection 1.1](crystal-system.html) é histórico, exclusivamente referência técnica de coleta. Esta atualização não comprova implementação.
 
 | Recurso | Origem | Gasto |
 |---|---|---|
 | Gold / Moedas | Saldo de preparação reposto ao encerrar a run | Soul Contracts |
-| Ashes / Cinzas | Inimigos derrotados; coleta automática pela torre | Mastery Tree global |
-| Hero Souls / Almas de Herói | Eventos e chefes | Melhorias individuais de almas despertas |
+| Ashes / Cinzas | Inimigos derrotados, baús de chefes e recompensas específicas | Mastery Tree global |
+| Hero Souls / Almas de Herói | Chefes e eventos | Melhorias individuais de almas despertas |
 
-Ashes são o recurso coletável atual; não criar, exibir ou conceder cristais/PM como moeda separada. Preservar inicialmente exatamente um drop por inimigo derrotado, sorteio mutuamente exclusivo por nível, valores 1/2/3/5 e probabilidades legadas como baseline, salto/queda, coleta após 1 s em direção a CrystalCollectPoint e crédito único na absorção. Aparência final das Cinzas a definir. Não alterar tabela numérica por iniciativa própria; a dificuldade passa a depender de tempo/profundidade; o potencial de recompensa é vinculado ao Enemy Level/ficha fixa do inimigo (aprovado em Enemy Catalog 1.1), nunca ao nível global no spawn, profundidade ou tempo; níveis superiores têm potencial maior. A tabela de valores/probabilidades e a eventual configuração por tipo serão especificadas separadamente.
-Cada absorção incrementa uma vez o total ponderado da run e seu progresso na Soul Bar pelo mesmo valor; não debitar Ashes para cartas. O saldo permanente é creditado uma única vez no fechamento da run, inclusive derrota, com reconciliação dos drops pendentes. Esta reconciliação não abre cartas nem novas hordas.
-Hero Souls são recurso universal, não por classe. Chefes concedem baú com Hero Souls, Ashes e 1 contrato; relíquia possível apenas em chefes de duas caveiras. Contratos Common/Rare/Epic conforme 1/2/3 caveiras; Ashes e Hero Souls crescentes por dificuldade. Na confirmação do baú intermediário, contabilizar Ashes também na Soul Bar e processar escolhas pendentes antes da transição. Quantidades, probabilidades e persistência em casos de abandono/crash a especificar. Ver [Boss System 1.0](boss-system.md). Não usar moedas, Ashes comuns ou Hero Souls de forma intercambiável.
-Se ainda existirem saves/IDs legados, migrar saldo para Ashes preservando valor; manter IDs ou migração versionada e idempotente. Testes de morte simultânea, coleta duplicada, save/load, reconciliação, derrota, transição e Hero Lab sem alteração de progresso.
+## 1. Recompensa de inimigos comuns
+- Cada inimigo comum derrotado gera exatamente 1 objeto coletável de Ashes, de valor 1, independentemente de Enemy Level, profundidade, momento do spawn ou poder do jogador. A decisão substitui a proposta anterior de recompensa crescente por nível e toda a tabela antiga de cores/valores/probabilidades. Não criar raridades de Ashes.
+- A quantidade é configurável para futuros testes, mas o baseline vigente é 1 para todos os comuns. Manter o valor de recompensa separado do Threat Cost; este continua inicialmente igual ao nível do inimigo.
+- Hordas avançadas misturam inimigos mais fracos e fortes; a quantidade e frequência de inimigos devem ser calibradas em conjunto com a Soul Bar. Não alterar atributos ou recompensa em função do poder do jogador.
+- Preservar coleta automática em direção à torre, salto/queda e atraso inicial de 1 s como baseline técnico compatível; contabilizar uma única vez na absorção. Não gerar números flutuantes por cada coleta. Feedback de absorção e preenchimento suave da barra, sem exibir seu valor numérico.
+
+## 2. Contabilidade
+Cada Ashes recebida incrementa uma vez o total da run e o progresso temporário da Soul Bar pelo mesmo valor. Escolher cartas não gasta saldo permanente. Ao finalizar uma run normal, inclusive derrota, creditar o total uma única vez e reconciliar drops pendentes apenas para recompensa permanente, sem cartas nem novas hordas após término. Excedente da Soul Bar preservado enquanto a run estiver ativa; escolhas acumuladas resolvidas sequencialmente. Ver [Soul Bar 1.1](roguelike-cards.md).
+
+## 3. Baús de chefes regulares
+| Caveiras | Ashes | Hero Souls | Soul Contract | Relíquia |
+|---:|---:|---:|---|---|
+| 1 | 10 | 5 | Common | Não |
+| 2 | 10 | 10 | Rare | Possível |
+| 3 | 10 | 15 | Epic | Não |
+
+Valores iniciais para teste, configuráveis. Cada baú concede 10 Ashes no baseline, sem escala por caveiras. Hero Souls são universais, não vinculadas a uma classe. Os quatro baús intermediários somam 40 Ashes, 35 Hero Souls e quatro contratos (2 Common, 1 Rare, 1 Epic), sem contar eventos ou inimigos. Demon Lord e chefes secretos terão recompensa definida separadamente. Na confirmação do baú intermediário, contabilizar Ashes também na Soul Bar, reencarnar automaticamente o herói e processar escolhas pendentes antes da transição. Relíquias exclusivamente de chefes de duas caveiras. Ver [Boss System](boss-system.md).
+
+## 4. Integridade e validação
+Morte lógica, coleta, baú, contrato e crédito final devem ser idempotentes; não duplicar recompensas em eventos simultâneos, cliques ou reload. Se existirem saves legados, preservar valor por migração versionada e idempotente. Regras de abandono/crash a especificar. Hero Lab é ambiente experimental isolado: nenhum saldo, descoberta, despertar, relíquia, recorde ou progresso permanente é concedido; testar mesmos resolvers do combate real. Medir Ashes por minuto, escolhas por profundidade, densidade de inimigos e recompensas por duração da run. Não fixar a densidade sem testes; não haver hordas regulares durante chefes.
