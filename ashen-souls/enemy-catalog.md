@@ -1,12 +1,12 @@
-# Enemy Catalog & Balance 1.0 — baseline para playtest
+# Enemy Catalog & Balance 1.1 — classificação e Enemy Director
 
-**12/12/2026 — níveis e tipos dos comuns aprovados; atributos numéricos propostos para teste, não implementados nem validados.**
+**12/12/2026 — níveis, tipos, atributos fixos, distribuição por profundidade, perfis e Threat Cost aprovados; atributos numéricos preservados como baseline para playtest, não implementados nem validados.**
 
 Referências: [Bestiário interativo](mobs/), [Enemy System 2.0](enemy-system-2.md), [Run Progression](run-progression.md), [Master GDD](index.html), [Hero Basic Attacks](hero-basic-attacks.html).
 
 ## Premissas de balanceamento
 
-- Enemy Level é fixo no catálogo e distinto do nível registrado no spawn, nível do herói e profundidade da run. Não define automaticamente a onda ou composição de spawn.
+- Enemy Level é fixo no catálogo, distinto de nível do herói e profundidade da run. Determina elegibilidade no pool e Threat Cost inicial; não é multiplicador de atributos nem nível dinâmico de spawn.
 - Referência: heróis T1 documentados com HP 4–5 e ATK 2–3; T3 com HP 9–10 e ATK 4–5. Baseline pensado para hordas, não duelos. HP cresce mais que ATK; velocidade e cadência refletem perfil, não aumentam linearmente por nível.
 - ATK é dano por ataque (aceita frações); HP em pontos, MOVE SPD em pixels/s, intervalo em segundos e alcance em pixels do mundo. DPS teórico = ATK / intervalo, sem considerar movimento, alvo, projétil ou proteção.
 - Alcance inicial de referência comum: Melee 32 px; Ranged 64 px (curta distância, menor que o Archer; validar com alcance efetivo do runtime). Configurar globalmente por tipo, sem exceções nesta fase. Valores não são medição do jogo. Preservar convenção geométrica do alcance vigente.
@@ -49,6 +49,36 @@ Referências: [Bestiário interativo](mobs/), [Enemy System 2.0](enemy-system-2.
 | 10 | Skeletal Bishop | Ranged | 9 | 2.4 | 36 | 1.45 | 64 | Conjurador |
 
 Total: 30 comuns, 21 Melee e 9 Ranged.
+
+## Enemy Director — composição e orçamento de ameaças (aprovado)
+
+Cada inimigo comum conserva a mesma ficha de atributos em qualquer profundidade; o nível é uma classificação fixa de ameaça. O catálogo possui inicialmente 30 tipos, três por nível, 21 Melee e nove Ranged. Os números das fichas permanecem baseline para playtest, sem alteração nesta revisão.
+
+| Depth | Níveis predominantes (novos) | Níveis secundários | Pool regular total |
+|---|---|---|---:|
+| I | 1–2 | — | 6 tipos |
+| II | 3–4 | 1–2 | 12 tipos |
+| III | 5–6 | 3–4 | 12 tipos |
+| IV | 7–8 | 5–6 | 12 tipos |
+| V | 9–10 | 7–8 | 12 tipos |
+
+Introduzir seis novos tipos por profundidade; manter os níveis da profundidade imediatamente anterior como secundários. Níveis mais antigos não fazem parte do pool ordinário, mas poderão retornar em eventos específicos (regras futuras). Inimigos sobreviventes de etapas anteriores não desaparecem. Não aplicar a matriz a chefes nem a invasões futuras.
+
+Durante os 240 s de Horde Phase, variar gradualmente frequência, quantidade e pesos de seleção: primeiro introduzir o menor nível novo junto com o pool secundário; depois favorecer esse nível; misturar os dois novos; por fim favorecer o maior nível novo com maior pressão. Na Depth I começar com L1 e introduzir L2 progressivamente. Exemplo Depth III: 0–60 s L3/L4 + introdução L5; 60–120 s predomínio L5; 120–180 s L5/L6; 180–240 s predomínio L6. Janelas são referência de pacing, não trocas abruptas; pesos e cadência exatos a calibrar. Aos 240 s surge o chefe conforme Run Progression e cessa o spawn ordinário.
+
+### Perfis de composição
+Cinco famílias de ameaça: Equilibrado (atributos intermediários, incluindo o frágil Mushroom Monster), Ágil (movimento/ataques frequentes), Resistente (HP elevado, movimento lento), Brutamontes (dano elevado e ataques mais lentos), Atirador (Ranged, incluindo conjuradores). As etiquetas históricas Frágil e Conjurador permanecem descritivas dentro das respectivas famílias, sem introduzir perfis mecânicos adicionais. Não alterar nenhuma ficha ou criar IA própria por perfil. Melee/Ranged são os únicos tipos de ataque dos comuns: alvo único, sem habilidades especiais, sem kiting, sem área ou status negativos; preservar Lightweight Enemy System.
+
+### Threat Cost / Threat Budget
+Cada tipo possui um custo interno de ameaça positivo, inicialmente igual ao Enemy Level (1–10). Enemy Director utiliza orçamento de ameaça crescente por tempo de hordas e profundidade, selecionando somente tipos elegíveis e compondo grupos dentro do orçamento disponível. Exemplo de 20 pontos: 20 L1, 10 L2, 4 L5 ou 2 L10, somente se o nível for elegível; não supor equivalência real de dificuldade. A combinação pode misturar níveis e perfis. Custo individual configurável para futura calibração, sem alterar atributos e sem ser moeda ou informação necessária ao HUD. Não escalar orçamento pelo poder do jogador; somente eventos futuros poderão variar conforme progresso permanente.
+
+Taxa de orçamento, intervalo de emissão, pesos, limite de entidades, tratamento de excedente/limite de capacidade e pontos de spawn serão especificados/calibrados antes da implementação. Não criar dívida ilimitada de spawns nem despejar reforços represados ao retomar após chefe ou pausa. Respeitar limites técnicos; meta de 500 comuns a 60 FPS em combate completo permanece meta de medição, não cap definido.
+
+### Recompensa de Ashes
+Potencial de recompensa de cada inimigo depende de seu Enemy Level fixo (ou perfil de recompensa próprio a calibrar), nunca do tempo, profundidade ou nível global no spawn. Inimigos iguais têm a mesma distribuição de recompensa em qualquer etapa, inclusive eventos; níveis superiores devem ter potencial maior. Quantidades/probabilidades e integração com XP/Soul Bar serão definidas nos respectivos sistemas. Não introduzir cristais. Manter baseline de coleta e crédito único. Ver [Ashes & Hero Souls](ashes-system.md).
+
+### Aceite adicional
+Testar elegibilidade de cada profundidade, progressão gradual, composição mista, custo e orçamento, ausência de multiplicadores, interrupção durante chefes, recompensa independente do momento de spawn e proteção contra acúmulo de spawns. Testar Hero Lab com os mesmos resolvers sem afetar saves. Medir composição, densidade, Ashes/min, tempo para matar, dano à torre e perdas de heróis por profundidade. Números e pacing final continuam sujeitos a playtest.
 
 ## Chefes — referência provisória
 

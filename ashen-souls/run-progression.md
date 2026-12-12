@@ -1,6 +1,6 @@
 # Ashen Souls — Run Progression 1.1 · Estrutura e progressão da partida
 
-**12/12/2026 — Estrutura aprovada pelo desenvolvedor.** Especificação de design, não comprovação de implementação. Prevalece sobre o escalonamento legado por cristais, ondas com pausas e a proposta anterior de reforços comuns durante chefes. Complementa o [Master GDD 0.19](index.html).
+**12/12/2026 — Estrutura aprovada pelo desenvolvedor.** Especificação de design, não comprovação de implementação. Prevalece sobre o escalonamento legado por cristais, ondas com pausas e a proposta anterior de reforços comuns durante chefes. Complementa o [Master GDD 0.20](index.html).
 
 ## 1. Visão e loop
 Battle é o único modo inicial. Santuário → adquirir Soul Contracts e equipar relíquias → preparação na arena/reencarnação automática → Batalhar → hordas contínuas, cartas, XP, eventos e chefes → resultados → metaprogressão → próxima tentativa. A arena é contínua; não trocar de cena nem reiniciar torre, heróis, posições ou buffs aplicáveis entre profundidades. Torre destruída = derrota; Demon Lord derrotado com torre viva = vitória; derrota simultânea tem precedência como baseline. A perda de todos os heróis não encerra a run enquanto a torre estiver viva.
@@ -22,6 +22,12 @@ Cinco profundidades como baseline aprovado; total de 20 minutos de hordas mais d
 - Inimigo tem nível e atributos próprios fixos no catálogo. Não alterar HP máximo, ATK, MOVE SPD, cadência, alcance ou outros atributos por tempo, profundidade, poder do jogador, recorde, composição, escala ou multiplicador de spawn. Enemy Level não é Run Depth. HP atual pode variar naturalmente em combate. Balanceamento editorial posterior do catálogo é permitido mediante aprovação; não é escalonamento dinâmico.
 - Dificuldade emerge da introdução de inimigos mais fortes, mistura de perfis, quantidade e frequência, sem inflar atributos. Preservar Lightweight Enemy System, IA e limites técnicos. Limite simultâneo será determinado por medição; meta técnica de 500 comuns a 60 FPS em combate completo não equivale a cap aprovado.
 - Progressão permanente deve facilitar os trechos iniciais. Eventos surpresa podem variar conforme conquistas/poder permanente e aparecer mais cedo (ex.: invasão nos primeiros 8 minutos); não modificar a dificuldade-base dos mesmos trechos nem escalar atributos. Critérios de elegibilidade, invasões e desbloqueio de chefes secretos ficam explicitamente fora do escopo atual. Não implementar esses gatilhos ainda.
+
+### Distribuição aprovada (Enemy Catalog & Balance 1.1)
+- Depth I: predominantes L1–2; sem secundários. Depth II: L3–4 + L1–2; Depth III: L5–6 + L3–4; Depth IV: L7–8 + L5–6; Depth V: L9–10 + L7–8. Introduzir seis novos tipos por etapa; variar pesos continuamente durante os 240 s. Níveis mais antigos podem retornar por eventos, não pelo pool ordinário.
+- Threat Cost inicial = Enemy Level. O Enemy Director compõe grupos elegíveis por orçamento crescente, respeitando quantidade de vivos e limites técnicos. Custo por tipo e curva de orçamento configuráveis; valores/ritmo a calibrar, não escalar pelo poder do jogador nem alterar atributos.
+- Cinco famílias: Equilibrado, Ágil, Resistente, Brutamontes, Atirador (inclui conjurador). São classificações de composição, não novas IAs. Apenas Melee/Ranged de alvo único em comuns, sem especiais.
+- Potencial de Ashes vinculado ao nível/ficha fixa do inimigo, nunca à profundidade/tempo. Quantidades e probabilidades ainda pendentes. Ver [Enemy Catalog & Balance 1.1](enemy-catalog.md).
 
 ## 4. Fases da profundidade
 1. Horde Phase: spawns contínuos por 4 minutos.
