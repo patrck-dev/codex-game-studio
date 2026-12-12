@@ -1,6 +1,6 @@
 # Ashen Souls — Run Progression 1.1 · Estrutura e progressão da partida
 
-**12/12/2026 — Estrutura aprovada pelo desenvolvedor.** Especificação de design, não comprovação de implementação. Prevalece sobre o escalonamento legado por cristais, ondas com pausas e a proposta anterior de reforços comuns durante chefes. Complementa o [Master GDD 0.22](index.html).
+**12/12/2026 — Estrutura aprovada pelo desenvolvedor.** Especificação de design, não comprovação de implementação. Prevalece sobre o escalonamento legado por cristais, ondas com pausas e a proposta anterior de reforços comuns durante chefes. Complementa o [Master GDD 0.23](index.html).
 
 ## 1. Visão e loop
 Battle é o único modo inicial. Santuário → adquirir Soul Contracts e equipar relíquias → preparação na arena/reencarnação automática → Batalhar → hordas contínuas, cartas, XP, eventos e chefes → resultados → metaprogressão → próxima tentativa. A arena é contínua; não trocar de cena nem reiniciar torre, heróis, posições ou buffs aplicáveis entre profundidades. Torre destruída = derrota; Demon Lord derrotado com torre viva = vitória; derrota simultânea tem precedência como baseline. A perda de todos os heróis não encerra a run enquanto a torre estiver viva.
@@ -32,7 +32,7 @@ Cinco profundidades como baseline aprovado; total de 20 minutos de hordas mais d
 ## 4. Fases da profundidade
 1. Horde Phase: spawns contínuos por 4 minutos.
 2. Boss Warning: aviso visual/sonoro de chegada, sem interromper indevidamente o combate; duração a definir.
-3. Boss Phase: ao chefe surgir, cessar imediatamente os novos spawns ordinários do Enemy Director e não enfileirar reforços para despejo posterior. Inimigos vivos permanecem e podem ser eliminados; não apagar entidades. Somente chefes com mecânica explícita poderão invocar reforços próprios (Nethrion e Thal’Zerath; limites a definir); não usar hordas regulares durante a luta. Cartas, XP e reposicionamento permanecem operantes.
+3. Boss Phase: ao chefe surgir, cessar imediatamente os novos spawns ordinários do Enemy Director e não enfileirar reforços para despejo posterior. Inimigos vivos permanecem e podem ser eliminados; não apagar entidades. Somente chefes com mecânica explícita poderão invocar reforços próprios (Nethrion e Thal’Zerath; limites a definir); não usar hordas regulares durante a luta. Cartas, XP e reposicionamento permanecem operantes; morte lógica do chefe concede +10 XP coletiva aos heróis vivos antes da entrega do baú. Herói reencarnado pela recompensa não recebe XP retroativa. Ver [Hero Progression 1.1](hero-progression.md).
 4. Boss Defeated: anunciar a derrota, entregar recompensa única em interface pausada de baú; confirmar, reencarnar herói, contabilizar recursos e resolver escolhas pendentes antes da transição de chefes intermediários. Sem cura integral, ressurreição ou reset automático. Recompensa de chefe final integra encerramento/vitória, sem nova profundidade.
 5. Depth Transition: breve respiro de hordas, cenário muda suavemente (chão, iluminação, decoração, paleta, áudio); novas hordas surgem gradualmente. Janela inicial proposta de aproximadamente 10 s, a calibrar; não é pausa geral de simulação obrigatória. Nenhuma pausa tradicional entre ondas. A próxima fase de 4 minutos começa quando a transição termina; preservar entidades e efeitos.
 
@@ -41,7 +41,7 @@ Todo chefe principal derrotado entrega um baú com exatamente 1 Soul Contract, u
 Recompensas de chefes secretos ou invasões ficam em aberto.
 
 ## 6. HUD e feedback
-Topo: profundidade atual e total (I/V etc.), nome da região quando definido, tempo total de combate, contagem regressiva para próximo chefe durante hordas, indicador de progresso dos marcos/chefes e Soul Bar apenas com preenchimento visual, sem valor atual/limiar numérico. Durante chefe, substituir contagem por estado de confronto; durante transição, mostrar avanço. HUD de recursos da run: Ashes e Hero Souls distinguíveis. Torre com barra de HP; heróis com HP, carga de skill, nível e aura no nível 5; cooldown de reposicionamento; chefe com nome e barra global de HP no HUD, 1–3 caveiras sobre sprite. Aviso de derrota e baú, feedback de transição e eventos sem ocultar arena desnecessariamente. Resultados: vitória/derrota, profundidade, duração, chefes, inimigos, recursos, almas despertas e relíquias. Layout final com designer; valores de interface ilustrativos não fixam balanceamento.
+Topo: profundidade atual e total (I/V etc.), nome da região quando definido, tempo total de combate, contagem regressiva para próximo chefe durante hordas, indicador de progresso dos marcos/chefes e Soul Bar apenas com preenchimento visual, sem valor atual/limiar numérico. Durante chefe, substituir contagem por estado de confronto; durante transição, mostrar avanço. HUD de recursos da run: Ashes e Hero Souls distinguíveis. Torre com barra de HP; heróis com HP, carga de skill, pequeno indicador de nível, XP detalhada em tooltip e aura no nível 5; cooldown de reposicionamento; chefe com nome e barra global de HP no HUD, 1–3 caveiras sobre sprite. Aviso de derrota e baú, feedback de transição e eventos sem ocultar arena desnecessariamente. Resultados: vitória/derrota, profundidade, duração, chefes, inimigos, recursos, almas despertas e relíquias. Layout final com designer; valores de interface ilustrativos não fixam balanceamento.
 
 ## 7. Progressões independentes
 | Sistema | Gatilho |
@@ -49,7 +49,7 @@ Topo: profundidade atual e total (I/V etc.), nome da região quando definido, te
 | Run Depth | Derrota de chefe principal |
 | Hordas | Tempo ativo da fase + profundidade e catálogo |
 | Soul Bar | Ashes absorvidas, sem consumo de saldo permanente |
-| Hero Level | XP individual, fórmula a detalhar |
+| Hero Level | XP coletiva +1 por comum, +10 por chefe, para cada herói vivo; nível individual 1–5, limiares 15/40/75/120 |
 | Metaprogressão | Melhorias globais, almas despertas, Hero Souls, relíquias, conquistas |
 
 Não existem cristais como recurso do jogo atual, conforme confirmação do desenvolvedor. Ashes são absorvidas pela torre, alimentam a Soul Bar e compram melhorias globais. Hero Souls são outro recurso, destinado às melhorias individuais dos heróis despertos. Não vincular a dificuldade ao total de Ashes coletadas.
