@@ -19,34 +19,34 @@ Referências: [Bestiário interativo](mobs/), [Enemy System 2.0](enemy-system-2.
 |---:|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Mushroom Monster | Melee | 2 | 0.5 | 35 | 1.1 | 32 | Frágil |
 | 1 | Goblin Warrior | Melee | 3 | 0.7 | 45 | 1 | 32 | Equilibrado |
-| 1 | Skeleton Crawler | Melee | 2 | 0.6 | 55 | 0.9 | 32 | Ágil |
+| 1 | Orc Warrior | Melee | 3 | 0.8 | 40 | 1.2 | 32 | Brutamontes |
 | 2 | Goblin Archer | Ranged | 2 | 0.7 | 40 | 1.2 | 64 | Atirador |
 | 2 | Skeleton Warrior | Melee | 4 | 0.8 | 38 | 1.1 | 32 | Resistente |
-| 2 | Undead Hound | Melee | 3 | 0.7 | 65 | 0.85 | 32 | Ágil |
+| 2 | Werewolf | Melee | 3 | 0.7 | 72 | 0.8 | 32 | Ágil |
 | 3 | Goblin Assassin | Melee | 3 | 0.9 | 68 | 0.8 | 32 | Ágil |
 | 3 | Kobold Archer | Ranged | 3 | 0.9 | 45 | 1.15 | 64 | Atirador |
 | 3 | Bone Spider | Melee | 4 | 0.8 | 52 | 0.95 | 32 | Equilibrado |
 | 4 | Goblin Mage | Ranged | 3 | 1.2 | 38 | 1.3 | 64 | Conjurador |
 | 4 | Skeleton Dagger Thrower | Ranged | 4 | 1 | 48 | 1 | 64 | Atirador |
 | 4 | Spiked Toad | Melee | 5 | 1.1 | 38 | 1.15 | 32 | Resistente |
-| 5 | Orc Warrior | Melee | 6 | 1.4 | 40 | 1.2 | 32 | Brutamontes |
+| 5 | Skeleton Crawler | Melee | 5 | 1 | 55 | 0.9 | 32 | Ágil |
 | 5 | Skull Crab | Melee | 7 | 1 | 34 | 1.1 | 32 | Resistente |
 | 5 | Cursed Scarecrow | Melee | 5 | 1.1 | 52 | 0.95 | 32 | Equilibrado |
-| 6 | Skeleton Butcher | Melee | 7 | 1.6 | 38 | 1.25 | 32 | Brutamontes |
 | 6 | Skeleton Chain Whipper | Melee | 6 | 1.3 | 44 | 1 | 32 | Equilibrado |
 | 6 | Coffin Slug | Melee | 9 | 1.3 | 30 | 1.2 | 32 | Resistente |
+| 6 | Spectral Jellyfish | Melee | 7 | 1.4 | 46 | 1.1 | 32 | Equilibrado |
 | 7 | Headless Warrior | Melee | 8 | 1.7 | 43 | 1.15 | 32 | Brutamontes |
 | 7 | Branch Golem | Melee | 11 | 1.6 | 30 | 1.3 | 32 | Resistente |
 | 7 | Plague Doctor | Ranged | 6 | 1.5 | 42 | 1.25 | 64 | Conjurador |
-| 8 | Werewolf | Melee | 8 | 1.5 | 72 | 0.8 | 32 | Ágil |
+| 8 | Undead Hound | Melee | 8 | 1.5 | 65 | 0.85 | 32 | Ágil |
 | 8 | Evil Treant | Melee | 12 | 1.9 | 32 | 1.35 | 32 | Resistente |
 | 8 | Sorcerer | Ranged | 7 | 1.9 | 38 | 1.35 | 64 | Conjurador |
 | 9 | Frost Wraith | Ranged | 8 | 1.8 | 49 | 1.15 | 64 | Conjurador |
 | 9 | Lantern Wraith | Ranged | 9 | 2 | 40 | 1.3 | 64 | Conjurador |
 | 9 | Crystal Beast | Melee | 14 | 2.1 | 36 | 1.3 | 32 | Resistente |
+| 10 | Skeleton Butcher | Melee | 13 | 2.5 | 38 | 1.25 | 32 | Brutamontes |
 | 10 | Purple Insect Demon | Melee | 11 | 2 | 70 | 0.9 | 32 | Ágil |
 | 10 | Skeletal Bishop | Ranged | 9 | 2.4 | 36 | 1.45 | 64 | Conjurador |
-| 10 | Spectral Jellyfish | Melee | 12 | 2.1 | 46 | 1.1 | 32 | Equilibrado |
 
 Total: 30 comuns, 21 Melee e 9 Ranged.
 
