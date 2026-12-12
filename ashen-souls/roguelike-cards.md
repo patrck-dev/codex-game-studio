@@ -3,7 +3,7 @@
 **12/12/2026 — Direção aprovada; implementação pendente.** [Master GDD](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md).
 
 ## Soul Bar
-Barra de Almas no topo do HUD. Cada absorção de Ashes pela torre soma seu valor ponderado ao progresso temporário e à recompensa permanente; preencher a barra não gasta moeda. A cada limiar, pausar simulação e apresentar exatamente três cartas; escolher exatamente uma. Limiar crescente, excedente preservado e escolhas acumuladas processadas sequencialmente. Curva e frequência a balancear. Reconciliar drops na conclusão da run somente para recompensa permanente, sem abrir cartas após fim da batalha.
+Barra de Almas no topo do HUD. Cada absorção de Ashes pela torre soma seu valor ponderado ao progresso temporário e à recompensa permanente; preencher a barra não gasta moeda. A cada limiar, pausar simulação e apresentar exatamente três cartas; escolher exatamente uma. Limiar crescente, excedente preservado e escolhas acumuladas processadas sequencialmente. Curva e frequência a balancear. Ashes de baú de chefe intermediário também alimentam a barra; confirmar recompensa pausada primeiro, resolver escolhas acumuladas (incluindo mira) antes de iniciar a transição. Não abrir cartas após vitória/derrota. Ver [Boss System 1.0](boss-system.md). Reconciliar drops na conclusão da run somente para recompensa permanente, sem abrir cartas após fim da batalha.
 
 ## Categorias
 | Tipo | Efeito |

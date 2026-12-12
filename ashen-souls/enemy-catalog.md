@@ -80,20 +80,20 @@ Potencial de recompensa de cada inimigo depende de seu Enemy Level fixo (ou perf
 ### Aceite adicional
 Testar elegibilidade de cada profundidade, progressão gradual, composição mista, custo e orçamento, ausência de multiplicadores, interrupção durante chefes, recompensa independente do momento de spawn e proteção contra acúmulo de spawns. Testar Hero Lab com os mesmos resolvers sem afetar saves. Medir composição, densidade, Ashes/min, tempo para matar, dano à torre e perdas de heróis por profundidade. Números e pacing final continuam sujeitos a playtest.
 
-## Chefes — referência provisória
+## Chefes — classificação aprovada e atributos provisórios
 
-Os oito chefes do catálogo têm níveis de ameaça sugeridos e um perfil numérico inicial de ataque básico melee. Não define a ordem real de aparição, caveiras, habilidades ou o Demon Lord final. Boss mantém runtime próprio; os valores abaixo não substituem as suas mecânicas atuais.
+Os oito chefes regulares têm classificação por caveiras aprovada e atributos numéricos provisórios de ataque básico melee. Depth I/II: Lesser (1); III: Greater (2); IV: Supreme (3); V: Demon Lord garantido, ainda não especificado. Consultar [Boss System 1.0](boss-system.md) para seleção, habilidades, HUD e recompensas. Boss mantém runtime próprio; números abaixo não substituem mecânicas atuais. Level histórico de ameaça é referência editorial, não multiplicador nem regra de seleção.
 
-| Level | Boss | Attack Type (básico) | HP Max | ATK | MOVE SPD | ATK Interval | ATK Range | Perfil |
-|---:|---|---|---:|---:|---:|---:|---:|---|
-| 3 | Varkhan, the Crimson Executioner | Melee | 24 | 1.5 | 35 | 1.5 | 48 | Carrasco |
-| 4 | Ghorvak, the Bone Devourer | Melee | 32 | 1.8 | 40 | 1.45 | 48 | Predador |
-| 5 | Morghast, the Profane Root | Melee | 42 | 2 | 30 | 1.6 | 48 | Colosso |
-| 6 | Zyrax, the Abyssal Stinger | Melee | 50 | 2.2 | 48 | 1.4 | 48 | Predador |
-| 7 | Dolmorr, the Herald of the Final Bell | Melee | 64 | 2.6 | 30 | 1.7 | 48 | Colosso |
-| 8 | Nethrion, the Soul Warden | Melee | 76 | 2.8 | 34 | 1.55 | 48 | Carcereiro |
-| 9 | Aureth, the Fallen Saint | Melee | 90 | 3 | 45 | 1.3 | 48 | Duelista |
-| 10 | Thal’Zerath, the Profane Inquisitor | Melee | 110 | 3.2 | 38 | 1.45 | 48 | Inquisidor |
+| Level | Boss | Caveiras | Attack Type (básico) | HP Max | ATK | MOVE SPD | ATK Interval | ATK Range | Perfil |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---|
+| 3 | Varkhan, the Crimson Executioner | 1 | Melee | 24 | 1.5 | 35 | 1.5 | 48 | Carrasco |
+| 4 | Ghorvak, the Bone Devourer | 1 | Melee | 32 | 1.8 | 40 | 1.45 | 48 | Predador |
+| 5 | Morghast, the Profane Root | 1 | Melee | 42 | 2 | 30 | 1.6 | 48 | Colosso |
+| 6 | Zyrax, the Abyssal Stinger | 2 | Melee | 50 | 2.2 | 48 | 1.4 | 48 | Predador |
+| 7 | Dolmorr, the Herald of the Final Bell | 2 | Melee | 64 | 2.6 | 30 | 1.7 | 48 | Colosso |
+| 8 | Nethrion, the Soul Warden | 2 | Melee | 76 | 2.8 | 34 | 1.55 | 48 | Carcereiro |
+| 9 | Aureth, the Fallen Saint | 3 | Melee | 90 | 3 | 45 | 1.3 | 48 | Duelista |
+| 10 | Thal’Zerath, the Profane Inquisitor | 3 | Melee | 110 | 3.2 | 38 | 1.45 | 48 | Inquisidor |
 
 ## Validação futura
 
