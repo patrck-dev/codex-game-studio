@@ -15,7 +15,7 @@ Todos os heróis reencarnam no nível 1, com atributos de classe/tier e melhoria
 - Invocações não são heróis recrutados e não recebem nível ou despertar por este sistema. Uma eliminação causada por invocação concede a mesma XP coletiva de qualquer outra; seu invocador vivo recebe somente a mesma XP dos demais.
 - Heróis mortos, ainda não reencarnados ou fora da run não recebem XP. Nenhuma recompensa retroativa. Processar cada morte uma única vez, independentemente de hits simultâneos ou duração de efeitos visuais. Não usar coleta de Ashes como gatilho de XP. Recompensas de baú não concedem XP adicional; heróis recrutados pelo baú não recebem retroativamente XP daquele chefe.
 - Conceder XP de chefe no evento de morte lógica, antes da entrega do baú e encerramento válido da run, respeitando a precedência de derrota simultânea. Herói precisa estar vivo no momento de receber XP; não ressuscitar por level up. Eventos de morte/encerramento simultâneos exigem ordem determinística e teste.
-- A distribuição pode ser processada pelo evento coletivo de morte, sem rastrear histórico de dano, cura, buffs ou objetos de XP. Classes de suporte evoluem pelas mesmas regras.
+- A carta passiva Soul Growth concede +20% de XP por aquisição, até 3, uniformemente aos heróis vivos elegíveis; manter XP fracionária/acumulador equivalente, sem arredondar para zero o bônus por morte. Não reintroduzir crédito individual. Ver [Roguelike Cards 1.2](roguelike-cards.md). A distribuição pode ser processada pelo evento coletivo de morte, sem rastrear histórico de dano, cura, buffs ou objetos de XP. Classes de suporte evoluem pelas mesmas regras.
 
 ## 3. Curva de experiência
 | Evolução | XP adicional | XP acumulada |

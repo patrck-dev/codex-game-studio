@@ -1,6 +1,6 @@
-# Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.1
+# Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.2
 
-**12/12/2026 — Direção aprovada; implementação pendente.** [Master GDD](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md).
+**12/12/2026 — Catálogo inicial de 51 cartas, regras e pesos aprovados pelo desenvolvedor.** Valores, limites e probabilidades configuráveis para playtest; implementação e validação pendentes. [Master GDD 0.24](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
 
 ## Soul Bar
 Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
@@ -11,22 +11,144 @@ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não 
 - Ashes do baú intermediário (10 no baseline) alimentam a barra; confirmar recompensa pausada primeiro, resolver escolhas acumuladas (incluindo mira) antes da transição. Reconciliação final apenas para recompensa permanente; não abrir cartas após vitória ou derrota.
 - Preenchimento suave, brilho de coleta, feedback de proximidade do limiar e efeito visual/sonoro de conclusão; sem contagem numérica na Soul Bar. Ver [Ashes System 1.2](ashes-system.md) e [Boss System](boss-system.md).
 
-## Categorias
-| Tipo | Efeito |
+## 1. Catálogo inicial e pesos de categoria
+| Categoria | Quantidade | Peso-base |
+|---|---:|---:|
+| Active Offensive | 6 | 20 |
+| Active Support | 6 | 15 |
+| Passive Hero | 12 | 25 |
+| Passive Tower | 6 | 10 |
+| Hero Recruitment | 14 | 10 |
+| Soul Contract | 3 | 15 |
+| World Event | 4 | 5 |
+| Total | 51 | 100 |
+
+Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 30 cartas de efeitos ativos/passivos, 17 de recrutamento/contrato e 4 de eventos; eventos dependem da próxima especificação. IDs estáveis, dados e textos localizáveis.
+
+## 2. Active Offensive (6)
+| Carta | PT-BR | Efeito | Raio |
+|---|---|---|---|
+| Meteor Shower | Chuva de Meteoros | 5 de dano por inimigo; impacto único | 100 px |
+| Thunderstrike | Golpe Trovejante | 12 de dano por inimigo; impacto único | 40 px |
+| Inferno | Inferno | 2 de dano por pulso de 1 s; 6 s, 6 pulsos | 85 px |
+| Divine Judgment | Julgamento Divino | 6 de dano; 12 contra chefes; impacto único | 70 px |
+| Abyssal Rift | Fenda Abissal | 1,5 de dano por pulso de 1 s; 8 s, 8 pulsos | 120 px |
+| Arrow Rain | Chuva de Flechas | 3 de dano por pulso de 1 s; 3 s, 3 pulsos | 75 px |
+
+Dano fixo de carta, não multiplicado automaticamente pelo ATK de um herói. Círculo direcionado pelo mouse, sem fogo amigo. Impactos únicos atingem inimigos vivos dentro da geometria; danos distintos de Divine Judgment para comum/chefe não se somam. Áreas persistentes fixas, pulsos após 1 s de simulação ativa até e incluindo duração, sem impacto adicional em t=0. Reavaliar candidatos a cada pulso. Reutilizar resolver compartilhado, sem status negativos, DoT vinculado à entidade, slow, root, corrosão ou vulnerabilidade nos comuns. Áreas distintas coexistem e aplicam hits independentes, conforme contrato Persistent Damage Area. Limites técnicos de alvos/áreas ainda sujeitos a stress test, sem importar automaticamente o cap de skills dos heróis; intenção aprovada é atingir todos os alvos abrangidos. Nenhuma nova invocação de herói por habilidade ofensiva.
+
+## 3. Active Support (6)
+| Carta | PT-BR | Efeito | Raio/alvo |
+|---|---|---|---|
+| Divine Healing | Cura Divina | Cura instantânea de 60% do HP máximo de cada herói vivo atingido | 100 px |
+| Sacred Ground | Solo Sagrado | Cura de 10% do HP máximo por pulso de 1 s; 8 s, 8 pulsos; reavaliar heróis presentes | 100 px |
+| Battle Fury | Fúria de Batalha | +30% ATK e +20% frequência de ataque básico por 10 s aos heróis atingidos | 100 px |
+| Guardian's Blessing | Bênção do Guardião | Redução de 40% do dano recebido por 8 s nos heróis atingidos | 100 px |
+| Tower Restoration | Restauração da Torre | Cura instantânea de 25% do HP máximo da torre; automática, sem mira | Torre |
+| Arcane Renewal | Renovação Arcana | Completa imediatamente a carga da skill especial dos heróis atingidos; ativação respeita condições normais | 90 px |
+
+Mira de área para todas exceto Tower Restoration, que resolve imediatamente na seleção. Efeitos de alvo instantâneo aplicam somente a heróis vivos abrangidos no cast; Sacred Ground reavalia presença por pulso. Cura limitada ao HP máximo, sem ressurreição. Buffs temporários idênticos não somam; renovar duração. Battle Fury modifica frequência básica, não Skill CDR. Arcane Renewal completa a carga, sem alterar cooldown base, forçar ação durante pausa ou violar requisitos de alvo, recuperação ou limite de invocações. Buffs temporários e áreas começam a contar tempo somente com simulação ativa.
+
+## 4. Passive Hero (12)
+| Carta | PT-BR | Efeito por aquisição | Limite |
+|---|---|---|---:|
+| Vitality | Vitalidade | +10% HP máximo | 5 |
+| Warrior's Might | Poder do Guerreiro | +10% ATK | 5 |
+| Battle Tempo | Ritmo de Batalha | +10% frequência de ataque básico (ATK SPD) | 5 |
+| Swift Souls | Almas Velozes | +10% MOVE SPD | 3 |
+| Extended Reach | Alcance Ampliado | +10% ATK REACH | 3 |
+| Arcane Mastery | Maestria Arcana | +5 pontos percentuais de Skill CDR | 3 |
+| Soul Growth | Crescimento da Alma | +20% XP coletiva recebida por herói | 3 |
+| Iron Will | Vontade de Ferro | +5 pontos percentuais de redução de dano recebido | 3 |
+| Vanguard | Vanguarda | +20% HP máximo de heróis melee | 2 |
+| Marksman's Focus | Foco do Atirador | +20% dano do ataque básico de heróis ranged | 2 |
+| Sacred Devotion | Devoção Sagrada | +20% cura produzida pelas habilidades dos heróis | 2 |
+| Giant Slayer | Matador de Gigantes | +15% dano causado por heróis contra chefes | 3 |
+
+Efeitos durante a run inteira, em heróis presentes e futuros, sem persistência entre runs. Aquisições idênticas somam linearmente, não de forma composta; carta sai do pool no cap. Para especializações, melee/ranged é classificação explícita do ataque básico da classe, não inferida pela posição atual. Sacred Devotion afeta cura das habilidades de heróis, não cartas ativas ou level up. Soul Growth mantém XP coletiva igual por herói elegível e aceita XP fracionária ou acumulador equivalente, sem arredondamento por morte que anule o bônus. Invocações não são heróis recrutados; sua interação com modificadores será definida no resolver, sem duplicar efeitos. Redução de dano e Skill CDR devem respeitar limites globais configuráveis (valores a definir). Composição com bônus de nível, maestrias, relíquias, cartas distintas e buffs de skills precisa de ordem explícita no resolver antes de implementar. Não duplicar ATK SPD ou confundir frequência com redução percentual de intervalo.
+
+## 5. Passive Tower (6)
+| Carta | PT-BR | Efeito por aquisição | Limite |
+|---|---|---|---:|
+| Fortification | Fortificação | +15% HP máximo da torre | 5 |
+| Tower Might | Poder da Torre | +15% dano da torre | 5 |
+| Rapid Fire | Disparo Rápido | +10% frequência de ataque da torre | 5 |
+| Watchtower | Torre de Vigia | +10% alcance de ataque da torre | 3 |
+| Reinforced Walls | Muralhas Reforçadas | +5 pontos percentuais de redução de dano recebido pela torre | 3 |
+| Sacred Repairs | Reparos Sagrados | Regenera 0,5% do HP máximo da torre por segundo | 2 |
+
+Acúmulo linear e duração até fim da run. Sacred Repairs usa tempo de simulação ativo; verificar risco de trivializar hordas iniciais. Aumento de HP máximo por passivas (herói/torre) preserva HP absoluto perdido: novo HP = novo máximo − (máximo anterior − HP anterior), limitado ao intervalo válido; não equivale à cura integral de level up. Não ressuscitar heróis mortos nem restaurar torre destruída.
+
+## 6. Hero Recruitment (14)
+| Tier | Cartas individuais (uma por classe) |
 |---|---|
-| Active Offensive | Dano direcionado pelo mouse (ex.: chuva de meteoros) |
-| Active Support | Cura/buff em área direcionados pelo mouse |
-| Passive Hero | Buff dos heróis durante a run |
-| Passive Tower | Buff da torre durante a run |
-| Specific Hero | Reencarnação imediata de classe identificada |
-| Soul Contract | Reencarnação automática de um herói do tier do contrato, sem custo de moedas |
-| Event | Desencadeia evento no mundo |
+| T1 | Reincarnate Knight, Reincarnate Archer, Reincarnate Mage, Reincarnate Assassin |
+| T2 | Reincarnate Guardian, Reincarnate Barbarian, Reincarnate Cleric, Reincarnate Firemage, Reincarnate Bard |
+| T3 | Reincarnate Paladin, Reincarnate Lancer, Reincarnate Druid, Reincarnate Necromancer, Reincarnate Alchemist |
 
-Exemplos não são catálogo definitivo. Três opções distintas por oferta; cartas podem repetir em ofertas posteriores se elegíveis. Evitar opções estruturalmente impossíveis (efeito atingiu cap, recrutamento impossível, evento incompatível); não confundir isso com uma opção circunstancialmente pouco útil. Ponderação contextual por chances, nunca garantia ou imposição de categoria: favorecer heróis/contratos quando há poucos ou nenhum herói, reduzir chance de cura quando todos estão saudáveis, favorecer recuperação de torre crítica quando elegível. Pesos, condições, limites, stacking, fallback de pool e catálogo serão definidos exclusivamente na etapa de cartas. Não implementar regras de chances agora. Rare e Epic Contracts podem aparecer nas cartas independentemente dos desbloqueios da loja, permitindo conhecer e posteriormente despertar heróis de tiers superiores ao atingir nível 5. Desbloqueio da loja controla somente compra pré-run. Probabilidades por profundidade a definir. Não confundir categoria de carta, tier fixo do herói ou dificuldade do chefe.
+Cada carta identifica a classe e reencarna exatamente um herói de nível 1, XP 0, aplicando melhorias permanentes e passivas da run. Duplicatas permitidas; não exigir descoberta/despertar anterior. Sem XP retroativa. Utilizar spawn válido comum, sem moeda ou oferta de loja.
 
-## Estados e fluxo
-Combate → limiar → escolha pausada → (passiva, herói, contrato ou evento: aplicar uma vez) ou (ativa: esconder cartas e permanecer pausado em modo de mira). No modo de mira, indicador de área acompanha cursor; clique em posição válida conjura uma única vez e retoma simulação, salvo outra escolha já enfileirada. Clique inválido não consome a carta. Não permitir drag/reposicionamento simultâneo. A regra de cancelamento/retorno à escolha e aplicação de efeitos temporizados deve ser detalhada antes de implementação; não deixar jogador preso nem perder escolha. Pausar tempo de simulação, relógios, movimentação, ataques, skills, cooldowns, buffs, eventos temporizados, spawns e deslocamento das Ashes; manter UI, cursor e resolução da escolha operantes. Não armazenar habilidades ativas nem criar inventário/atalhos para elas: uso imediato após mira válida.
-Habilidades do jogador não substituem básicos ou especiais automáticos; ATK SPD continua exclusivo dos básicos e Skill CDR dos especiais. Passivas de cartas não persistem entre runs. Usar resolver de combate compartilhado, inclusive para áreas persistentes; não reintroduzir status negativos removidos dos comuns sem nova decisão.
+## 7. Soul Contract (3)
+| Carta | Resultado |
+|---|---|
+| Common Soul Contract | 1 herói aleatório T1 |
+| Rare Soul Contract | 1 herói aleatório T2 |
+| Epic Soul Contract | 1 herói aleatório T3 |
 
-## Aceite futuro
-3 opções distintas e elegíveis, nenhuma garantia contextual de categoria, escolha única mesmo com duplo clique, pausa efetiva de combate/cooldowns/spawns, excedente e múltiplos limiares corretos, nenhuma compra com moeda por carta, mira bloqueia drag, confirmação única, aplicação real dos buffs/dano/cura, nenhum efeito permanente indevido, nenhuma carta após término. Catálogo orientado a dados, textos localizados e efeitos reais testáveis.
+Resolver automaticamente, sem moedas, oferta de loja ou abertura manual. Contratos de cartas independem dos desbloqueios permanentes. Peso de categoria maior que recrutamento específico (15 vs 10). Classe elegível sorteada uniformemente dentro do tier como baseline de cartas; não mudar preços/pesos da loja por consequência. Tiers de contrato exatos.
+
+## 8. World Event (4)
+| Carta | PT-BR | Evento |
+|---|---|---|
+| Cursed Altar | Altar Amaldiçoado | Cria altar que invoca inimigos |
+| Forgotten Treasure | Tesouro Esquecido | Cria baú especial (Sealed Chest) |
+| Treasure Goblin | Goblin do Tesouro | Cria criatura que carrega recompensas |
+| Abyssal Portal | Portal Abissal | Cria portal com ameaças especiais |
+
+Quatro cartas aprovadas; manter desabilitadas até definição e implementação dos respectivos eventos. Recompensas, duração, condições, spawn, sucesso/falha, limites e elegibilidade detalhados na etapa World Events. Sem cartas de invasão/chefes secretos nesta versão. Cartas de eventos ficam inelegíveis durante Boss Phase e quando conflitarem com evento ativo; não introduzir hordas regulares durante chefes.
+
+## 9. Sorteio e pesos contextuais
+Cada oferta contém exatamente três IDs distintos, amostrados sem reposição dentro da oferta; uma única escolha, gratuita, sem cronômetro ou reroll. Sorteio em duas etapas: categoria proporcional ao peso-base ajustado, depois carta elegível dentro da categoria (recrutamento/contrato: tier intermediário). Renormalizar após retirar opções já sorteadas e categorias vazias. Não garantir diversidade de categorias ou categoria por circunstância. Cartas podem repetir em ofertas futuras quando elegíveis.
+
+| Heróis vivos | Multiplicador de peso das categorias Hero Recruitment e Soul Contract |
+|---:|---:|
+| 0 | ×4 |
+| 1 | ×2,5 |
+| 2 | ×1,5 |
+| 3+ | ×1 |
+
+| Circunstância | Cartas afetadas | Multiplicador |
+|---|---|---:|
+| HP médio dos heróis vivos abaixo de 40% | Divine Healing, Sacred Ground | ×2 |
+| Todos os heróis vivos com HP cheio | Divine Healing, Sacred Ground | ×0,25 |
+| Torre abaixo de 30% de HP | Tower Restoration | ×3 |
+| Torre com HP cheio | Tower Restoration | ×0,25 |
+
+Sem condição ativa, multiplicador 1. HP médio é média das frações HP atual/máximo dos vivos, não média absoluta. Não aplicar modificadores de HP a toda categoria de suporte. Convenção técnica para implementar os pesos por carta sem viés pelo tamanho do catálogo: distribuir o peso da categoria entre as cartas elegíveis proporcionalmente aos seus pesos internos de referência (iguais por padrão, ou via tier para recrutamento); aplicar multiplicadores contextuais individuais e usar a soma resultante como peso efetivo da categoria. O sorteio interno usa essas mesmas contribuições. Categorias sem opção elegível têm peso zero. Assim, sem modificadores, o peso-base da categoria é preservado independentemente da quantidade de cartas elegíveis. Recalcular por slot. Esta normalização detalha a proposta aprovada; validar com simulações de distribuição e playtest, não confundir pesos condicionais com chances de obter uma carta em uma oferta inteira.
+
+### Tier condicional para recrutamento e contrato
+| Depth | T1 | T2 | T3 |
+|---|---:|---:|---:|
+| I | 75% | 20% | 5% |
+| II | 60% | 30% | 10% |
+| III | 45% | 40% | 15% |
+| IV | 30% | 45% | 25% |
+| V | 20% | 40% | 40% |
+
+Aplicar após a categoria sorteada; renormalizar tiers sem opções elegíveis restantes, escolher classe uniformemente no tier para recrutamento específico. Para contrato, cada tier corresponde a um único ID; a classe só é sorteada quando o contrato é consumido. T3 possível desde Depth I, independente da loja.
+
+### Elegibilidade
+- Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido); remover eventos não implementados, conflitantes, inelegíveis ou durante chefes.
+- Sem heróis vivos, suporte que exige heróis fica inelegível; passivas de heróis continuam elegíveis por afetarem futuros recrutamentos. Torre com HP cheio não torna Tower Restoration inelegível, apenas reduz seu peso. Heróis com HP cheio reduzem peso de cura, sem exclusão obrigatória.
+- Não confundir baixa utilidade circunstancial com impossibilidade estrutural. Sem garantia de recrutamento, recuperação ou qualquer categoria. Validar que o catálogo habilitado sempre permite três opções distintas em estados legais (efeitos ofensivos de área disponíveis mesmo para uso preventivo). Se houver menos de três, tratar como erro de configuração a corrigir; não gerar duplicatas, reroll infinito ou descartar progresso silenciosamente.
+- Fim de run encerra ofertas e efeitos, sem novas cartas. Peso/cap/frequência configuráveis.
+
+## 10. Fluxo de interface, mira e pausa
+Soul Bar completa → simulação pausada → três cartas estáveis → escolher uma → resolver uma vez. Exibir nome, categoria, ícone, efeito, área/duração se aplicável e aquisições atuais/limite em passivas. Priorizar benefício e botão de escolha; direção visual neutra, ação principal laranja, cores auxiliares sem depender só de cor. Sem valores numéricos na Soul Bar.
+- Carta ativa com mira: ocultar cartas mantendo pausa; área acompanha cursor, geometria real e feedback de alvo/posição válida. Clique esquerdo válido confirma e consome escolha; clique inválido não consome. Clique direito ou ESC retorna às mesmas três cartas, sem novo sorteio, gasto ou incremento de limiar. Bloquear drag/reposicionamento e menu de pausa conflitante durante mira.
+- Tower Restoration, passiva, recrutamento, contrato ou evento: resolução automática ao confirmar seleção, sem mira. Recrutamento aplica passivas imediatamente. Não guardar habilidades ativas, criar inventário ou atalhos para elas. Não reabrir escolha confirmada.
+- Relógios, movimento, ataques, cooldowns, buffs, eventos, spawns e deslocamento de Ashes permanecem congelados durante escolha/mira. UI e resolução operantes. Efeitos instantâneos resolvidos uma vez; áreas e buffs temporários não avançam durante pausa. Se houver múltiplas escolhas, resolver em ordem mantendo pausa, reavaliando elegibilidade da próxima oferta. Se a run terminar durante resolução, cancelar escolhas pendentes sem perder recompensa permanente legítima. Baú de chefe mantém fluxo aprovado.
+- Atualizar progresso da Soul Bar uma vez por escolha concluída; preservar excedentes, sem custo de saldo permanente. Não aplicar passivas após fim de run.
+
+## 11. Validação e balanceamento
+51 IDs distintos; confirmar contagem por categoria, efeito real, alvo/geometria, limite e acumulação por carta; testar classes melee/ranged, recrutamento posterior, XP fracionária, HP perdido, regeneração, cooldown independente, buffs idênticos, sobreposição de áreas e ausência de status nos comuns. Simular distribuição de pesos por profundidade e estado de combate, exclusão de cap/duplicatas/eventos, três opções elegíveis, inexistência de garantia contextual e contratos exatos. Verificar cancelamento de mira sem reroll, clique duplo, pausa real, excedente, fila e derrota/vitória. Hero Lab usa lógica real e não concede progresso permanente. Medir recrutamento vs passivas (risco de recrutamento dominar cedo), dano/tempo de chefes, capacidade de recuperação e desempenho de áreas. Valores de dano, cura, alcance, duração, cap e pesos são aprovados como baseline para playtest, não balanceamento final. Eventos, limites globais e composição de atributos continuam pendentes de especificação.

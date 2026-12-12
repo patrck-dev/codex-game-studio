@@ -21,5 +21,8 @@ Preservar cooldowns 7 s e 6 s respectivamente. Impacto em t=0; pulso em t=1,2,..
 - Preservar política existente para efeitos já lançados após morte do invocador. Respeitar pausa, passo lógico, reset, fim da run e atribuição de dano. Não executar pulsos após fim da área/partida; não perder pulsos válidos por frame lento.
 - Habilidades de heróis mantêm seus efeitos de suporte em aliados; este sistema não altera cura, buffs, escudos ou invocação.
 
+## Integração futura — cartas do jogador
+[Roguelike Cards 1.2](roguelike-cards.md) aprova Inferno (2 de dano/pulso, 6 s, 85 px), Abyssal Rift (1,5/pulso, 8 s, 120 px) e Arrow Rain (3/pulso, 3 s, 75 px); pulsos a cada 1 s ativo, sem impacto extra em t=0. Dano fixo de carta, sem ATK de herói por padrão. Reutilizar contrato de áreas persistentes, hits independentes em sobreposição, geometria real e pausa; limites de alvos/áreas de cartas serão calibrados por stress test, não importar automaticamente cap 8 dos heróis. Não alterar efeitos implementados de Druid/Alchemist, nem criar status negativos nos comuns. Sacred Ground usa pulsos de cura em aliados e não aplica dano/status em inimigos. Integração planejada, não implementada.
+
 ## Aceite
 Verificar impacto, exatos 5/2 pulsos, entrada/saída, limite e seleção, sobreposição, alvo morto, pausa, expiração, remoção/reset, atribuição e nenhuma alteração de status/vulnerabilidade. Teste manual em Hero Lab e partidas usando a mesma lógica; sem progresso permanente no Lab. Sem build/exportação ou testes automatizados longos; até 30 s por execução técnica.
