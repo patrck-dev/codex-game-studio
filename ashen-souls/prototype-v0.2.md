@@ -1,5 +1,7 @@
 # Ashen Souls — Especificação funcional: ajustes finais do protótipo v0.2
 
+> **12/12/2026 — Registro histórico do protótipo.** A visão 0.18 substitui pacotes, variantes de raridade, estrutura de maestrias e progressão por cristais. Ver [Master GDD](index.html) e [Roadmap](development-roadmap.md). Preservar baseline técnico compatível até migração.
+
 > **Atualização 10/12/2026 — Santuário/UI:** [Sanctuary, UI & Recruitment 1.0](sanctuary-ui-recruitment.md) é a especificação normativa para a entrega U01–U04 autorizada: loja sempre visível, abas Maestrias e Coleção, inventário de pacotes, recrutamento dentro da arena e Batalhar explícito. Substitui preparação independente e navegação anterior. Preservar economia, matriz, saves, combate e pendências de balanceamento; A01–A03 são referência de fechamento anterior, não reiniciar nem assumir concluídas. Validar estado local.
 
 > **Atualização de 10/12/2026 — Cristais:** [Crystal Drop & Collection System 1.1](crystal-system.html) é a especificação vigente de drop por nível, coleta e contabilização. Prevalece sobre regras anteriores conflitantes: exatamente um cristal por inimigo derrotado, com cor sorteada por nível; um colorido substitui o branco e nunca é adicional. O drop exclusivamente branco e o branco garantido mais extra são históricos. Os limiares e o escopo histórico de níveis não são ampliados por este update. O estado da implementação deve ser verificado no projeto local.

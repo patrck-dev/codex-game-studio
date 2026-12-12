@@ -1,5 +1,7 @@
 # Ashen Souls — Sanctuary, UI & Recruitment 1.0
 
+> **12/12/2026 — Especificação legada de UI/recrutamento.** A revisão 0.18 substitui pacotes, abertura manual, 42 variantes, matriz de raridade e coleção sem melhorias. Usar [Soul Contracts](soul-contracts.md), [Hero Progression](hero-progression.md) e [Master GDD](index.html) como direção vigente. Preservar UI/fluxo técnico compatíveis e regras de ofertas e moedas; migrar gradualmente. Relíquias e níveis agora fazem parte da visão completa, ainda não implementados.
+
 **10/12/2026 · Especificação funcional autorizada para implementação; não comprova implementação, teste ou aceite.**
 Prevalece sobre o fluxo de preparação, navegação e apresentação anteriores do [Master GDD](index.html) e da [v0.2](prototype-v0.2.md). Preserva [Hero Masteries](hero-masteries.md), [ataques básicos](hero-basic-attacks.html), [skills](hero-skills.html), [cristais](crystal-system.html) e regras de economia aprovadas. Booster Pack Heroes é referência de arquitetura de informação e densidade, não de arte, assets ou regras copiadas.
 

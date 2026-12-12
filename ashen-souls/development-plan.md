@@ -1,5 +1,7 @@
 # Ashen Souls — Plano de desenvolvimento do protótipo
 
+> **12/12/2026 — Plano histórico v0.1.** Para o produto completo consultar [Master GDD 0.18](index.html) e [Roadmap](development-roadmap.md). Não reimplementar etapas do protótipo nem regras substituídas.
+
 > **Atualização de 10/12/2026 — Cristais:** [Crystal Drop & Collection System 1.1](crystal-system.html) é a especificação vigente de drop por nível, coleta e contabilização. Prevalece sobre regras anteriores conflitantes: exatamente um cristal por inimigo derrotado, com cor sorteada por nível; um colorido substitui o branco e nunca é adicional. O drop exclusivamente branco e o branco garantido mais extra são históricos. Os limiares e o escopo histórico de níveis não são ampliados por este update. O estado da implementação deve ser verificado no projeto local.
 
 **Revisão:** 0.1 — 07/12/2026  
