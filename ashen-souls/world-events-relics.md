@@ -1,19 +1,9 @@
-# Ashen Souls — World Events & Relics 1.0
+# Ashen Souls — World Events & Relics 1.1
 
-**12/12/2026 — Direção aprovada; catálogo e implementação pendentes.** Eventos aleatórios surgem naturalmente na arena ou por cartas elegíveis; podem variar conforme progresso permanente. Invasões e chefes secretos são ideias futuras sem critérios definidos; não implementar ainda. Eventos devem gerar decisões, risco e oportunidade, não apenas recompensas gratuitas.
+**12/12/2026 — World Events aprovado; Relics permanece em discussão.** Documento de integração. A especificação vigente de eventos está em [World Events 1.0](world-events.md), vinculada ao [Master GDD 0.25](index.html).
 
-| Evento conceitual | Desafio | Recompensa candidata |
-|---|---|---|
-| Cursed Altar | Invoca inimigos até ser destruído/purificado | Hero Souls |
-| Sealed Chest | Herói permanece próximo para abrir | Tesouro |
-| Treasure Goblin | Perseguir goblin em fuga | Ashes/tesouro |
-| Abyssal Portal | Invoca minichefe ou horda | Hero Souls |
-| Fallen Hero | Resgatar espírito perdido | Herói |
-| Sacred Shrine | Interagir com santuário | Buff temporário |
-| Soul Prison | Libertar alma aprisionada | Recompensa a definir |
-| Blood Moon | Ameaça temporariamente maior | Recompensas ampliadas |
-
-Catálogo de cartas aprovado em [Roguelike Cards 1.2](roguelike-cards.md): Cursed Altar, Forgotten Treasure (Sealed Chest), Treasure Goblin e Abyssal Portal; peso-base de categoria 5, inelegíveis durante chefes ou conflito de evento. Permanecem desabilitadas até especificação e implementação dos eventos. Os demais exemplos são conceitos, não catálogo final nem regras de implementação. Definir spawn, elegibilidade, frequência, máximo simultâneo, duração, telegraph, sucesso/falha, cancelamento e recompensas. Reutilizar reposicionamento e combate existentes; não permitir eventos que travem a run. Recompensas devem ser únicas e rastreáveis. Limitar eventos simultâneos para evitar microgerenciamento excessivo.
+## Eventos
+Quatro eventos iniciais aprovados: Cursed Altar, Forgotten Treasure (Sealed Chest), Treasure Goblin e Abyssal Portal. Origens natural e carta; mesmo resolver; máximo 1 ativo; tentativa natural por profundidade entre 60–120 s; chances 30/40/50/60/60%; intervalo mínimo 30 s; bloqueio nos últimos 60 s de hordas, chefes e transições. Recompensas automáticas, sem relíquias. As quatro cartas só ficam habilitadas após implementação validada. Invasões, chefes secretos e demais conceitos permanecem fora do escopo. Consultar [World Events 1.0](world-events.md) para catálogo, valores, regras, HUD e critérios de aceite.
 
 ## Relíquias
 Relíquias podem ser descobertas exclusivamente nos baús de chefes de duas caveiras. Todo chefe principal concede um baú com 1 Soul Contract, Hero Souls e Ashes; somente o de duas caveiras pode também conter relíquia. Ver [Run Progression 1.1](run-progression.md) e [Boss System 1.0](boss-system.md). Baú de duas caveiras concede Rare Contract garantido; relíquia, se obtida, registrada na confirmação da recompensa, sem equipar automaticamente na partida em curso. Coleção permanente na aba Relics; equipar antes da partida, inicialmente 1 slot, até 4 via Mastery Tree. Relíquias equipadas têm efeito ao longo da run, podendo favorecer heróis, torre ou alterar o desafio dos inimigos/chefes. Evitar redundância com upgrades puramente cumulativos: priorizar sinergias e escolhas de composição. Não aplicar status negativos removidos no runtime dos comuns; futuros efeitos de enfraquecimento devem respeitar o contrato Lightweight ou ser objeto de especificação separada.

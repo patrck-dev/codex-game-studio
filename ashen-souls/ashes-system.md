@@ -26,5 +26,8 @@ Cada Ashes recebida incrementa uma vez o total da run e o progresso temporário 
 
 Valores iniciais para teste, configuráveis. Cada baú concede 10 Ashes no baseline, sem escala por caveiras. Hero Souls são universais, não vinculadas a uma classe. Os quatro baús intermediários somam 40 Ashes, 35 Hero Souls e quatro contratos (2 Common, 1 Rare, 1 Epic), sem contar eventos ou inimigos. Demon Lord e chefes secretos terão recompensa definida separadamente. Na confirmação do baú intermediário, contabilizar Ashes também na Soul Bar, reencarnar automaticamente o herói e processar escolhas pendentes antes da transição. Relíquias exclusivamente de chefes de duas caveiras. Ver [Boss System](boss-system.md).
 
-## 4. Integridade e validação
+## 4. Eventos
+Ver [World Events 1.0](world-events.md). Cursed Altar: 3 Hero Souls + 5 Ashes; Forgotten Treasure: 50% 10 Ashes, 30% 5 Hero Souls, 20% 1 contrato (tier da profundidade); Treasure Goblin: 2 Hero Souls + 15 Ashes totais, sem drop extra; Abyssal Portal: 5 Hero Souls + 5 Ashes adicionais. Recompensas de sucesso automáticas e únicas; comuns gerados mantêm 1 Ashes por morte. Ashes alimentam total da run e Soul Bar. Não conceder relíquias em eventos. Falha não retira recompensas legítimas de inimigos já eliminados.
+
+## 5. Integridade e validação
 Morte lógica, coleta, baú, contrato e crédito final devem ser idempotentes; não duplicar recompensas em eventos simultâneos, cliques ou reload. Se existirem saves legados, preservar valor por migração versionada e idempotente. Regras de abandono/crash a especificar. Hero Lab é ambiente experimental isolado: nenhum saldo, descoberta, despertar, relíquia, recorde ou progresso permanente é concedido; testar mesmos resolvers do combate real. Medir Ashes por minuto, escolhas por profundidade, densidade de inimigos e recompensas por duração da run. Não fixar a densidade sem testes; não haver hordas regulares durante chefes.

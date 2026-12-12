@@ -105,7 +105,7 @@ Resolver automaticamente, sem moedas, oferta de loja ou abertura manual. Contrat
 | Treasure Goblin | Goblin do Tesouro | Cria criatura que carrega recompensas |
 | Abyssal Portal | Portal Abissal | Cria portal com ameaças especiais |
 
-Quatro cartas aprovadas; manter desabilitadas até definição e implementação dos respectivos eventos. Recompensas, duração, condições, spawn, sucesso/falha, limites e elegibilidade detalhados na etapa World Events. Sem cartas de invasão/chefes secretos nesta versão. Cartas de eventos ficam inelegíveis durante Boss Phase e quando conflitarem com evento ativo; não introduzir hordas regulares durante chefes.
+Quatro cartas e eventos aprovados em [World Events 1.0](world-events.md); manter desabilitadas até implementação validada. Usar elegibilidade compartilhada: apenas Horde Phase antes de 180 s, nenhum evento ativo, intervalo mínimo de 30 s, posição válida e demais pré-condições; não oferecer durante chefes/transições. Seleção inicia evento sem mira, timer só avança com simulação ativa. Sem invasões/chefes secretos ou hordas durante chefes.
 
 ## 9. Sorteio e pesos contextuais
 Cada oferta contém exatamente três IDs distintos, amostrados sem reposição dentro da oferta; uma única escolha, gratuita, sem cronômetro ou reroll. Sorteio em duas etapas: categoria proporcional ao peso-base ajustado, depois carta elegível dentro da categoria (recrutamento/contrato: tier intermediário). Renormalizar após retirar opções já sorteadas e categorias vazias. Não garantir diversidade de categorias ou categoria por circunstância. Cartas podem repetir em ofertas futuras quando elegíveis.
@@ -138,7 +138,7 @@ Sem condição ativa, multiplicador 1. HP médio é média das frações HP atua
 Aplicar após a categoria sorteada; renormalizar tiers sem opções elegíveis restantes, escolher classe uniformemente no tier para recrutamento específico. Para contrato, cada tier corresponde a um único ID; a classe só é sorteada quando o contrato é consumido. T3 possível desde Depth I, independente da loja.
 
 ### Elegibilidade
-- Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido); remover eventos não implementados, conflitantes, inelegíveis ou durante chefes.
+- Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido); remover eventos não implementados, conflitantes ou bloqueados pelo World Event Director (incluindo últimos 60 s de hordas, chefes e transições).
 - Sem heróis vivos, suporte que exige heróis fica inelegível; passivas de heróis continuam elegíveis por afetarem futuros recrutamentos. Torre com HP cheio não torna Tower Restoration inelegível, apenas reduz seu peso. Heróis com HP cheio reduzem peso de cura, sem exclusão obrigatória.
 - Não confundir baixa utilidade circunstancial com impossibilidade estrutural. Sem garantia de recrutamento, recuperação ou qualquer categoria. Validar que o catálogo habilitado sempre permite três opções distintas em estados legais (efeitos ofensivos de área disponíveis mesmo para uso preventivo). Se houver menos de três, tratar como erro de configuração a corrigir; não gerar duplicatas, reroll infinito ou descartar progresso silenciosamente.
 - Fim de run encerra ofertas e efeitos, sem novas cartas. Peso/cap/frequência configuráveis.
