@@ -11,7 +11,7 @@ Referências: [Bestiário interativo](mobs/), [Enemy System 2.0](enemy-system-2.
 - ATK é dano por ataque (aceita frações); HP em pontos, MOVE SPD em pixels/s, intervalo em segundos e alcance em pixels do mundo. DPS teórico = ATK / intervalo, sem considerar movimento, alvo, projétil ou proteção.
 - Alcance inicial de referência comum: Melee 32 px; Ranged 64 px (curta distância, menor que o Archer; validar com alcance efetivo do runtime). Configurar globalmente por tipo, sem exceções nesta fase. Valores não são medição do jogo. Preservar convenção geométrica do alcance vigente.
 - Todos os comuns atacam um único alvo; Ranged utiliza projétil, sem kiting, área, habilidades especiais ou efeitos negativos. Preservar IA, colisão, E08.1 e runtime compartilhado com Hero Lab.
-- Não aplicar multiplicador por Enemy Level novamente sobre os valores da ficha; a integração com escala legada e futura profundidade exige decisão própria. Não alterar runtime nesta entrega.
+- Não aplicar qualquer multiplicador de atributos por Enemy Level, tempo, profundidade, poder do jogador ou spawn. Usar a ficha fixa de cada inimigo e controlar apenas sua entrada pelo Enemy Director. Regra aprovada em [Run Progression 1.1](run-progression.md); números seguem baseline proposto, sem validação. Não alterar runtime nesta entrega.
 
 ## Inimigos comuns
 

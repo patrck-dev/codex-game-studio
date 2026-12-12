@@ -1,6 +1,6 @@
 # Ashen Souls — Mastery Tree 2.0 · Hero Masteries
 
-> **12/12/2026 — Superado como arquitetura de produto pela revisão 0.18.** As 56 melhorias abaixo permanecem referência técnica/legada (E10 aprovada); serão revisadas e migradas para a aba Heroes, com despertar no nível 5, 5–10 melhorias por classe e moeda Hero Ashes. Não adicionar nós individuais à Mastery Tree na nova versão. IDs/efeitos existentes devem ser preservados ou migrados explicitamente, sem cobrança/aplicação duplicada. Custos PM, gates e topologia históricos não são requisitos futuros. Ver [Hero Progression](hero-progression.md). Implementação da migração pendente.
+> **12/12/2026 — Superado como arquitetura de produto pela revisão 0.18.** As 56 melhorias abaixo permanecem referência técnica/legada (E10 aprovada); serão revisadas e migradas para a aba Heroes, com despertar no nível 5, 5–10 melhorias por classe e moeda Hero Souls. Não adicionar nós individuais à Mastery Tree na nova versão. IDs/efeitos existentes devem ser preservados ou migrados explicitamente, sem cobrança/aplicação duplicada. Custos PM, gates e topologia históricos não são requisitos futuros. Ver [Hero Progression](hero-progression.md). Implementação da migração pendente.
 
 **Revisão 1.1 — 11/12/2026.** Especificação autorizada para orientar a implementação da especialização de heróis. Catálogo, custos, topologia e fórmulas adicionais abaixo são baseline de implementação/playtest, não balanceamento final nem comprovação de código entregue.
 

@@ -1,26 +1,52 @@
-# Ashen Souls — Run Progression 1.0
+# Ashen Souls — Run Progression 1.1 · Estrutura e progressão da partida
 
-**12/12/2026 — Direção de produto aprovada; implementação e balanceamento pendentes.** Complementa o [Master GDD 0.18](index.html). Não reiniciar o protótipo nem confundir especificação com código entregue.
+**12/12/2026 — Estrutura aprovada pelo desenvolvedor.** Especificação de design, não comprovação de implementação. Prevalece sobre o escalonamento legado por cristais, ondas com pausas e a proposta anterior de reforços comuns durante chefes. Complementa o [Master GDD 0.19](index.html).
 
-## Visão e loop
-Tower Defense + Horde Survival + Auto Battler + Roguelite, single-player PC, Godot, pixel art medieval sombria. O Demon Lord exterminou os heróis que honravam seus reinos. O jogador reencarna esses heróis para proteger a torre, recupera seu poder e avança até derrotar o responsável. Battle é o único modo inicialmente.
-Santuário (melhorias globais, Heroes, Relics e contratos) → preparar contratos → entrar na arena/reencarnar → Batalhar → hordas, níveis, escolhas, eventos e chefes → vitória/derrota → resultados → progressão permanente → próxima tentativa.
-- Run: heróis reencarnados, XP e níveis 1–5, escolhas passivas temporárias e efeitos ativos, eventos, profundidade e chefes.
-- Persistente: Ashes, Hero Ashes, almas despertas, maestrias globais e individuais, coleção de relíquias, desbloqueios e recordes.
-- Torre destruída encerra a run; Demon Lord derrotado com torre viva é vitória. Preservar precedência de derrota simultânea como baseline técnico. Não assumir que o chefe atual é o Demon Lord final.
-- A batalha deve variar com as escolhas e o avanço em partidas anteriores. Desbloqueios de conteúdo por profundidade são direção a detalhar, não catálogo definido.
-- Profundidade (Run Depth) é distinta de nível de herói, tier de classe, nível de inimigo e dificuldade do chefe. Após derrotar chefes, o cenário muda suavemente sem reiniciar entidades, simulação, posições ou buffs. Priorizar transições visuais (chão, decoração, iluminação, paleta, partículas, áudio); biomas e regras ambientais a definir.
-- Separar progressão da Soul Bar (Ashes coletadas), XP (participação) e dificuldade (tempo/profundidade/marcos, hipótese de implementação aprovada como direção). A curva, gatilhos e substituição da escala legada L1–L10 exigem design; manter runtime existente até migração autorizada. Não converter automaticamente os antigos limiares de cristais em profundidades.
-- Referências: Booster Pack Heroes (recrutamento/defesa), Risk of Rain 2 (escalonamento), The Binding of Isaac (variedade), Hades (metaprogressão).
+## 1. Visão e loop
+Battle é o único modo inicial. Santuário → adquirir Soul Contracts e equipar relíquias → preparação na arena/reencarnação automática → Batalhar → hordas contínuas, cartas, XP, eventos e chefes → resultados → metaprogressão → próxima tentativa. A arena é contínua; não trocar de cena nem reiniciar torre, heróis, posições ou buffs aplicáveis entre profundidades. Torre destruída = derrota; Demon Lord derrotado com torre viva = vitória; derrota simultânea tem precedência como baseline. A perda de todos os heróis não encerra a run enquanto a torre estiver viva.
 
-## Chefes
-| Caveiras | Papel | Recompensas |
-|---|---|---|
-| 1 | Chefe intermediário | Ashes/Hero Ashes conforme regras futuras |
-| 2 | Chefe superior | Hero Ashes e baú com possibilidade de relíquia |
-| 3 | Grande marco de dificuldade | Hero Ashes e outras recompensas a definir |
+## 2. Profundidades e tempo
+| Depth | Hordas (tempo efetivo) | Chefe principal |
+|---|---:|---|
+| I | 4 min | 1 caveira |
+| II | 4 min | 1 caveira |
+| III | 4 min | 2 caveiras |
+| IV | 4 min | 3 caveiras |
+| V | 4 min | Demon Lord (garantido) |
 
-Mostrar 1–3 ícones de caveira acima de cada chefe durante batalha. A dificuldade representa ameaça e complexidade, não apenas HP. Mecânicas, classificação do catálogo existente, número/ordem dos chefes, regras do baú, probabilidades e chefe final ainda requerem especificação. Demon Lord é confronto singular com apresentação e mecânicas próprias; pós-vitória indefinido.
+Cinco profundidades como baseline aprovado; total de 20 minutos de hordas mais duração dos confrontos e transições. Estimativa de 25–30 min de combate completo, não limite rígido nem duração garantida. Cada chefe intermediário sorteado entre elegíveis da dificuldade indicada, sem repetição na mesma run; classificação e pesos a definir. Não iniciar a próxima profundidade por tempo: somente após derrotar o chefe principal. Os 4 minutos são relativos à fase de hordas de cada profundidade, não aparições em minutos absolutos da run. O relógio de combate conta apenas tempo de simulação ativa; congela durante pausa manual, cartas e mira. Cronômetro de hordas não avança durante chefe ou transição. Sem limite de tempo rígido para derrotar chefe como baseline inicial.
 
-## Validação futura
-Verificar transições sem reset, morte lógica única, resultados idempotentes, preservação de recompensas e separação de progressão; usar combate real e Hero Lab para testes sem modificar saves. Medir pacing, causas de derrota, diversidade, duração e desempenho. Preservar Enemy System 2.0 aprovado e seu objetivo de desempenho (500 comuns em combate completo a 60 FPS, medição pendente).
+## 3. Enemy Director
+- Controla quais inimigos entram, quando, em que quantidade, composição, frequência e locais válidos de spawn, considerando profundidade, tempo de hordas, catálogo elegível, eventos autorizados e quantidade de entidades vivas.
+- Inimigos comuns avançam continuamente. Não há ondas discretas que esperam a arena esvaziar nem intervalos regulares sem combate.
+- Inimigo tem nível e atributos próprios fixos no catálogo. Não alterar HP máximo, ATK, MOVE SPD, cadência, alcance ou outros atributos por tempo, profundidade, poder do jogador, recorde, composição, escala ou multiplicador de spawn. Enemy Level não é Run Depth. HP atual pode variar naturalmente em combate. Balanceamento editorial posterior do catálogo é permitido mediante aprovação; não é escalonamento dinâmico.
+- Dificuldade emerge da introdução de inimigos mais fortes, mistura de perfis, quantidade e frequência, sem inflar atributos. Preservar Lightweight Enemy System, IA e limites técnicos. Limite simultâneo será determinado por medição; meta técnica de 500 comuns a 60 FPS em combate completo não equivale a cap aprovado.
+- Progressão permanente deve facilitar os trechos iniciais. Eventos surpresa podem variar conforme conquistas/poder permanente e aparecer mais cedo (ex.: invasão nos primeiros 8 minutos); não modificar a dificuldade-base dos mesmos trechos nem escalar atributos. Critérios de elegibilidade, invasões e desbloqueio de chefes secretos ficam explicitamente fora do escopo atual. Não implementar esses gatilhos ainda.
+
+## 4. Fases da profundidade
+1. Horde Phase: spawns contínuos por 4 minutos.
+2. Boss Warning: aviso visual/sonoro de chegada, sem interromper indevidamente o combate; duração a definir.
+3. Boss Phase: ao chefe surgir, cessar imediatamente os novos spawns ordinários do Enemy Director e não enfileirar reforços para despejo posterior. Inimigos vivos permanecem e podem ser eliminados; não apagar entidades. Somente chefes com mecânica explícita poderão invocar reforços próprios, com regras futuras; não usar hordas regulares durante a luta. Cartas, XP e reposicionamento permanecem operantes.
+4. Boss Defeated: anunciar a derrota, entregar recompensa única ao jogador e iniciar transição após chefes intermediários. Sem cura integral, ressurreição ou reset automático. Recompensa de chefe final integra encerramento/vitória, sem nova profundidade.
+5. Depth Transition: breve respiro de hordas, cenário muda suavemente (chão, iluminação, decoração, paleta, áudio); novas hordas surgem gradualmente. Janela inicial proposta de aproximadamente 10 s, a calibrar; não é pausa geral de simulação obrigatória. Nenhuma pausa tradicional entre ondas. A próxima fase de 4 minutos começa quando a transição termina; preservar entidades e efeitos.
+
+## 5. Recompensas
+Todo chefe principal derrotado entrega um baú com exatamente 1 Soul Contract, uma quantidade de Hero Souls (Almas de Herói) e uma quantidade substancial de Ashes (Cinzas). Relíquia possível exclusivamente em baú de chefe de 2 caveiras; não conceder relíquia por chefe de 1 ou 3 caveiras nem Demon Lord por padrão. Quantidades, tier/pesos do contrato, chance de relíquia, duplicatas, interação/abertura do baú e ordem de resolução com cartas e vitória serão detalhadas nos sistemas de chefes/economia. Não duplicar recompensas; contrato utiliza fluxo automático vigente, sem custo em moedas, sem abertura manual do contrato. Não confundir a interface de entrega do baú com a utilização do contrato.
+Recompensas de chefes secretos ou invasões ficam em aberto.
+
+## 6. HUD e feedback
+Topo: profundidade atual e total (I/V etc.), nome da região quando definido, tempo total de combate, contagem regressiva para próximo chefe durante hordas, indicador de progresso dos marcos/chefes e Soul Bar com valor atual/limiar. Durante chefe, substituir contagem por estado de confronto; durante transição, mostrar avanço. HUD de recursos da run: Ashes e Hero Souls distinguíveis. Torre com barra de HP; heróis com HP, carga de skill, nível e aura no nível 5; cooldown de reposicionamento; chefe com nome, HP e 1–3 caveiras sobre sprite. Aviso de derrota e baú, feedback de transição e eventos sem ocultar arena desnecessariamente. Resultados: vitória/derrota, profundidade, duração, chefes, inimigos, recursos, almas despertas e relíquias. Layout final com designer; valores de interface ilustrativos não fixam balanceamento.
+
+## 7. Progressões independentes
+| Sistema | Gatilho |
+|---|---|
+| Run Depth | Derrota de chefe principal |
+| Hordas | Tempo ativo da fase + profundidade e catálogo |
+| Soul Bar | Ashes absorvidas, sem consumo de saldo permanente |
+| Hero Level | XP individual, fórmula a detalhar |
+| Metaprogressão | Melhorias globais, almas despertas, Hero Souls, relíquias, conquistas |
+
+Não existem cristais como recurso do jogo atual, conforme confirmação do desenvolvedor. Ashes são absorvidas pela torre, alimentam a Soul Bar e compram melhorias globais. Hero Souls são outro recurso, destinado às melhorias individuais dos heróis despertos. Não vincular a dificuldade ao total de Ashes coletadas.
+
+## 8. Aceite futuro
+Validar 5 profundidades, 240 s de hordas por etapa, relógios congelados durante pausas, início de chefe único, cessação de spawns ordinários, exceções somente específicas do chefe, avanço após morte, transição contínua, atributos fixos por tipo, recompensas únicas e relíquia somente de 2 caveiras. Testar derrota durante chefes e transições, vitória, simultaneidade, cartas e coleta, cap e desempenho. Hero Lab não altera saves. Preservar combate existente até integração validada. Eventos secretos, valores de recompensa, curva de spawns, biomas e pós-vitória seguem pendentes.
