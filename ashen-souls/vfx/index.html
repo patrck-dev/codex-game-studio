@@ -14,14 +14,14 @@ dialog{padding:0;width:min(1120px,96vw);max-height:94dvh;max-width:none;overflow
 </head>
 <body><main>
 <header><a href="../">← Ashen Souls / Master GDD</a><p class="eyebrow">Codex Game Studio · Visual assets</p><h1>VFX Library</h1><p>Biblioteca de efeitos visuais animados. Abra um efeito para reproduzir a animação, inspecionar o spritesheet original e ajustar sua grade.</p></header>
-<div class="toolbar"><input id="search" type="search" aria-label="Buscar efeitos" placeholder="Buscar efeito pelo nome..."><div class="gallery-controls"><button id="gallery-play" aria-pressed="true">Pausar galeria</button><label>FPS <select id="gallery-fps" aria-label="FPS da galeria"><option>8</option><option selected>12</option><option>16</option><option>24</option></select></label></div><span id="count" class="count" role="status"></span></div>
+<div class="toolbar"><input id="search" type="search" aria-label="Buscar efeitos" placeholder="Buscar efeito pelo nome..."><div class="gallery-controls"><button id="gallery-play" aria-pressed="true">Pausar galeria</button><label>FPS <select id="gallery-fps" aria-label="FPS da galeria"><option>8</option><option>12</option><option>16</option><option selected>18</option><option>24</option></select></label></div><span id="count" class="count" role="status"></span></div>
 <section class="grid" id="grid" aria-label="Efeitos visuais"></section><p class="empty" id="empty" hidden>Nenhum efeito encontrado.</p>
 </main>
 <dialog id="modal" aria-labelledby="title">
 <div class="dialog-head"><div><div class="eyebrow" id="position"></div><h2 id="title"></h2><div class="meta" id="filename"></div></div><button id="close" aria-label="Fechar">×</button></div>
 <div class="viewer"><button id="prev" aria-label="Efeito anterior">‹</button><div class="viewer-content">
 <div class="section-label">Animação</div><div class="stage preview-stage" id="preview-stage"><canvas id="preview" width="480" height="320" aria-label="Preview animado"></canvas><span id="error" class="error" hidden>Não foi possível carregar a imagem.</span></div>
-<div class="controls"><button id="play">Pausar</button><button id="restart">Reiniciar</button><button id="frame-prev" aria-label="Frame anterior">−1</button><button id="frame-next" aria-label="Próximo frame">+1</button><label>FPS <input id="fps" type="number" min="1" max="60" value="12"></label><label>Escala <select id="scale"><option value="fit">Ajustar</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
+<div class="controls"><button id="play">Pausar</button><button id="restart">Reiniciar</button><button id="frame-prev" aria-label="Frame anterior">−1</button><button id="frame-next" aria-label="Próximo frame">+1</button><label>FPS <input id="fps" type="number" min="1" max="60" value="18"></label><label>Escala <select id="scale"><option value="fit">Ajustar</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
 <div class="controls"><label class="frame-control">Frame <input id="scrub" type="range" min="1" max="1" value="1"></label><span class="meta frame-readout" id="frame-readout">—</span></div>
 <p class="preview-note" id="layout-note">Carregando grade…</p>
 <details class="settings"><summary>Ajustar grade e velocidade deste efeito</summary><div class="controls"><label>Colunas <input id="cols" type="number" min="1" max="40" value="1"></label><label>Linhas <input id="rows" type="number" min="1" max="40" value="1"></label><label>Frames <input id="frames" type="number" min="1" max="1600" value="1"></label><button id="apply-grid">Aplicar</button><button id="save-grid">Salvar ajuste</button><button id="reset-grid">Restaurar</button></div><p id="settings-msg" role="status">Leitura da esquerda para a direita, de cima para baixo. O número de frames exclui células vazias finais. Ajustes salvos ficam neste navegador.</p></details>
@@ -41,6 +41,7 @@ const verified={
  "arrow.png":[3,6],"energy-disc.png":[3,5],"sword-slash.png":[5,5],"spear-thrust.png":[4,6],"fireball.png":[4,9],"spin-slash.png":[4,7],"heal-aoe.png":[7,13]
 };
 const cache=new Map(),cards=new Map(),active=new Set(),pending=new Set();
+const DEFAULT_FPS=18;
 const key="ashen-souls-vfx-layout-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
 let visible=[],index=-1,lastFocus=null,native=false,checker=false,galleryPlaying=true,current=null,frame=0,playing=true,elapsed=0,serial=0;
 const label=f=>f==="void-orb-c98761e0.png"?"Void Orb":f.replace(/\.png$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),url=f=>"./"+encodeURIComponent(f);
@@ -90,8 +91,8 @@ function detect(f,img){
  let [cols,rows]=verified[f]||[estimateAxis(s.px,w),estimateAxis(s.py,h)],frames=cols*rows;
  // Preserve internal transparent frames; remove only empty trailing cells.
  while(frames>1&&!occupancy(s,cols,rows,frames-1))frames--;
- let m={cols,rows,frames,fps:12,source:verified[f]?"Grade de referência":"Grade estimada automaticamente"};
- if(valid(saved[f],w,h))m={...saved[f],fps:integer(saved[f].fps,12,1,60),source:"Ajuste salvo"};
+ let m={cols,rows,frames,fps:DEFAULT_FPS,source:verified[f]?"Grade de referência":"Grade estimada automaticamente"};
+ if(valid(saved[f],w,h))m={...saved[f],fps:integer(saved[f].fps,DEFAULT_FPS,1,60),source:"Ajuste salvo"};
  cache.set(f,m);return m;
 }
 function getMeta(f,img){return cache.get(f)||detect(f,img)}
@@ -139,14 +140,14 @@ async function show(i){
 }
 function open(i,b){lastFocus=b;modal.showModal();document.body.style.overflow="hidden";show(i);$("close").focus()}
 function adjust(save){
- if(!current)return;const {f,img}=current;const m={cols:Math.round(Number($("cols").value)),rows:Math.round(Number($("rows").value)),frames:Math.round(Number($("frames").value)),fps:integer($("fps").value,12,1,60),source:save?"Ajuste salvo":"Ajuste manual"};
+ if(!current)return;const {f,img}=current;const m={cols:Math.round(Number($("cols").value)),rows:Math.round(Number($("rows").value)),frames:Math.round(Number($("frames").value)),fps:integer($("fps").value,DEFAULT_FPS,1,60),source:save?"Ajuste salvo":"Ajuste manual"};
  if(!valid(m,img.naturalWidth,img.naturalHeight)){$("settings-msg").textContent="Grade inválida: colunas e linhas devem dividir exatamente as dimensões do PNG, e frames deve ser entre 1 e colunas × linhas.";return}
  if(save){saved[f]=m;try{localStorage.setItem(key,JSON.stringify(saved));$("settings-msg").textContent="Ajuste salvo neste navegador."}catch{$("settings-msg").textContent="Armazenamento indisponível; ajuste aplicado nesta sessão."}cache.set(f,m);const card=cards.get(f);if(card){card.m=m;card.last=-1;card.status.textContent=m.frames+" frames · "+img.naturalWidth/m.cols+" × "+img.naturalHeight/m.rows}}
  else $("settings-msg").textContent="Ajuste aplicado nesta visualização. Salve para manter.";
  current.m=m;frame=0;elapsed=0;syncGrid();
 }
 $("apply-grid").onclick=()=>adjust(false);$("save-grid").onclick=()=>adjust(true);$("reset-grid").onclick=()=>{if(!current)return;const {f,img}=current;delete saved[f];try{localStorage.setItem(key,JSON.stringify(saved))}catch{}cache.delete(f);current.m={...detect(f,img)};const card=cards.get(f);if(card){card.m=current.m;card.last=-1;card.status.textContent=current.m.frames+" frames · "+img.naturalWidth/current.m.cols+" × "+img.naturalHeight/current.m.rows}frame=0;elapsed=0;syncGrid();$("settings-msg").textContent="Grade inicial restaurada."};
-$("fps").onchange=()=>{if(current){current.m.fps=integer($("fps").value,12,1,60);$("fps").value=current.m.fps;elapsed=0}};
+$("fps").onchange=()=>{if(current){current.m.fps=integer($("fps").value,DEFAULT_FPS,1,60);$("fps").value=current.m.fps;elapsed=0}};
 $("scale").onchange=renderFrame;$("play").onclick=()=>{if(current){if(!playing&&frame===current.m.frames-1)frame=0;setPlaying(!playing);renderFrame()}};
 $("restart").onclick=()=>{frame=0;elapsed=0;setPlaying(true);renderFrame()};
 function step(n){if(!current)return;setPlaying(false);frame=clamp(frame+n,0,current.m.frames-1);renderFrame()}
