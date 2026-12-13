@@ -47,3 +47,8 @@ P11.2 aceita tecnicamente; interface Relics autorizada no ambiente isolado. O pr
 ## P11.3 — Validação da interface Relics (13/12/2026)
 
 Conforme resumo do Codex, aba Relíquias apresenta coleção, detalhes e equipamento, com inspeção renderizada em PT-BR 1280×720 e EN 1600×900 e redimensionamento validado em execução. Ícones existentes por especialidade utilizados como fallback; individuais não localizados no runtime e pendentes de integração. Não considerar concluída toda a validação visual de combate P11.2 a partir da inspeção desta aba. Aguarda aceite explícito P11.3/P11. Nenhuma migração real.
+
+
+## P11 — Aceite funcional e P12 — Bestiary (13/12/2026)
+
+P11.3/P11 aceitas funcionalmente, UI Relics inspecionada conforme resumo; ícones individuais e inspeção de efeitos em combate pendentes. P12 autorizada no ambiente isolado conforme §6 e [Bestiary §7](bestiary-system.md). Protótipo web não contém tela Bestiary; proposta de extensão: abas Monsters/Bosses, lista/grade filtrável com scroll à esquerda, ficha à direita, silhuetas antes de descoberta, sprites oficiais após descoberta, contagem e barra/descrição da passiva para comuns, somente histórico e descoberta para chefes. Demon Lord apresentação especial sem revelar detalhes não definidos. Selo estático de maestria se disponível; fallback documentado. Sem compra/equipamento, feedback de novas descobertas/maestrias nos resultados após commit, sem pausa de combate. Reutilizar linguagem e componentes Santuário/Heroes/Relics, EN/PT-BR, 1280×720/1600×900/resize e retorno consistente. Sem redesign geral, alteração do protótipo, P13 ou migração real.
