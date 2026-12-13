@@ -80,3 +80,8 @@ IDs de pasta: cursed-altar, forgotten-treasure, treasure-goblin, abyssal-portal.
 - [ ] Integração Godot e validação funcional/desempenho conforme Plano Operacional (fora do escopo de produção visual).
 
 **Status:** produção e processamento concluídos; documentação atualizada; publicação dos binários e validação em jogo pendentes. Nenhuma mudança nas mecânicas, runtime ou saves.
+
+
+## P10.2 — Integração visual autorizada (13/12/2026)
+
+P10.1 aceita funcionalmente com marcadores provisórios. Integrar sprites dos quatro eventos efetivamente disponíveis no playtest isolado conforme inventário, sem presumir publicação/disponibilidade no checkout. Alturas visuais de referência 80/40/48/96 px ajustáveis em runtime, sem editar originais. Validar pivô, estados, legibilidade, transições e loop; apresentação respeita pausa, não comanda recompensa nem altera colisões. Ausências: registrar por evento/arquivo e manter fallback provisório, sem criar arte ou declarar conclusão visual. Critérios em [World Events §12](world-events.md). Sem publicação de binários pelo Codex ou migração real.
