@@ -156,7 +156,7 @@ const roadmap = {
         {
           "id": "P07",
           "title": "Cartas roguelike",
-          "state": "validated",
+          "state": "approved",
           "desc": "47 cartas sem eventos: 6 ofensivas, 6 de suporte, 12 passivas de heróis, 6 da torre, 14 de recrutamento e 3 contratos.",
           "sub": [
             {
@@ -168,16 +168,42 @@ const roadmap = {
             {
               "id": "P07.2",
               "title": "Cartas passivas e composição de atributos",
-              "state": "validated",
-              "note": "47/47 cartas funcionais EN/PT-BR; passivas para heróis atuais/futuros, HP perdido e reset validados conforme resumo. ATK R×1,70 e caps 50%/60%/0,20 s confirmados. Testes focados e gráfico passaram; composição restrita ao diagnóstico. Aceite pendente."
+              "state": "approved",
+              "note": "Aceite explícito: 47/47 cartas, passivas e caps validados conforme resumo de entrega; composição restrita ao diagnóstico."
             }
           ]
         },
         {
           "id": "P08",
           "title": "Chefes e jornada intermediária",
-          "state": "planned",
-          "desc": "8 chefes regulares (3 Lesser, 3 Greater, 2 Supreme), habilidades, baús, recompensas e integração das profundidades até o confronto final."
+          "state": "active",
+          "desc": "8 chefes regulares (3 Lesser, 3 Greater, 2 Supreme), habilidades, baús, recompensas e integração das profundidades até o confronto final.",
+          "sub": [
+            {
+              "id": "P08.1",
+              "title": "Infraestrutura de chefes e Lesser Bosses",
+              "state": "active",
+              "note": "Autorizada no escopo; baseline de skills proposto em Boss System, aceite dos parâmetros pelo desenvolvedor ao enviar o prompt. Três Lesser, seleção I/II sem repetição, telegraphs e diagnóstico compartilhado."
+            },
+            {
+              "id": "P08.2",
+              "title": "Greater Bosses",
+              "state": "planned",
+              "note": "Três chefes da Depth III, duas skills por chefe; definir parâmetros e limite de reforços de Nethrion antes de implementar."
+            },
+            {
+              "id": "P08.3",
+              "title": "Supreme Bosses",
+              "state": "planned",
+              "note": "Dois chefes da Depth IV, três skills por chefe; definir parâmetros e reforços de Thal’Zerath antes de implementar."
+            },
+            {
+              "id": "P08.4",
+              "title": "Baús, recompensas e jornada integrada",
+              "state": "planned",
+              "note": "Quatro baús, Hero Souls, contratos, fila de cartas, HUD e transições; validação de integração até o limite anterior ao Demon Lord, sem vitória definitiva."
+            }
+          ]
         }
       ]
     },
