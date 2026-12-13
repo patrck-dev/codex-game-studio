@@ -27,3 +27,8 @@ Santuário ↔ Mastery Tree / Heroes / Relics / Bestiary / Settings; retorno pre
 
 ## 7. Biblioteca gráfica reutilizável
 [UI Kit — Visual Assets 1.0](ui-kit-visual-assets.md): inventário de botões, molduras e ornamentos recebidos; tokens, recortes e pendências de validação. Não substitui as regras de UX/UI acima.
+
+
+## P09.4 — Escopo autorizado (13/12/2026)
+
+P09.3 aprovada no ambiente isolado. Integrar Mastery Tree e Heroes conforme §§1,3–5 e protótipo navegável, com serviços P09.2/P09.3, valores reais e interface EN/PT-BR. Preferir representação multinível por cadeia (proposta visual para aceite ao enviar prompt), mantendo 42 compras lógicas/39 habilitadas e três reservadas P11; raiz gratuita, seis regiões, posições estáveis, topologia integral sem cruzamentos ou travessia de nós inclusive ocultos. Heroes: 14 classes, cinco etapas I–V, atributos/skills reais e estados de descoberta/despertar, preservando aquisições legadas. Utilizar assets oficiais disponíveis e reportar ausências, sem criar arte nova. Não redesenhar demais telas, alterar protótipo web ou antecipar Relics/Bestiary. Validação de layout e ensaio de migração exclusivamente em fixtures/cópias descartáveis conforme [Plano Operacional](operational-development-plan.md). Nenhuma migração real autorizada.
