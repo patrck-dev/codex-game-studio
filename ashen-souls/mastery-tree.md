@@ -152,3 +152,8 @@ O desenvolvedor aprovou expressamente o mapa consolidado da P09.1 e as decisões
 ### P09.2 — Aceite da composição matemática (13/12/2026)
 
 O desenvolvedor aprovou P09.2 e a preservação dos resultados matemáticos legados documentados em §8.1 (Assassin intervalo 1,239669 s; com Anthem 0,991736 s; Lancer MOVE 99; Archer projétil 422,4; Mage ATK 5,06 nos cenários auditados), mantendo composição aditiva para novas fontes elegíveis conforme §8 e limites aprovados. Preservar compatibilidade centralizada por fonte, escopo e estágio no resolver compartilhado, sem exceções hardcoded por classe ou regravação da baseline. Normalização futura que altere direitos/balanceamento exige autorização específica. 39/39 compras globais funcionais, 56/56 efeitos individuais equivalentes e três slots reservados P11 conforme resumo do Codex; aceite restrito ao playtest isolado. P09.3 autorizada conforme Plano Operacional. Nenhuma migração real autorizada.
+
+
+### P09.4 — Validação integrada (13/12/2026)
+
+Conforme resumo do Codex, a Mastery Tree do playtest isolado contém 42 compras em cadeias, seis regiões e três slots reservados P11. Topologia integral: 25 conexões, zero cruzamentos e zero travessias de nós. Interface e confirmação EN/PT-BR verificadas em 1280×720 e 1600×900. Ensaio de migração em cópias descartáveis (tests/metaprogression.gd) relatado como aprovado quanto a preservação da origem, direitos, reservas e RNG, compensação única, falha de gravação, backup, recarga, idempotência e cinco rejeições do mapa. P09.4 e P09 aguardam aceite explícito. Migração real continua bloqueada, mesmo após aceite, até autorização específica.
