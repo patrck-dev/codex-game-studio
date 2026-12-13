@@ -121,10 +121,10 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P07 | APROVADO | 47/47 cartas sem eventos; composição aditiva e caps no diagnóstico; aceite explícito |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
 | P07.2 | APROVADO | 17 novas passivas, composição e caps confirmados conforme resumo; aceite explícito |
-| P08 | EM ANDAMENTO | P08.1/P08.2 aprovadas; P08.3 autorizada |
+| P08 | EM ANDAMENTO | P08.1/P08.2 aprovadas; P08.3 validada tecnicamente; P08.4 planejada |
 | P08.1 | APROVADO | Três Lesser, sprites oficiais, especiais compartilhados, seleção I/II e HUD; aceite explícito |
 | P08.2 | APROVADO | Três Greater, seis especiais, reforços finitos, seleção III e HUD; aceite explícito |
-| P08.3 | PLANEJADO — AUTORIZADO | Dois Supreme, seis especiais e reforços finitos de Thal’Zerath; baseline proposto em Boss System |
+| P08.3 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Dois Supreme, seis especiais, reforços finitos, seleção IV e HUD; testes focados e gráfico conforme resumo |
 | P08.4 | PLANEJADO | Baús, recompensas e jornada integrada |
 | P09–P14 | PLANEJADO | Dependências e gates deste plano |
 
@@ -343,3 +343,10 @@ Parecer técnico favorável ao aceite da P08.2 no escopo isolado, sem testes adi
 ### Aceite P08.2 e autorização P08.3 — 13/12/2026
 
 P08.2 aprovada expressamente pelo desenvolvedor com base no resumo de entrega. P08.3 autorizada no escopo: Aureth e Thal’Zerath, seis especiais e seleção na Depth IV. Baseline configurável proposto em [Boss System, seção 9](boss-system.md), condicionado ao aceite ao enviar prompt. Reutilizar executor P08.1/P08.2 com três cooldowns independentes e execução exclusiva; Sacred Rupture com explosões sequenciais anunciadas, Broken Halo com zona interna segura, Profane Flames com pulsos sem duplicação na interseção do mesmo cast, Inquisition fixa alvo prioritário e região com possibilidade de escape. Forbidden Ritual limitado a duas resoluções, três reforços por resolução e seis no encontro, Purple Insect Demon/Undead Hound, fichas fixas e baixa normal conforme regras P08.2. Preservar Lesser/Greater, E11/E08.1, sistemas aprovados, saves reais e fluxo legado. V provisória; baús/recompensas na P08.4, Demon Lord P14. Testes focados de especiais e integração IV, reutilizar fixtures e regressões afetadas, sem benchmark amplo ou calibração final. Resumo até 150 palavras no chat, sem relatório formal, publicação, releituras ou testes adicionais para documentação. P08.4 exige aceite. 8/15 etapas principais aprovadas.
+
+
+### P08.3 — Validação técnica (13/12/2026)
+
+Registro baseado no resumo de entrega do Codex, conforme política de economia. Depth IV sorteia Aureth ou Thal’Zerath com chances iguais; seis especiais utilizam três recargas independentes por chefe e execução exclusiva. Sprites oficiais, barra de HP e três caveiras. Testes relatados como aprovados para explosões sequenciais, zona segura de Broken Halo, pulsos sem dano duplicado, fuga de Inquisition e cancelamento por morte. Forbidden Ritual respeita posições bloqueadas e limite de seis reforços, com XP e Ashes únicas por baixa. Regressões Lesser/Greater, transição sem reset e gráfico do HUD PT-BR passaram. Diagnóstico: Hero Lab → Unidades → Inimigos. Oito chefes regulares implementados no escopo isolado; Depth V permanece provisória.
+
+Parecer técnico favorável ao aceite da P08.3 com base no resumo, sem solicitar testes adicionais para documentação. Dificuldade, duração natural, cobertura individual de todos os parâmetros e desempenho sustentado não comprovados pelo resumo. P08.3 aguarda aceite explícito; P08.4 ainda não autorizada. Próxima entrega: quatro baús intermediários, contratos, Hero Souls, Ashes, fila de escolhas e integração transacional da jornada, sem descoberta de relíquias antes de P11, migração real ou Demon Lord antes de P14. P08 integral permanece em andamento.
