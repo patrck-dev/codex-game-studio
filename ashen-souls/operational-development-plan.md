@@ -110,9 +110,12 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P01 | APROVADO | Fundação integrada; v4 continua exclusivamente experimental |
 | P02.1 | APROVADO | [Auditoria e baseline](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md); 56 testes focados e duas capturas idênticas; aceite explícito |
 | P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
-| P02.3 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; playtest pendente |
-| P02 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
-| P03–P14 | PLANEJADO | Dependências e gates deste plano |
+| P02.3 | APROVADO | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; aceite do desenvolvedor |
+| P02 | APROVADO | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
+| P03 | EM ANDAMENTO | P03.1 autorizada; P03.2 planejada |
+| P03.1 | PLANEJADO — AUTORIZADO | Estados, relógios, Director inicial e vertical slice Depth I |
+| P03.2 | PLANEJADO | Catálogo fixo, pools por profundidade e calibração do Director |
+| P04–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -171,3 +174,14 @@ Manter o índice visual sincronizado com este Plano Operacional e os relatórios
 ### P02.3 — Validação técnica (12/12/2026)
 
 [Relatório de integração](relatorios/p02-3-integracao-resolver-validacao.md): Run e Hero Lab compartilham o resolver legado; 56/56 efeitos individuais coincidem com medidas funcionais P02.1, 4.432 campos coincidem com o baseline (erro absoluto máximo zero). Relógios, snapshots, recálculo sem cura/acúmulo e regressões focadas validados. Sem resolução em sombra em produção. Save v3 preservado, v4 apenas experimental, nenhum save real acessado nos testes. Playtest do desenvolvedor pendente; custo integrado e meta E11 não medidos. P02.3 e P02 não aprovadas até aceite explícito; P03 permanece planejada. A normalização aditiva e novos caps seguem fora do escopo.
+
+
+### Aceite P02 e início da P03 — 13/12/2026
+
+O desenvolvedor aprovou a P02.3 e a P02 integralmente e autorizou prosseguir. Fase A concluída; 3 de 15 etapas principais aprovadas. Não foram fornecidos números de desempenho nem evidências detalhadas de playtest adicional; a meta E11, o custo integrado do resolver, a normalização aditiva futura e os gates de migração permanecem pendentes. Não interpretar o aceite como autorização de novos caps, v4 real ou alterações de balanceamento.
+
+P03 dividida em duas entregas para separar o fluxo da jornada da ampliação do catálogo:
+- **P03.1 (autorizada):** máquina de estados e relógios, Director mínimo com perfis provisórios fixos já suportados, primeira Depth jogável em cenário de teste isolado na mesma ArenaCombat, chefe provisório, recompensa apenas como gate de fluxo e transição para início da Depth II sem reset. Preservar economia e runtime de produção enquanto o slice for parcial; sem vitória definitiva por chefe intermediário. Reutilizar infraestrutura de contexto/fixtures e exposição debug existente; não criar segundo combate ou modo permanente. Parâmetros de emissão/cap de teste explícitos e provisórios, sem dívida de spawn, sem assumir 500 como cap. Usar 240 s como duração padrão e relógio acelerado/fixtures para testes curtos.
+- **P03.2 (planejada, sujeita ao aceite e refinamento após P03.1):** integrar fichas fixas do catálogo, pools das cinco Depths, ataque ranged comum de alvo único quando necessário, orçamento/pesos/pacing configuráveis e validação de densidade. Fechar o fluxo e a integração autorizada da P03, sem antecipar chefes finais, cartas, recompensas ou demais sistemas de etapas posteriores. Definir parâmetros e limites com evidência e aprovação, evitando uma auditoria ampla ou reconstrução do E11.
+
+Aplicar Run Progression, Enemy Catalog e Boss System. Preservar resolver aprovado, E11/E08.1, P01, cristais e reservas até respectivas substituições. P03.1 não autoriza alterar fichas de produção, implementar novos chefes, importar biomas finais, ativar v4 ou antecipar P04+. Relatório focado e aceite obrigatório antes de P03.2.
