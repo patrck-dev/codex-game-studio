@@ -148,16 +148,30 @@ const roadmap = {
         {
           "id": "P06",
           "title": "Hero Leveling e Soul Awakening",
-          "state": "validated",
+          "state": "approved",
           "desc": "XP coletiva, níveis 1–5, bônus, cura integral ao evoluir, aura e despertar permanente por classe.",
-          "note": "XP coletiva, níveis 1–5, cura, despertar transacional e Hero Lab validados. Equivalência P04 no nível 1; composição provisória. Assets oficiais ainda ausentes no runtime. Aceite pendente.",
+          "note": "Aceite explícito: XP, níveis, cura, despertar e Lab validados; composição provisória P06 e integração dos spritesheets oficiais pendentes.",
           "report": "p06-hero-leveling-awakening.md"
         },
         {
           "id": "P07",
           "title": "Cartas roguelike",
-          "state": "planned",
-          "desc": "47 cartas sem eventos: 6 ofensivas, 6 de suporte, 12 passivas de heróis, 6 da torre, 14 de recrutamento e 3 contratos."
+          "state": "active",
+          "desc": "47 cartas sem eventos: 6 ofensivas, 6 de suporte, 12 passivas de heróis, 6 da torre, 14 de recrutamento e 3 contratos.",
+          "sub": [
+            {
+              "id": "P07.1",
+              "title": "Cartas ativas e recrutamento",
+              "state": "active",
+              "note": "Autorizada: 21 novas cartas (4 ofensivas, 4 suporte, 13 recrutamento), total 30/47 incluindo as nove da P05. Validar composição dos buffs temporários sem rebalancear o legado."
+            },
+            {
+              "id": "P07.2",
+              "title": "Cartas passivas e composição de atributos",
+              "state": "planned",
+              "note": "17 passivas restantes (12 heróis, 5 torre), total 47/47; gate explícito de composição, caps e compatibilidade antes da implementação."
+            }
+          ]
         },
         {
           "id": "P08",
