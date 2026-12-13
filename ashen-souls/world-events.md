@@ -2,6 +2,8 @@
 
 **12/12/2026 — Catálogo inicial, regras e parâmetros aprovados pelo desenvolvedor.** Valores configuráveis para playtest; implementação e validação pendentes. Complementa [Master GDD 0.25](index.html), [Run Progression](run-progression.md), [Roguelike Cards 1.2](roguelike-cards.md), [Enemy Catalog](enemy-catalog.md) e [Ashes & Hero Souls](ashes-system.md). Não implementar invasões, chefes secretos ou novos eventos sem especificação própria.
 
+**Assets visuais:** [especificação, inventário e dependências técnicas](world-events-visual-assets.md).
+
 ## 1. Princípios e origens
 Eventos opcionais criam riscos, oportunidades e decisões de posicionamento. Podem surgir naturalmente ou pela seleção de uma carta World Event; ambas as origens usam a mesma lógica, duração, condições e recompensas. A partida e as hordas regulares continuam durante os eventos; não pausar ao iniciar/concluir/falhar, não prolongar profundidade, não condicionar avanço ao sucesso. Secret Events são extensão futura.
 
