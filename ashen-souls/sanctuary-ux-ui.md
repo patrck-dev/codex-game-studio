@@ -32,3 +32,8 @@ Santuário ↔ Mastery Tree / Heroes / Relics / Bestiary / Settings; retorno pre
 ## P09.4 — Escopo autorizado (13/12/2026)
 
 P09.3 aprovada no ambiente isolado. Integrar Mastery Tree e Heroes conforme §§1,3–5 e protótipo navegável, com serviços P09.2/P09.3, valores reais e interface EN/PT-BR. Preferir representação multinível por cadeia (proposta visual para aceite ao enviar prompt), mantendo 42 compras lógicas/39 habilitadas e três reservadas P11; raiz gratuita, seis regiões, posições estáveis, topologia integral sem cruzamentos ou travessia de nós inclusive ocultos. Heroes: 14 classes, cinco etapas I–V, atributos/skills reais e estados de descoberta/despertar, preservando aquisições legadas. Utilizar assets oficiais disponíveis e reportar ausências, sem criar arte nova. Não redesenhar demais telas, alterar protótipo web ou antecipar Relics/Bestiary. Validação de layout e ensaio de migração exclusivamente em fixtures/cópias descartáveis conforme [Plano Operacional](operational-development-plan.md). Nenhuma migração real autorizada.
+
+
+## P09.4 — Validação técnica da interface (13/12/2026)
+
+Conforme resumo de entrega do Codex, o playtest isolado apresenta Mastery Tree com seis regiões, 42 compras lógicas agrupadas em cadeias, três slots reservados até P11 e validação geométrica integral de 25 conexões sem cruzamentos nem travessia de nós. Heroes apresenta 14 classes, busca, filtros, sprites oficiais, atributos base/efetivos e cinco etapas. Navegação e confirmação de compras validadas EN/PT-BR em 1280×720 e 1600×900. Aguarda aceite explícito do desenvolvedor; fidelidade visual e cobertura dos assets não verificadas independentemente. Sem autorização de produção.
