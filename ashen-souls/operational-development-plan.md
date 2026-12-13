@@ -98,7 +98,7 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 
 ## 8. Registro operacional — aceites e política de persistência
 
-**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01.3 posteriormente aprovada no escopo de perfis descartáveis. P01.4 e P01 integralmente aprovadas pelo desenvolvedor; P02.1 autorizada como próxima entrega.
+**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01.3 posteriormente aprovada no escopo de perfis descartáveis. P01.4 e P01 integralmente aprovadas pelo desenvolvedor; P02.1 posteriormente aprovada e P02.2 autorizada conforme registro abaixo.
 
 | Etapa | Estado | Evidência |
 |---|---|---|
@@ -108,8 +108,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P01.3 | APROVADO | [Persistência transacional](relatorios/p01-3-persistencia-transacional-migracao-teste.md); validação em fixtures descartáveis e aceite do desenvolvedor; v4 não habilitado em produção |
 | P01.4 | APROVADO | [Localização e validação integrada](relatorios/p01-4-localizacao-validacao-integrada.md); aceite do desenvolvedor |
 | P01 | APROVADO | Fundação integrada; v4 continua exclusivamente experimental |
-| P02.1 | PLANEJADO — AUTORIZADO | Auditoria de atributos e baseline de equivalência |
-| P02.2 | PLANEJADO | Resolver centralizado |
+| P02.1 | APROVADO | [Auditoria e baseline](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md); 56 testes focados e duas capturas idênticas; aceite explícito |
+| P02.2 | PLANEJADO — AUTORIZADO | Núcleo tipado e adaptador legado isolados; comparação com baseline; sem integração ao gameplay |
 | P02.3 | PLANEJADO | Integração e validação de combate e maestrias |
 | P03–P14 | PLANEJADO | Dependências e gates deste plano |
 
@@ -135,4 +135,18 @@ P01.3 aprovada no escopo experimental: snapshot terminal v4, recibo por ciclo e 
 
 Fundação aprovada pelo desenvolvedor. Localização inicial en/pt-BR, fallback en, seleção persistida nas configurações e 67 mensagens por catálogo, com inspeção visual limitada às telas relatadas em 1280 × 720. A aprovação não significa tradução integral, ativação do v4 em produção ou validação quantitativa de desempenho. Novos textos visíveis devem seguir as convenções en/pt-BR estabelecidas na P01.4. Permanecem pendentes a medição de desempenho, a revisão de instruções obsoletas em AGENTS.md e os gates de persistência anteriores.
 
-P02 será dividida em P02.1 (auditoria somente leitura do runtime e baseline reproduzível com fixtures de teste), P02.2 (implementação do resolver compartilhado com equivalência legada e regras de composição validadas), P02.3 (integração dos consumidores, regressões de run/Hero Lab e 56 maestrias). Autoriza-se apenas P02.1, sem alteração de fórmulas, atributos, efeitos, economia ou dados de produção. Registrar divergências entre legado e especificações como decisões pendentes; não alterar silenciosamente balanceamento nem ativar funcionalidades futuras. Cada subtarefa exige relatório e aceite próprio.
+P02 será dividida em P02.1 (auditoria somente leitura do runtime e baseline reproduzível com fixtures de teste), P02.2 (implementação do resolver compartilhado com equivalência legada e regras de composição validadas), P02.3 (integração dos consumidores, regressões de run/Hero Lab e 56 maestrias). P02.1 concluída e aprovada; P02.2 autorizada exclusivamente no escopo isolado descrito abaixo, sem alteração de fórmulas, atributos, efeitos, economia ou dados de produção. Registrar divergências entre legado e especificações como decisões pendentes; não alterar silenciosamente balanceamento nem ativar funcionalidades futuras. Cada subtarefa exige relatório e aceite próprio.
+
+
+### Aceite P02.1 e decisões autorizadas para P02.2
+
+**12/12/2026 — Aprovação explícita do desenvolvedor.** P02.1 aprovada após análise do relatório, fichas e baseline estruturado. Os 56 testes focados passaram e duas capturas independentes coincidiram. Nenhuma fórmula ou ficha de produção alterada; validação gráfica e cadência prolongada ficam para integração. O baseline original não deve ser sobrescrito para acomodar diferenças.
+
+- Preservar integralmente composição matemática legada, escopos, ordem de operações, precisão fracionária, efeitos das 56 maestrias individuais e raridades até substituição autorizada na P04. Um núcleo único com adaptador legado explícito; sem segundo combate. Resolver a partir de referências imutáveis, sem acumular modificadores por recálculo.
+- Composição aditiva continua regra de design futura, testada isoladamente com entradas sintéticas. Normalização das fontes legadas e convivência matemática com novas fontes exigem decisão explícita antes de sua ativação. Sem rebalanceamento disfarçado de refatoração.
+- Preservar caps legados e recovery de 0,5 s; limites futuros configuráveis em testes, não ativados. Preservar buffs, cura, escudos, invocações, snapshots de projéteis e áreas, coeficientes e timings aprovados; separar atributos de parâmetros de ação e operações econômicas.
+- Autorizar alinhamento estritamente documental das instruções obsoletas de AGENTS.md sobre sprites estáticos e remoção visual imediata, somente nos trechos identificados e sob autoridade de edição do projeto; não alterar outras instruções ou comportamento.
+- P02.2: implementar funções puras, adaptador legado, descritores separados de básico/skill, testes matemáticos e comparação automatizada com o JSON congelado. Nenhuma integração de consumidores de produção, alteração de fichas, economia, saves, efeitos ou caps. P02.3 depende de novo aceite e cobre integração Run/Hero Lab, testes funcionais dos 56 efeitos e playtest.
+- Especificação vinculante da transição: [Mastery Tree, seção 8.1](mastery-tree.md#81-transição-do-resolver--decisão-aprovada-na-p021-12122026). Evidências: [relatório](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md), [fichas](relatorios/p02-1-fichas-maestrias-medidas.md) e [baseline](relatorios/p02-1-baseline-equivalencia.json).
+
+A aprovação não habilita o v4 em produção, a remoção das raridades legadas, novas fontes de atributos, nem comprova a meta de desempenho E11. Permanecem os gates de persistência e balanceamento das etapas posteriores.
