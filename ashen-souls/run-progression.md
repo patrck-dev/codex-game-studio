@@ -5,6 +5,8 @@
 ## 1. Visão e loop
 Battle é o único modo inicial. Santuário → adquirir Soul Contracts e equipar relíquias (snapshot na preparação, sem troca durante run) → preparação na arena/reencarnação automática → Batalhar → hordas contínuas, cartas, XP, eventos e chefes → resultados → metaprogressão → próxima tentativa. A arena é contínua; não trocar de cena nem reiniciar torre, heróis, posições ou buffs aplicáveis entre profundidades. Torre destruída = derrota; Demon Lord derrotado com torre viva = vitória; derrota simultânea tem precedência como baseline. A perda de todos os heróis não encerra a run enquanto a torre estiver viva.
 
+**Assets visuais das cinco profundidades:** [Biomes — Visual Assets 1.0](biomes-visual-assets.md) (seleção artística; integração pendente).
+
 ## 2. Profundidades e tempo
 | Depth | Hordas (tempo efetivo) | Chefe principal |
 |---|---:|---|
