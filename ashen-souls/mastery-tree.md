@@ -172,3 +172,8 @@ P11.2 aceita tecnicamente, P11.3 autorizada no playtest isolado para habilitar a
 ### P11.3 — Validação dos slots (13/12/2026)
 
 Conforme resumo do Codex, as três compras reservadas de capacidade de relíquias foram habilitadas em cadeia no perfil isolado, completando 42 melhorias globais e custo agregado de 9.905 Ashes. Compra confirmada, rollback, recarga e efeito na jornada seguinte relatados como validados. A geometria integral aprovada na P09.4 permanece requisito; o resumo P11.3 não apresenta nova medição nem confirmação explícita de invariância. Aguarda aceite explícito P11.3/P11. Sem migração real.
+
+
+### P11 — Aceite funcional e sequência P12 (13/12/2026)
+
+P11.3/P11 aceitas funcionalmente pelo desenvolvedor; três compras de capacidade habilitadas, 42 globais/9.905 Ashes conforme resumo. Geometria P09.4 permanece requisito, invariância após slots não explicitada. P12 autorizada somente no perfil isolado para passivas gratuitas do Bestiary conforme [Bestiary §7](bestiary-system.md), fontes únicas por espécie, snapshot pré-run, composição aditiva elegível e caps; não contam como compras da árvore nem alteram custo. Sem migração real.
