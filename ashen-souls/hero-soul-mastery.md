@@ -151,3 +151,8 @@ Usar resolver de [Mastery Tree 3.0](mastery-tree.md), sem repetir bônus globais
 
 ## Referência de produção visual
 [Permanent Progression — Visual Assets 1.0](permanent-progression-visual-assets.md): inventário dos assets recebidos e orientações de reutilização. Produção gráfica concluída; integração pendente. Não altera as regras deste documento.
+
+
+## P09.3 — Autorização de implementação (13/12/2026)
+
+O desenvolvedor aprovou P09.2, a preservação dos resultados matemáticos legados e a composição aditiva de novas fontes elegíveis. P09.3 autorizada exclusivamente no playtest isolado. Implementar as 70 compras do catálogo (553 Hero Souls, sendo 200 para as 14 etapas V); preservar os 56 IDs/efeitos e aquisições legadas conforme mapa P09.1. Reutilizar compras atômicas, terminal P08.4 e resolver P09.2. Novas compras exigem despertar permanente confirmado e pré-requisitos da cadeia; preservar aquisições fora de ordem sem completar lacunas gratuitamente nem exigir nova cobrança. Apenas em Heroes/Santuário, sem gates de tier ou classe; aplicar a todos os recrutas da classe, incluindo duplicatas, conforme catálogo. Validação dos 14 novos efeitos e regressões focadas das 56 existentes, sem modificar escopos legados ou introduzir status negativos. Interface funcional EN/PT-BR, layout definitivo P09.4. Se divergência material de efeito/cap, reportar antes de mudar regra. Nenhum save real, migração, restituição ou conversão efetiva autorizados. Critérios completos no [Plano Operacional](operational-development-plan.md).
