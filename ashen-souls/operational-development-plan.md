@@ -110,7 +110,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P01 | APROVADO | Fundação integrada; v4 continua exclusivamente experimental |
 | P02.1 | APROVADO | [Auditoria e baseline](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md); 56 testes focados e duas capturas idênticas; aceite explícito |
 | P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
-| P02.3 | PLANEJADO — AUTORIZADO | Integração Run/Hero Lab, regressão funcional e aceite final da P02 |
+| P02.3 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; playtest pendente |
+| P02 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
 | P03–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -165,3 +166,8 @@ Autoriza-se P02.3: integrar incrementalmente o núcleo e adaptador existentes ao
 [Roadmap visual](roadmap/index.html) · https://codex-game-studio.vercel.app/ashen-souls/roadmap/
 
 Manter o índice visual sincronizado com este Plano Operacional e os relatórios a cada mudança de etapa ou aceite. Atualizar os estados, subtarefas, evidências, pendências pertinentes e data no bloco de dados de `roadmap/index.html`, no mesmo ciclo de documentação. A página calcula os indicadores automaticamente a partir das etapas principais aprovadas (P00–P14); subtarefas não aumentam a contagem geral. Diferenciar autorização, implementação, validação e aceite. Não marcar uma etapa aprovada sem aceite explícito. Esta página não substitui o Plano Operacional nem mede esforço, tempo restante ou funcionalidades do runtime.
+
+
+### P02.3 — Validação técnica (12/12/2026)
+
+[Relatório de integração](relatorios/p02-3-integracao-resolver-validacao.md): Run e Hero Lab compartilham o resolver legado; 56/56 efeitos individuais coincidem com medidas funcionais P02.1, 4.432 campos coincidem com o baseline (erro absoluto máximo zero). Relógios, snapshots, recálculo sem cura/acúmulo e regressões focadas validados. Sem resolução em sombra em produção. Save v3 preservado, v4 apenas experimental, nenhum save real acessado nos testes. Playtest do desenvolvedor pendente; custo integrado e meta E11 não medidos. P02.3 e P02 não aprovadas até aceite explícito; P03 permanece planejada. A normalização aditiva e novos caps seguem fora do escopo.
