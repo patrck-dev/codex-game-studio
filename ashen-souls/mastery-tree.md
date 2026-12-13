@@ -157,3 +157,8 @@ O desenvolvedor aprovou P09.2 e a preservação dos resultados matemáticos lega
 ### P09.4 — Validação integrada (13/12/2026)
 
 Conforme resumo do Codex, a Mastery Tree do playtest isolado contém 42 compras em cadeias, seis regiões e três slots reservados P11. Topologia integral: 25 conexões, zero cruzamentos e zero travessias de nós. Interface e confirmação EN/PT-BR verificadas em 1280×720 e 1600×900. Ensaio de migração em cópias descartáveis (tests/metaprogression.gd) relatado como aprovado quanto a preservação da origem, direitos, reservas e RNG, compensação única, falha de gravação, backup, recarga, idempotência e cinco rejeições do mapa. P09.4 e P09 aguardam aceite explícito. Migração real continua bloqueada, mesmo após aceite, até autorização específica.
+
+
+### P09 — Aceite integral (13/12/2026)
+
+P09.4 e P09 aprovadas expressamente pelo desenvolvedor conforme resumos de validação no ambiente isolado. Catálogo global/individual, compatibilidade matemática, interface, topologia e ensaio integrado em cópias descartáveis aceitos. As três compras de slots de relíquias permanecem reservadas até P11. Migração real, ativação em produção e restituição efetiva continuam bloqueadas até autorização explícita independente.
