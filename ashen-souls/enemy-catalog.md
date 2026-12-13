@@ -48,7 +48,7 @@ Referências: [Bestiário interativo](mobs/), [Enemy System 2.0](enemy-system-2.
 | 10 | Purple Insect Demon | Melee | 11 | 2 | 70 | 0.9 | 32 | Ágil |
 | 10 | Skeletal Bishop | Ranged | 9 | 2.4 | 36 | 1.45 | 64 | Conjurador |
 
-Total: 30 comuns, 21 Melee e 9 Ranged.
+Total: 30 comuns, 21 Melee e 9 Ranged. [Bestiary 1.0](bestiary-system.md) registra mortes por ID de espécie e uma passiva permanente por marco de 5.000 (configurável); não altera atributos, spawns ou drops. Chefes contabilizados separadamente, sem passivas iniciais.
 
 ## Enemy Director — composição e orçamento de ameaças (aprovado)
 
