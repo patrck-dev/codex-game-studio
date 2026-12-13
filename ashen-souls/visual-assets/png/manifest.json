@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "source": "Google Drive / produção visual (13/12/2026)",
+  "count": 138,
+  "original_count": 133,
+  "preview_count": 5,
+  "files": [
+    {
+      "path": "png/ambient-flames/ambient-flames-1.png",
+      "bytes": 1248,
+      "git_blob": "845ce37b744aef5fdaf423271746c55645f47a28",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ambient-flames/ambient-flames-2.png",
+      "bytes": 1442,
+      "git_blob": "6340ca947220840701624111a19152d93bf0c060",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ambient-flames/ambient-flames-3.png",
+      "bytes": 1541,
+      "git_blob": "432022297d2e9d7ff5dedb6756dd2e1bb23e1631",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ambient-flames/ambient-flames-4.png",
+      "bytes": 1395,
+      "git_blob": "3d53e8905391f75a6a0fae18064974d92afff0f0",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/arcane-background/arcane-background.png",
+      "bytes": 22838,
+      "git_blob": "931401df7f217e8a221dc880431a54f7e503a8dd",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-01.png",
+      "bytes": 1335,
+      "git_blob": "5244e1d10afa7afba53dd465281d932fa885eeae",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-02.png",
+      "bytes": 1361,
+      "git_blob": "b60cf8894637b1e5090b93e3358991c158e4ddc8",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-03.png",
+      "bytes": 1308,
+      "git_blob": "30c9e46cd98cce96d3d0acf17f05e28e68e1f69b",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-04.png",
+      "bytes": 1468,
+      "git_blob": "b14679aabcb4fac28a97a6529d1fc0b9e151a2ff",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-05.png",
+      "bytes": 1363,
+      "git_blob": "29bad41d4ef1c95cc6c88638ab8cc393802b775c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-06.png",
+      "bytes": 1359,
+      "git_blob": "2b2bdc7eedd41fc8d74b8cd60620a0638545fb16",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-07.png",
+      "bytes": 1365,
+      "git_blob": "56febc4631bf09f892e3f253bfff69cd3dcb7ddb",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-08.png",
+      "bytes": 1331,
+      "git_blob": "06f9517b699db6d6d7462ac7e6686f14f315e022",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-09.png",
+      "bytes": 1368,
+      "git_blob": "4c6a4d08eacca2abd97ca6cb5d79b65162bd7db5",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-10.png",
+      "bytes": 1462,
+      "git_blob": "008e63b20fc72cabfd72d82644a92febc90901ce",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-11.png",
+      "bytes": 1366,
+      "git_blob": "87d89f72b5ec60c7805fbcc4cf28993492ed9a8b",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-12.png",
+      "bytes": 1282,
+      "git_blob": "9d027323220d1501924008fd1be90641dab25b9c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-13.png",
+      "bytes": 1297,
+      "git_blob": "01f93e24d637f07a5e2b71933d7830a0ef19597a",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-14.png",
+      "bytes": 1440,
+      "git_blob": "18eb866cae936522c7f35e7d8ea93684e9cb07e5",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-15.png",
+      "bytes": 1328,
+      "git_blob": "10227c162ec63ab878e97129455c3bfbf537682b",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-16.png",
+      "bytes": 1283,
+      "git_blob": "665dca779f17562cf65a42df981e008feaa05c72",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-17.png",
+      "bytes": 1314,
+      "git_blob": "edcf52afbddda47c0498f5ece80f723ef44f4f94",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-18.png",
+      "bytes": 1490,
+      "git_blob": "9f0a423aa50b5dc5f5206aeaec1371bfbc943aba",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-19.png",
+      "bytes": 1386,
+      "git_blob": "6988f79bb43195f1d6ddc884a138759cbf8d413a",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-20.png",
+      "bytes": 1432,
+      "git_blob": "bdc34f106b43d09764d1746bdcca41b19065baab",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-21.png",
+      "bytes": 1322,
+      "git_blob": "fe48e8485123cf73b7aa9f38ee60ad30d3ff1dca",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-22.png",
+      "bytes": 1335,
+      "git_blob": "d746944b1dc9b7084c17b3b8e84acd9a123fd514",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-23.png",
+      "bytes": 1350,
+      "git_blob": "4fd8ba6ba57473a21f9769b1ebd59144b8c07dbd",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-24.png",
+      "bytes": 1379,
+      "git_blob": "1a71ef58fb3ecedfe49441059fa7c3ed23f59907",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-25.png",
+      "bytes": 1328,
+      "git_blob": "02e745ec12c5117ab2c00325b65bef64c1212474",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-26.png",
+      "bytes": 1395,
+      "git_blob": "c67997076b4c553a04b396872aba30d7481ca2bf",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-27.png",
+      "bytes": 1391,
+      "git_blob": "cd1117d228643a74ab2f8671e2ef90a23466dbe1",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-28.png",
+      "bytes": 1385,
+      "git_blob": "e78d96731d4799cff17993b7a57c6a51e56cabda",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-29.png",
+      "bytes": 1251,
+      "git_blob": "494ae00127c670dd170097d4df545ca0ddc08d82",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-30.png",
+      "bytes": 1311,
+      "git_blob": "62b745ce9746ca40b25f9afd5b0d90313d80e89f",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-31.png",
+      "bytes": 1317,
+      "git_blob": "cb147bba356c7b3bbe98effedf3dfea924e11196",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-32.png",
+      "bytes": 1327,
+      "git_blob": "de78ef1486b53da9175d42629ca50a81199b1fc1",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-33.png",
+      "bytes": 1380,
+      "git_blob": "7e8d5db9f1fd363221f2a741e087aebbcd379b97",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-34.png",
+      "bytes": 1338,
+      "git_blob": "ba850dad4960e51c2af335e6c0056385e6237264",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-35.png",
+      "bytes": 1460,
+      "git_blob": "463e1729e2f70080aa314ba6bb186f8199c387cc",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-36.png",
+      "bytes": 1318,
+      "git_blob": "9b7275bd81a45bff8eb7116258672b5d853c6802",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-37.png",
+      "bytes": 1352,
+      "git_blob": "af4c9c5d5cf787972d9fbd695f8f8d05835e1a44",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-38.png",
+      "bytes": 1374,
+      "git_blob": "41a8b680830d197c76c09078193b3e3e728034e4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-39.png",
+      "bytes": 1316,
+      "git_blob": "88a61e5a820afee0922eb8f6ad4bff464179cbd8",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-40.png",
+      "bytes": 1353,
+      "git_blob": "5a4f1c4ba13170c9ebb8226ca76a26f0798fbb90",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-41.png",
+      "bytes": 1335,
+      "git_blob": "9ef5d46ca4a75db30c4f4a134c3527e8166c4586",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-42.png",
+      "bytes": 1573,
+      "git_blob": "12f2f41d189029d5971cf1ab5eb8e75c541a032a",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-43.png",
+      "bytes": 1587,
+      "git_blob": "ac2de5822a1718ff3a01afc60c5815101804c145",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-44.png",
+      "bytes": 1276,
+      "git_blob": "d4db101e3d8d98521dc3cb2a2bdfbbbe875b1485",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-45.png",
+      "bytes": 1375,
+      "git_blob": "1f6d41d57359cfb6e617091ec022a1fae8d439e8",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-46.png",
+      "bytes": 1478,
+      "git_blob": "ba2bd5cc27b1ee505e79c26609f50bf59d6b7d88",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-47.png",
+      "bytes": 1368,
+      "git_blob": "3d6376fd9f98dda69fbed62cc6e1d5461b01452a",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-48.png",
+      "bytes": 1249,
+      "git_blob": "f8fcff5c5774147d07f05e40f88a63838eb112ef",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-49.png",
+      "bytes": 1259,
+      "git_blob": "85141a393214784ee05437cacb7bfb79b4d5deff",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-50.png",
+      "bytes": 1197,
+      "git_blob": "616a7673162e0bd7afd14e93a3cd8093e2732ae1",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-51.png",
+      "bytes": 1261,
+      "git_blob": "0f7b724843d4db106087cfe67055281ae104918f",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-52.png",
+      "bytes": 1316,
+      "git_blob": "c638146b8f625c914b30802a19e750a5a38def36",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-53.png",
+      "bytes": 1330,
+      "git_blob": "b30bc27bf2c9a940dc07ed74663254b6c3ef9159",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-54.png",
+      "bytes": 1198,
+      "git_blob": "f442355a933ec821a375ec5c5f254d09e57595fe",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-55.png",
+      "bytes": 1263,
+      "git_blob": "0c9aabb1205405921f1285a881e1ac084244fdb7",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-56.png",
+      "bytes": 1264,
+      "git_blob": "5e528f35d2e2127b581ce8f330d5d4d44dd47969",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-57.png",
+      "bytes": 1455,
+      "git_blob": "4e1bd5c835ea8418d29868a52bf406289c507004",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-58.png",
+      "bytes": 1341,
+      "git_blob": "fe3b4f6f963f3fd044a220ca630f41056f700134",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-59.png",
+      "bytes": 1392,
+      "git_blob": "deae22ad14d01987888f14b750a5518c6755321d",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-60.png",
+      "bytes": 1316,
+      "git_blob": "c426b51ba69ad149816fe847945a8e7ec7aeacb6",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-61.png",
+      "bytes": 1361,
+      "git_blob": "acd35aee95582ae8a03110c741fa45557e32ddcc",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-62.png",
+      "bytes": 1289,
+      "git_blob": "6f6dcd5b257ddce92c78bc5a7eda071ce78f5df0",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-63.png",
+      "bytes": 1358,
+      "git_blob": "f1a18d214a09ec77509d7a0fd0d985587f2651a3",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/bestiary-emblems/emblem-64.png",
+      "bytes": 1305,
+      "git_blob": "d66e87b4a69de926a93331725bcfaf998182ee2c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/biomes/the-abyssal-realm.png",
+      "bytes": 2197248,
+      "git_blob": "ad46a463212bf050bf7b642549b678fb396f66b2",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/biomes/the-ashen-wasteland.png",
+      "bytes": 2243050,
+      "git_blob": "c9efdf93f7433483d5ffaf16c3acddc5c5539714",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/biomes/the-fallen-sanctuary.png",
+      "bytes": 2517875,
+      "git_blob": "bf173c4cfd4f95e9866a22caee368e29eb8121c4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/biomes/the-forsaken-graveyard.png",
+      "bytes": 2296436,
+      "git_blob": "68e92b608580e67b051f04fad8ada5e8974c8b7a",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/biomes/the-withered-hollow.png",
+      "bytes": 2277476,
+      "git_blob": "507ce96d1559127dc86132be400336af745d43ea",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/cursors/cursors.png",
+      "bytes": 4620,
+      "git_blob": "7ba116fb0cfcfb2c6f98dbaf41459cb0542bb4f4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/events/abyssal-portal.png",
+      "bytes": 40687,
+      "git_blob": "6441a8887bb34a794684822374b8ff68f3e6a9cf",
+      "source": "legacy-svg-embedded-png"
+    },
+    {
+      "path": "png/events/cursed-altar.png",
+      "bytes": 33034,
+      "git_blob": "c4506106b4c9de8cbff2d258f6aad5cdea97da88",
+      "source": "legacy-svg-embedded-png"
+    },
+    {
+      "path": "png/events/forgotten-treasure.png",
+      "bytes": 31610,
+      "git_blob": "b4be8a9d937070c17a5e55c282190970aede3336",
+      "source": "legacy-svg-embedded-png"
+    },
+    {
+      "path": "png/events/treasure-goblin.png",
+      "bytes": 26186,
+      "git_blob": "86f29180c571ff34fa13f872a32ee551f9662dd0",
+      "source": "legacy-svg-embedded-png"
+    },
+    {
+      "path": "png/hero-progression/level-5-aura.png",
+      "bytes": 7199,
+      "git_blob": "14b776dc87dc6d159a9e13f9f97487856532050c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-progression/level-up-2.png",
+      "bytes": 9420,
+      "git_blob": "f230d7d22327f26a737ad4d50d6c4728ff83e6bd",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-progression/level-up.png",
+      "bytes": 9420,
+      "git_blob": "f230d7d22327f26a737ad4d50d6c4728ff83e6bd",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-progression/reincarnation-2.png",
+      "bytes": 19206,
+      "git_blob": "062aa4ec8833fa1167ff409c211dc8774fe272ac",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-progression/reincarnation.png",
+      "bytes": 19206,
+      "git_blob": "062aa4ec8833fa1167ff409c211dc8774fe272ac",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-progression/soul-awakening.png",
+      "bytes": 9988,
+      "git_blob": "1ed2ab7198d8eb146fa54574228b6668ca883e10",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/hero-selection/hero-selection.png",
+      "bytes": 11584,
+      "git_blob": "de04e5ade7fcbdbc986b1c7d2f614a6b02fc1fc8",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/arcane-soul-relics.png",
+      "bytes": 945228,
+      "git_blob": "4957d78249301a2475c6916eb023ea78332323be",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/hero-passives.png",
+      "bytes": 874567,
+      "git_blob": "ba212ef2df6426b2e0e44f213ba5af0636737120",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/legendary-heroes.png",
+      "bytes": 583708,
+      "git_blob": "9bfc0112b1f7c7bcc8b6d8b05864902edffc6476",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/monochrome-classes.png",
+      "bytes": 1034921,
+      "git_blob": "9227223bfeeb9b72791bcb4bd3b6fa265812b3f4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/retro-skills.png",
+      "bytes": 912271,
+      "git_blob": "ac7516775ef88c494a38177db50ee94241529838",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/skills.png",
+      "bytes": 885011,
+      "git_blob": "4c2d08fe2b8167b01a3cb7158cb60e073f1ad069",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/tower-events.png",
+      "bytes": 966553,
+      "git_blob": "a8b639bcbf77a1e3cba7ac3a5f6a764ab5177d62",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/icons/war-sanctuary-relics.png",
+      "bytes": 944115,
+      "git_blob": "bf33d6014ad23f9ac155de8c44b326efcaa22c86",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/ash-and-souls-logo.png",
+      "bytes": 1884405,
+      "git_blob": "778017b8db852a92647896d64a72644502eb42f4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/ashen-ember-emblem.png",
+      "bytes": 877240,
+      "git_blob": "7f753ba70d551beb29a5ae91157f8de9c7765202",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/blazing-sky.png",
+      "bytes": 2671321,
+      "git_blob": "d29313c7100e21d16be0e628ef9d50633a469818",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/burning-flame-emblem.png",
+      "bytes": 882262,
+      "git_blob": "a00eed4a661a60ed760d770efa20135c7cb50ba4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/crimson-sky-fortress.png",
+      "bytes": 2010896,
+      "git_blob": "3b4ee43617d9e01e875f3f6a9ce9c1f22e03700f",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/final-battle.png",
+      "bytes": 2701449,
+      "git_blob": "5777e0d06d637efb55013879bbfb9ffc35331774",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/fortress-defense.png",
+      "bytes": 2757251,
+      "git_blob": "d1e993a1faac302020a1ac0fffd7c1bf48c1726d",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/fortress-heroes.png",
+      "bytes": 2788300,
+      "git_blob": "03d8a23b47361f13311139a4ef1df5fd98fd9a20",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/last-defense.png",
+      "bytes": 2870044,
+      "git_blob": "cd353f72a00becd5c371117b4e2f4ba458589edf",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/pixel-wordmark.png",
+      "bytes": 1276744,
+      "git_blob": "64b83af7f17535db19ec3953347e36abd6d18463",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/spectral-flames-battle.png",
+      "bytes": 2493969,
+      "git_blob": "ef57d728c6d7af3f7d21fe0a18a86b7934eaed61",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/key-art/turquoise-tower-siege.png",
+      "bytes": 2818937,
+      "git_blob": "641f2018c5984defcc15c333d1a2bc17063bf9cb",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/forgotten-knowledge.png",
+      "bytes": 2357303,
+      "git_blob": "2645d497f4077287f0ac4cc93df9d6bc10c77d05",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/loading-indicator.png",
+      "bytes": 1392368,
+      "git_blob": "9c554e17999cdeca85c873b444785cf168c077f4",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/splash-screen.png",
+      "bytes": 265623,
+      "git_blob": "b5c25fe1a3f9b3d8fbd3281b7d67de7b06e8a11c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/the-awakening.png",
+      "bytes": 2245905,
+      "git_blob": "2b053e48798a18da3bf9c68f59adede289106305",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/the-descent.png",
+      "bytes": 2271384,
+      "git_blob": "20647c5396c8abd8c0e89ac10126781fcd48f4a3",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/loading/the-eternal-ember.png",
+      "bytes": 1852290,
+      "git_blob": "4327e51f7e4ad235b2538e9a07f7d9cda696585b",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/main-menu/ruined-abbey.png",
+      "bytes": 2192771,
+      "git_blob": "52ca4a8670491bca745ae8d6f7e43cb3acf06afa",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/main-menu/ruined-sanctuary.png",
+      "bytes": 2336884,
+      "git_blob": "6c730fb40f45d834c3e36e251a0b58433c87e7ad",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/mastery-nodes/mastery-nodes.png",
+      "bytes": 8677,
+      "git_blob": "0bea8ed12cdba8e51ec2666505746e25a7bd803c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/resources/ashes-souls-gold-contracts.png",
+      "bytes": 17936,
+      "git_blob": "6b7f5535fdf5c6840063fd40560f365e97d4550d",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/resources/boss-reward-chest.png",
+      "bytes": 42915,
+      "git_blob": "5dd9a3e0b1bd531eebad9d3e4ad414c47efc6902",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/results/defeat.png",
+      "bytes": 2129972,
+      "git_blob": "556b084df4cea4aa470181c336e3e453da49d64c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/results/victory.png",
+      "bytes": 2241395,
+      "git_blob": "9cefa854bf6e8bc2b10046e4c501c3f6cdd20ea0",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/sanctuary/candlelight.png",
+      "bytes": 2764099,
+      "git_blob": "2f0ef24cbe5b639fb0e015b938e1afae9c631c76",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/sanctuary/library.png",
+      "bytes": 2784812,
+      "git_blob": "9d4b00604115a32d86002f34cb520a2448df5187",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/soul-emblems/soul-emblems-1.png",
+      "bytes": 5839,
+      "git_blob": "0454438b8aa70a55b403be9c3a09f4cb07e48871",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/soul-emblems/soul-emblems-2.png",
+      "bytes": 6344,
+      "git_blob": "a3aa4a77eaba24dd7f7d194c414b1351d5cbc5de",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/soul-emblems/soul-emblems-3.png",
+      "bytes": 6628,
+      "git_blob": "8d4a8203af1c5856f2c9652fd04f3b81bd49d338",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/soul-emblems/soul-emblems-4.png",
+      "bytes": 8156,
+      "git_blob": "d2f23f5406bd45b99e1dada26ee2212fac01925e",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/soul-emblems/soul-emblems-sheet.png",
+      "bytes": 26924,
+      "git_blob": "17a2e493e9ffad4dcdd4c64fd0f0b841efe95f3c",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/steam/steam-app-icon-preview.png",
+      "bytes": 34909,
+      "git_blob": "8127c81029d3f94e7d69c594f2307e23314deabd",
+      "source": "legacy-svg-embedded-png"
+    },
+    {
+      "path": "png/steam/steam-library-header.png",
+      "bytes": 766666,
+      "git_blob": "3cb2c70e6b11c3fca09da74fc1293084152290c6",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/steam/steam-library-logo.png",
+      "bytes": 440762,
+      "git_blob": "aa01c7d5a81e1cd461ee51a9529d9340058cf1c2",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/steam/steam-shortcut-icon.png",
+      "bytes": 58051,
+      "git_blob": "fb51d59fd36b4375507fc31a50e0612b4886b4b3",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/tower/tower-attack.png",
+      "bytes": 9955,
+      "git_blob": "945d994777a7030b0c576aee9b26bae34cce5af5",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/tower/tower-condition-states.png",
+      "bytes": 34271,
+      "git_blob": "0dcef790e3f0d6ae9147a030ebd96f7a040c0127",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/tower/tower-idle.png",
+      "bytes": 45314,
+      "git_blob": "9726362f54a6646a45748166d74fa7fd27061484",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/tower/tower-platform.png",
+      "bytes": 24065,
+      "git_blob": "c0b4f1c6bfcc4b47c3b6d1336c8eca4728f3450f",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ui-kit/buttons.png",
+      "bytes": 3587,
+      "git_blob": "f1096dee0381a8674a8a8174361e82a8b5be33dd",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ui-kit/ornaments.png",
+      "bytes": 3370,
+      "git_blob": "103e999c453c96f2c62849ef9c5aaa4c7f73b9ac",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/ui-kit/slots.png",
+      "bytes": 8687,
+      "git_blob": "4be2e7964f47e8cfd8a143dfe0c992b9324325d3",
+      "source": "drive-original-png"
+    },
+    {
+      "path": "png/universal-shadow/universal-shadow.png",
+      "bytes": 8047,
+      "git_blob": "7319307ba94702ea7589944cbad9dec5c6c25bfa",
+      "source": "drive-original-png"
+    }
+  ]
+}
