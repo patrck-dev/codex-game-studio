@@ -172,7 +172,11 @@
   {
     "category": "cards/active-support",
     "name": "Divine Healing",
-    "path": "cards/active-support/divine-healing.png"
+    "path": "cards/active-support/divine-healing.png",
+    "aliases": [
+      "Healing",
+      "Cura"
+    ]
   },
   {
     "category": "cards/active-support",
@@ -202,42 +206,68 @@
   {
     "category": "cards/passive-hero",
     "name": "Vitality",
-    "path": "cards/passive-hero/vitality.png"
+    "path": "cards/passive-hero/vitality.png",
+    "aliases": [
+      "HP Max",
+      "HP máximo"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Warrior's Might",
-    "path": "cards/passive-hero/warriors-might.png"
+    "path": "cards/passive-hero/warriors-might.png",
+    "aliases": [
+      "ATK"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Battle Tempo",
-    "path": "cards/passive-hero/battle-tempo.png"
+    "path": "cards/passive-hero/battle-tempo.png",
+    "aliases": [
+      "ATK SPD"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Swift Souls",
-    "path": "cards/passive-hero/swift-souls.png"
+    "path": "cards/passive-hero/swift-souls.png",
+    "aliases": [
+      "MOVE SPD"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Extended Reach",
-    "path": "cards/passive-hero/extended-reach.png"
+    "path": "cards/passive-hero/extended-reach.png",
+    "aliases": [
+      "ATK REACH"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Arcane Mastery",
-    "path": "cards/passive-hero/arcane-mastery.png"
+    "path": "cards/passive-hero/arcane-mastery.png",
+    "aliases": [
+      "Skill CDR"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Soul Growth",
-    "path": "cards/passive-hero/soul-growth.png"
+    "path": "cards/passive-hero/soul-growth.png",
+    "aliases": [
+      "XP"
+    ]
   },
   {
     "category": "cards/passive-hero",
     "name": "Iron Will",
-    "path": "cards/passive-hero/iron-will.png"
+    "path": "cards/passive-hero/iron-will.png",
+    "aliases": [
+      "Damage Reduction",
+      "Redução de dano"
+    ]
   },
   {
     "category": "cards/passive-hero",
@@ -558,5 +588,161 @@
     "category": "ui/card-types",
     "name": "Roguelike Card",
     "path": "ui/card-types/roguelike-card.png"
+  },
+  {
+    "category": "ui/attributes-resources",
+    "name": "Ashes",
+    "path": "ui/attributes-resources/ashes.png"
+  },
+  {
+    "category": "ui/attributes-resources",
+    "name": "Coins",
+    "path": "ui/attributes-resources/coins.png"
+  },
+  {
+    "category": "ui/attributes-resources",
+    "name": "Hero Souls",
+    "path": "ui/attributes-resources/hero-souls.png"
+  },
+  {
+    "category": "ui/attributes-resources",
+    "name": "Projectile Speed",
+    "path": "ui/attributes-resources/projectile-speed.png",
+    "aliases": [
+      "PROJECTILE SPD"
+    ]
+  },
+  {
+    "category": "ui/attributes-resources",
+    "name": "Repositioning",
+    "path": "ui/attributes-resources/repositioning.png",
+    "aliases": [
+      "Reposicionamento"
+    ]
+  },
+  {
+    "category": "ui/controls",
+    "name": "Back",
+    "path": "ui/controls/back.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Continue",
+    "path": "ui/controls/continue.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Exit",
+    "path": "ui/controls/exit.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Language",
+    "path": "ui/controls/language.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Music",
+    "path": "ui/controls/music.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Pause",
+    "path": "ui/controls/pause.png"
+  },
+  {
+    "category": "ui/controls",
+    "name": "Sound",
+    "path": "ui/controls/sound.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Arena",
+    "path": "ui/navigation/arena.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Bestiary",
+    "path": "ui/navigation/bestiary.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Heroes",
+    "path": "ui/navigation/heroes.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Mastery Tree",
+    "path": "ui/navigation/mastery-tree.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Relics",
+    "path": "ui/navigation/relics.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Sanctuary",
+    "path": "ui/navigation/sanctuary.png"
+  },
+  {
+    "category": "ui/navigation",
+    "name": "Settings",
+    "path": "ui/navigation/settings.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Defeat",
+    "path": "ui/progression/defeat.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Demon Lord",
+    "path": "ui/progression/demon-lord.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Level Up",
+    "path": "ui/progression/level-up.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Mastery Acquired",
+    "path": "ui/progression/mastery-acquired.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Max Level",
+    "path": "ui/progression/max-level.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "One Skull",
+    "path": "ui/progression/one-skull.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Record",
+    "path": "ui/progression/record.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Soul Awakening",
+    "path": "ui/progression/soul-awakening.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Three Skulls",
+    "path": "ui/progression/three-skulls.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Two Skulls",
+    "path": "ui/progression/two-skulls.png"
+  },
+  {
+    "category": "ui/progression",
+    "name": "Victory",
+    "path": "ui/progression/victory.png"
   }
 ]
