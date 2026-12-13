@@ -1,17 +1,19 @@
-# Ashen Souls — World Events · Visual Assets 1.0
+# Ashen Souls — World Events · Visual Assets 1.1
 
-**13/12/2026 — Categoria 02 do roadmap visual.** Os quatro conceitos foram produzidos e o desenvolvedor apresentou versões próprias feitas no PixelLab/Aseprite. Inspeção dos arquivos recebidos realizada; PNGs originais, escala final em arena, integração e aceite técnico pendentes. Este documento complementa [World Events 1.0](world-events.md), não altera suas regras nem autoriza implementação antecipada. [Biblioteca de ícones](icons/index.html) · [Display & Rendering](display-rendering.md).
+**13/12/2026 — Categoria 02 do roadmap visual.** Os quatro conceitos foram produzidos e o desenvolvedor apresentou versões próprias feitas no PixelLab/Aseprite. PNG originais e projetos Aseprite recebidos em ZIP e processados sem alteração dos pixels; publicação dos binários, escala final em arena, integração e aceite técnico pendentes. Este documento complementa [World Events 1.0](world-events.md), não altera suas regras nem autoriza implementação antecipada. [Biblioteca de ícones](icons/index.html) · [Display & Rendering](display-rendering.md).
 
-## Inventário inspecionado
+## Inventário final processado
 
-| Evento | Arquivo recebido (preview) | Canvas/grade real | Frames observados | Alfa |
-|---|---|---|---|---|
-| Cursed Altar | Altar.gif | 128×128 por frame | 4 | Transparência presente |
-| Forgotten Treasure | Forgotten Treasure.gif | 128×128 por frame | 4 | Transparência presente |
-| Treasure Goblin | Treasure Goblin.gif | 128×128 por frame | 4 | Transparência presente |
-| Abyssal Portal | Abyssal Portal2.webp | 256×256, grade 4×2, células inferidas 64×128 | 8 | Transparência presente |
+| Evento | PNG original | Grade | Canvas por frame | Frames | Aseprite |
+|---|---|---|---|---:|---|
+| Cursed Altar | Altar-Sheet.png (512×128) | 4×1 | 128×128 | 4 | 4 frames, 128×128 |
+| Forgotten Treasure | Forgotten Treasure-Sheet.png (512×128) | 4×1 | 128×128 | 4 | 4 frames, 128×128 |
+| Treasure Goblin | Treasure Goblin-Sheet-Sheet.png (512×128) | 4×1 | 128×128 | 4 | 4 frames, 128×128 |
+| Abyssal Portal | Abyssal Portal2.png (256×256) | 4×2 | 64×128 | 8 | 1 frame, 256×256 (folha completa) |
 
-GIFs com quatro frames, 100 ms por frame e loop infinito como configuração do preview, não cadência do jogo. WebP estático, não animação. Medidas verificadas nos arquivos recebidos, não nos PNGs originais. Nos GIFs, a caixa de conteúdo não transparente do primeiro frame tem altura de 119 px (altar), 84 px (baú) e 104 px (goblin, incluindo saco); não confundir canvas com altura visual em arena. Portal: conteúdo de 81–85 px de altura nas células, com alguns pixels tocando as bordas laterais de células; verificar separação e alinhamento no original. As alturas anteriormente propostas de 80/40/48/96 px são referências artísticas não validadas, não exigência de alterar os novos desenhos. Validar escala com herói de referência de 64 px, preservando proporções e pixels.
+Originais fornecidos em Quatro Eventos.zip, quatro PNGs RGBA e quatro projetos Aseprite com cabeçalhos válidos de 32 bits. Os 20 frames foram recortados por células uniformes, na ordem esquerda-direita, cima-baixo. Todos possuem alfa mínimo 0 e máximo 255; reconstrução de cada folha a partir dos PNGs separados resultou em igualdade integral dos bytes RGBA decodificados com o original. Nenhuma interpolação, alteração de paleta, redimensionamento, centralização automática ou remoção de fundo. Os oito originais foram preservados byte a byte.
+
+O conteúdo do primeiro frame tem altura de 119 px (altar), 84 px (baú), 104 px (goblin incluindo saco) e 85 px (portal). As alturas propostas 80/40/48/96 px permanecem referências não validadas; conferir escala em arena com herói de referência de 64 px. Não confundir canvas com altura visual. Portal: frame 01 tem 3 pixels com alfa não zero na borda direita; frame 04 tem 3 na borda esquerda. Preservados sem correção; verificar se são intencionais e se o alinhamento/loop é adequado. Os demais 18 frames não tocam bordas. O pivot e a cadência de animação em runtime ainda exigem validação; duração do preview GIF não é cadência oficial.
 
 ## Cursed Altar — cursed_altar
 
@@ -36,7 +38,7 @@ GIFs com quatro frames, 100 ms por frame e loop infinito como configuração do 
 ## Abyssal Portal — abyssal_portal
 
 - Arte: arco gótico, núcleo escuro e energia violeta/azul. Oito imagens organizadas em duas linhas.
-- Sequência proposta para integração (validar visualmente no original): abertura I–II, atividade I–IV, fechamento I–II. Primeiro/último frame muito luminosos; conferir se a transição transmite de fato abrir/fechar, não apenas mudança de intensidade. Testar continuidade do loop 3–6, pivot e bordas sem cortar pixels. O arquivo recebido não comprova um loop funcional.
+- Sequência proposta para integração (validar visualmente em runtime): abertura I–II, atividade I–IV, fechamento I–II. Primeiro/último frame muito luminosos; conferir se a transição transmite de fato abrir/fechar, não apenas mudança de intensidade. Testar continuidade do loop 3–6, pivot e bordas sem cortar pixels. A separação dos oito frames não comprova um loop funcional.
 - Vincular aviso pulsante de spawn compartilhado com altar, brilho/modulação, animação de abertura/loop/fechamento, progresso de inimigos vinculados e sombra se necessária. Portal não destrutível; sem barra de HP de objetivo.
 - Duração máxima 45 s. Encerrar por eliminação do grupo completo ou expiração, respeitando cap e cancelamento dos spawns restantes. Quantidades e níveis seguem World Events 1.0.
 
@@ -57,15 +59,24 @@ Todos os relógios obedecem à simulação ativa e congelam em pausa, cartas e m
 
 ## Organização e gate de entrega visual
 
-Estrutura **proposta**, ainda não criada para binários: `world-events/assets/<event-id>/` com subpastas `source/` (originais PNG/Aseprite, se disponíveis) e `frames/` (PNG individuais) ou spritesheet PNG quando apropriado; `world-events/references/<event-id>/` para conceitos, não runtime. Nomenclatura em inglês, kebab-case; nomes de arquivo estáveis por estado. Não substituir ativos legados nem integrar automaticamente ao runtime.
+Pacote preparado: ashen-souls-world-events-final.zip, com estrutura relativa à raiz do repositório:
 
-- [x] Quatro eventos com conceitos gráficos e versões PixelLab apresentadas.
-- [x] Inspeção de canvas, quantidade de frames, transparência dos previews e sequência visual dos GIFs.
+- `ashen-souls/world-events/assets/<event-id>/source/spritesheet.png` e `source/project.aseprite`: os originais.
+- `ashen-souls/world-events/assets/<event-id>/frames/NN-estado.png`: os 20 frames individuais, numerados em ordem.
+- `ashen-souls/world-events/references/concepts/<event-id>/`: seis conceitos históricos, incluindo as três variantes do altar.
+- `ashen-souls/world-events/references/pixellab/`: quatro previews anteriores.
+- `ashen-souls/world-events/manifest.json`: dimensões, caminhos, ordem, caixas alfa, bordas, SHA-256 dos originais, frames e referências.
+- `ashen-souls/world-events/README.md`: instruções de uso.
+
+IDs de pasta: cursed-altar, forgotten-treasure, treasure-goblin, abyssal-portal. Nomes de frames (em ordem): idle/active/summoning/destroyed; closed/unlocking/opening/open; idle/running/hit/defeated; opening-01/opening-02/active-01/active-02/active-03/active-04/closing-01/closing-02. Nomes do portal representam mapeamento proposto, não teste de animação. Não substituir ativos legados nem integrar automaticamente ao runtime.
+
+- [x] Quatro eventos com conceitos e versões PixelLab.
 - [x] Notas técnicas vinculadas por evento.
-- [ ] Arquivar binários originais no repositório: preservar todas as três variantes conceituais do Cursed Altar (v01: apresentação horizontal; v02: grade 2×2 com fundo; v03: grade 2×2 isolada), além das referências dos outros eventos e versão PixelLab. As referências foram agrupadas em ZIP na conversa, não publicadas no GitHub.
-- [ ] Receber exportação PNG original do Aseprite/PixelLab em ZIP. Não usar conversão de GIF/WebP como fonte definitiva (possível limitação de paleta/compressão). Preservar cores e transparência.
-- [ ] Separar e validar 20 frames previstos, dimensões reais, pixels, alinhamento/pivot, bordas, transparência e sequência; confirmar escala de arena e tempos de animação independentes dos previews.
-- [ ] Publicar PNGs e referências aprovados, registrar caminhos definitivos e confirmar aceite da categoria.
+- [x] Receber quatro PNGs originais e quatro projetos Aseprite.
+- [x] Separar 20 frames, validar dimensões, alfa, igualdade de pixels e bordas.
+- [x] Preparar pacote de 40 arquivos, incluindo 10 referências históricas e todas as três versões conceituais do Cursed Altar.
+- [ ] Publicar binários, manifesto e README no repositório. Pacote organizado disponível na conversa; caminhos acima são planejados para publicação, não comprovação de presença no GitHub.
+- [ ] Validar escala, pivot, transições e loop do portal e tempos em runtime; confirmar aceite final.
 - [ ] Integração Godot e validação funcional/desempenho conforme Plano Operacional (fora do escopo de produção visual).
 
-**Status:** criação artística apresentada; documentação registrada; fechamento de arquivos e integração pendentes. Nenhuma mudança nas mecânicas, runtime ou saves.
+**Status:** produção e processamento concluídos; documentação atualizada; publicação dos binários e validação em jogo pendentes. Nenhuma mudança nas mecânicas, runtime ou saves.
