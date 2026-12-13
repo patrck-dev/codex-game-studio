@@ -42,6 +42,8 @@ O desenvolvedor aprovou a inclusão da redução do intervalo básico, sem defin
 ## 5. HUD e feedback
 Preservar barra de HP e barra de carga da skill; pequeno indicador de nível, XP detalhada em tooltip/ficha contextual, sem terceira barra permanente sobre cada herói. Level up com feedback visual/sonoro breve e sem pausa. Nível 5 recebe aura espiritual enquanto a instância estiver viva, independentemente do estado permanente da alma; reutilizar sprite/efeito simples, sem luz dinâmica individual ou partículas pesadas. Remover aura ao encerrar instância/run. Não confundir aura de nível 5 com tier da classe.
 
+**Referência artística:** [Hero Progression — Visual Effects 1.0](hero-progression-visual-assets.md), quatro animações recebidas; integração pendente.
+
 ## 6. Soul Awakening
 Ao atingir nível 5 pela primeira vez, despertar permanentemente a alma da classe (não raridade ou instância): Slumbering Soul (Alma Adormecida) → Awakened Soul (Alma Desperta). Despertar uma vez por classe, idempotente mesmo com duplicatas atingindo nível máximo simultaneamente. Não exigir sobreviver até o fim: morte posterior e derrota normal não invalidam despertar; detalhes de abandono/crash a especificar. Heróis despertos continuam começando nível 1 e só ganham aura ao chegar novamente a 5. Despertar não concede Hero Souls automaticamente. Notificação Soul Awakened com classe e acesso às melhorias desbloqueadas, sem pausar combate; registro nos resultados e indicador de novidade em Heroes.
 
