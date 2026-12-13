@@ -23,3 +23,7 @@ Santuário ↔ Mastery Tree / Heroes / Relics / Bestiary / Settings; retorno pre
 
 ## 6. Bestiary
 [Bestiary 1.0](bestiary-system.md) define abas Monsters/Bosses, ficha por espécie, sprite oficial, atributos/skills, descoberta após primeira eliminação, total histórico, progresso 5.000 configurável e passiva dos comuns. Chefes inicialmente apenas contagem/descoberta. Acesso no Santuário, feedback de novidade nos resultados, layout a validar na mesma direção neutra/laranja. Não criar nova moeda, equipar passivas ou exibir recompensa de chefe ainda não definida. A galeria web e o protótipo são referências, não contadores reais.
+
+
+## 7. Biblioteca gráfica reutilizável
+[UI Kit — Visual Assets 1.0](ui-kit-visual-assets.md): inventário de botões, molduras e ornamentos recebidos; tokens, recortes e pendências de validação. Não substitui as regras de UX/UI acima.
