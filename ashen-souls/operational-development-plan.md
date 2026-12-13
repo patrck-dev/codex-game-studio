@@ -118,10 +118,15 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P04 | APROVADO | [Soul Contracts](relatorios/p04-soul-contracts.md); suíte 25/25, playtest gráfico e aceite explícito no escopo isolado |
 | P05 | APROVADO | [Ashes e Soul Bar](relatorios/p05-ashes-soul-bar.md); nove cartas e fluxo isolado validados; aceite explícito |
 | P06 | APROVADO | [Hero Leveling e Awakening](relatorios/p06-hero-leveling-awakening.md); aceite explícito no escopo isolado; spritesheets pendentes |
-| P07 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 47/47 cartas sem eventos no playtest isolado; composição aditiva experimental |
+| P07 | APROVADO | 47/47 cartas sem eventos; composição aditiva e caps no diagnóstico; aceite explícito |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
-| P07.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 17 novas passivas, composição e caps confirmados nos testes focados conforme resumo de entrega |
-| P08–P14 | PLANEJADO | Dependências e gates deste plano |
+| P07.2 | APROVADO | 17 novas passivas, composição e caps confirmados conforme resumo; aceite explícito |
+| P08 | EM ANDAMENTO | P08.1 autorizada no escopo; parâmetros propostos para aceite ao enviar prompt |
+| P08.1 | PLANEJADO — AUTORIZADO | Infraestrutura compartilhada e três Lesser Bosses; baseline de skills proposto em Boss System |
+| P08.2 | PLANEJADO | Três Greater Bosses |
+| P08.3 | PLANEJADO | Dois Supreme Bosses |
+| P08.4 | PLANEJADO | Baús, recompensas e jornada integrada |
+| P09–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -307,3 +312,10 @@ Validar composição em casos representativos antes de integrar; reutilizar base
 Registro baseado no resumo de entrega do Codex fornecido pelo desenvolvedor, conforme política de entrega enxuta. Playtest isolado com 47 cartas funcionais EN/PT-BR, incluindo 17 novas passivas com efeito, aquisições e limite. Passivas aplicam-se a heróis atuais e futuros, preservam HP perdido e são descartadas ao encerrar a jornada. Testes confirmaram ATK de referência ×1,70 no nível 5 com três Warrior's Might e caps de Skill CDR 50%, redução de dano 60% e intervalo básico mínimo 0,20 s. Testes de cartas, progressão, Attribute Resolver e habilidades relatados como aprovados; gráfico confirmou pausa, mira e cancelamento. Diagnóstico em Hero Lab → Cartas. Fluxo legado e saves reais preservados.
 
 Parecer técnico favorável ao aceite de P07.2/P07 no escopo isolado, sem solicitar nova auditoria. O resumo não individualiza todos os casos da matriz de aceite nem comprova suíte ampla, FPS sustentado, balanceamento natural ou normalização das fontes permanentes legadas. Composição aditiva e novos caps permanecem restritos ao diagnóstico; integração e revisão permanente sujeitas a gate posterior. Quatro cartas de eventos ficam para P10. P07.2 e P07 aguardam aceite explícito; P08 não autorizada.
+
+
+### Aceite P07 e autorização P08 — 13/12/2026
+
+P07.2 e P07 aprovadas expressamente pelo desenvolvedor no escopo isolado (8/15 etapas principais). 47 cartas sem eventos, composição aditiva e caps experimentais validados conforme resumo; preservar produção e saves reais. A normalização das fontes permanentes, FPS, calibração e quatro cartas de eventos seguem pendentes.
+
+P08 seguirá as quatro subentregas já previstas: P08.1 infraestrutura compartilhada + três Lesser; P08.2 três Greater; P08.3 dois Supreme; P08.4 baús, recompensas, HUD e integração da jornada. Executar uma por vez com aceite. P08.1 autorizada no escopo; parâmetros faltantes são proposta configurável em [Boss System, seção 7](boss-system.md), condicionados à aceitação pelo desenvolvedor ao enviar o prompt. Não interpretar proposta como balanceamento definitivo. Reutilizar boss runtime próprio, catálogos/IDs P01, ArenaCombat e journey P03; não duplicar combate nem criar chefes como inimigos comuns. Expor diagnóstico de chefes com executor compartilhado, sem progresso permanente. Implementar Lesser em I/II com seleção uniforme sem repetição, ficha fixa oficial, telegraph correspondente à geometria, ataque especial por relógio ativo, cancelamento e avisos/HUD funcionais. Demais profundidades mantêm placeholders explícitos no teste até suas etapas. Reutilizar gate de confirmação sem novos prêmios na P08.1–P08.3; baús/recursos/contratos e fila antes da transição na P08.4, sem descoberta de relíquia antes P11 nem Demon Lord antes P14. Não simular vitória definitiva. Assets oficiais se disponíveis no runtime, feedback funcional provisório se ausentes; não gerar arte. Preservar E11/E08.1, P01–P07 e fluxo legado. Validar cada Lesser isoladamente e na jornada diagnóstica com casos curtos, incluindo simultaneidade e pausa; não exigir jornada completa ou benchmark amplo por subentrega. Resumo até 150 palavras, sem relatório formal, publicação ou releituras para redigir. P08.2 exige aceite da P08.1 e parâmetros próprios.
