@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acompanhamento do plano operacional de desenvolvimento do Ashen Souls, P00–P14.">
+<title>Ashen Souls — Roadmap de desenvolvimento</title>
+<style>
+:root{color-scheme:dark;--bg:#141418;--surface:#1b1a1f;--panel:#26252b;--line:#424149;--text:#e8e2d2;--muted:#b8b3aa;--accent:#dfc38d;--green:#8ed6b4;--green-bg:#21372f;--amber:#e4ad61;--amber-bg:#3e3021;--planned:#77737e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button{font:inherit;cursor:pointer;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px}button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{border-bottom:1px solid var(--line);background:var(--surface)}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 0}.brand{font-family:Georgia,serif;letter-spacing:.13em;font-size:17px;color:var(--accent);font-weight:bold}.nav{display:flex;flex-wrap:wrap;gap:16px;font-size:13px}.nav a{color:var(--muted)}main{padding:38px 0 52px}.eyebrow,.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}.eyebrow{color:var(--accent)}h1{font:clamp(34px,6vw,60px)/1.06 Georgia,serif;margin:12px 0 8px;letter-spacing:-.03em}h2{font-size:23px;line-height:1.2;margin:0 0 12px}h3{font-size:18px;margin:0}p{margin:8px 0}.muted,small{color:var(--muted)}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap;margin-bottom:25px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}.summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}.big{font-size:clamp(35px,5vw,54px);font-weight:720;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.summary .big{color:var(--green)}.segments{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:17px 0}.segment{height:13px;border-radius:3px;background:var(--panel);border:1px solid var(--line)}.segment.approved{background:var(--green);border-color:var(--green)}.segment.active{background:var(--amber);border-color:var(--amber)}.segment.blocked{background:#b36a6a}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--planned)}.dot.approved{background:var(--green)}.dot.active{background:var(--amber)}.current{border-left:3px solid var(--amber)}.current h2{margin:10px 0;color:var(--amber)}.current .next{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.phase-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 36px}.phase-mini{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text)}.phase-mini:hover{text-decoration:none;border-color:var(--accent)}.phase-mini .name{min-height:40px;font-size:13px;line-height:1.35}.meter{height:6px;background:var(--panel);border-radius:4px;overflow:hidden;margin:10px 0 5px}.meter span{display:block;height:100%;background:var(--green)}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 24px}.phase{margin:0 0 32px;scroll-margin-top:16px}.phase-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.phase-header h2{margin:0}.phase-letter{color:var(--accent);font-family:Georgia,serif;margin-right:9px}.phase-count{color:var(--muted);font-size:13px;white-space:nowrap}.steps{display:grid;gap:9px}.step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;align-items:start;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.step.active{border-color:#956c3a;background:#24201f}.step-code{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:2px}.step.approved .step-code{color:var(--green)}.step.active .step-code{color:var(--amber)}.state{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:11px;font-weight:650;white-space:nowrap;color:var(--muted)}.state.approved{background:var(--green-bg);color:var(--green);border-color:#3b5b4e}.state.active{background:var(--amber-bg);color:var(--amber);border-color:#795c36}.state.blocked{color:#f2a6a6}.desc{color:var(--muted);font-size:14px;margin:5px 0 0}.substeps{margin-top:13px;border-top:1px solid var(--line)}.sub{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.sub:last-child{border-bottom:0;padding-bottom:0}.sub.active .sub-id{color:var(--amber)}.sub.approved .sub-id{color:var(--green)}.sub-id{font-weight:700;color:var(--muted)}.report{font-size:12px;display:inline-block;margin-top:5px}.sub-note{display:block;color:var(--muted);font-size:12px}.section-gap{margin-top:36px}.scope{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{border:1px solid var(--line);background:var(--surface);padding:13px;border-radius:8px}.stat strong{display:block;font-size:26px;line-height:1.2;color:var(--accent)}.stat span{font-size:13px;color:var(--muted)}.pending{margin:0;padding:0;list-style:none}.pending li{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.pending li:last-child{border-bottom:0}.pending strong{font-size:14px}.pending span{color:var(--muted);font-size:14px}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:32px;color:var(--muted);font-size:12px}[hidden]{display:none!important}@media(max-width:760px){.summary{grid-template-columns:1fr}.phase-overview,.scope{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 28px)}main{padding-top:25px}.step{grid-template-columns:44px minmax(0,1fr);padding:13px;gap:8px}.sub{grid-template-columns:55px minmax(0,1fr)}.sub .state{grid-column:2;justify-self:start}.pending li{grid-template-columns:1fr;gap:3px}.panel{padding:16px}.phase-header h2{font-size:19px}.hero{margin-bottom:18px}.phase-mini .name{min-height:0}.step h3{font-size:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:#111}.panel,.step,.stat,.phase-mini,.top{background:white;border-color:#aaa;color:#111}.desc,.muted,small,.label,.pending span,.stat span{color:#444}.controls,.nav{display:none}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../">ASHEN SOULS</a><nav class="nav" aria-label="Documentação"><a href="../">Master GDD</a><a href="../operational-development-plan.md">Plano Operacional</a><a href="https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/relatorios">Relatórios</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">Acompanhamento operacional · P00–P14</div><h1>Roadmap de desenvolvimento</h1><p class="muted">Da fundação técnica à jornada completa.</p></div><small id="updated"></small></div>
+<div class="summary">
+<section class="panel" aria-labelledby="progress-title"><div class="label" id="progress-title">Progresso geral</div><div class="row" style="margin-top:8px"><div class="big" id="percent"></div><div id="count"></div></div><div class="segments" id="segments" role="img"></div><div class="legend"><span><i class="dot approved"></i>Aprovado</span><span><i class="dot active"></i>Etapa atual</span><span><i class="dot"></i>Planejado</span></div><p class="muted" style="font-size:12px;margin-top:14px">Percentual por etapas principais aprovadas, não por esforço, tempo ou quantidade de funcionalidades implementadas.</p></section>
+<section class="panel current" aria-labelledby="current-title"><div class="label">Onde estamos agora</div><h2 id="current-title"></h2><p id="current-desc"></p><div class="next"><div class="label">Próxima entrega principal</div><p id="next"></p></div></section>
+</div>
+<div class="phase-overview" id="phase-overview"></div>
+<section aria-labelledby="roadmap-title"><h2 id="roadmap-title">Etapas do desenvolvimento</h2><p class="muted">A aprovação de uma etapa não autoriza antecipar migrações ou funcionalidades de fases futuras.</p><div class="controls" role="group" aria-label="Filtrar etapas"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="active" aria-pressed="false">Etapa atual</button><button type="button" data-filter="approved" aria-pressed="false">Aprovadas</button><button type="button" data-filter="planned" aria-pressed="false">Planejadas</button></div><div id="phases"></div></section>
+<section class="section-gap" aria-labelledby="scope-title"><h2 id="scope-title">Dimensão do jogo planejado</h2><div class="scope" id="scope"></div><p class="muted" style="font-size:12px">Escopo de design aprovado; não representa conteúdo já implementado. A meta de desempenho depende de medição.</p></section>
+<section class="section-gap panel" aria-labelledby="pending-title"><h2 id="pending-title">Pendências transversais</h2><ul class="pending" id="pending"></ul></section>
+<footer>Fonte de verdade: <a href="../operational-development-plan.md">Plano Operacional</a> e <a href="https://github.com/patrck-dev/codex-game-studio/tree/main/ashen-souls/relatorios">relatórios do Codex</a>. O roadmap é atualizado conforme entregas e aceites documentados. Não é sincronizado automaticamente com o runtime.</footer>
+<noscript><p>Ative JavaScript para visualizar o progresso ou consulte o <a href="../operational-development-plan.md">Plano Operacional</a>.</p></noscript>
+</main>
+<script>
+// Atualizar somente os dados abaixo a cada mudança de estado. Indicadores e fases são calculados automaticamente.
+const roadmap = {
+  "updated": "12/12/2026",
+  "phases": [
+    {
+      "letter": "A",
+      "name": "Fundação técnica",
+      "steps": [
+        {
+          "id": "P00",
+          "title": "Auditoria técnica",
+          "state": "approved",
+          "desc": "Inventário do runtime, riscos, dependências, IDs e estratégia de migração.",
+          "report": "p00-auditoria-tecnica.md"
+        },
+        {
+          "id": "P01",
+          "title": "Infraestrutura fundamental",
+          "state": "approved",
+          "desc": "Catálogo, contextos, eventos, persistência experimental e localização.",
+          "sub": [
+            {
+              "id": "P01.1",
+              "title": "Catálogo de espécies e contextos",
+              "state": "approved",
+              "report": "p01-1-catalogo-especies-contexto-sessao.md"
+            },
+            {
+              "id": "P01.2",
+              "title": "Baixa lógica e deltas",
+              "state": "approved",
+              "report": "p01-2-evento-baixa-logica-deltas.md"
+            },
+            {
+              "id": "P01.3",
+              "title": "Persistência transacional experimental",
+              "state": "approved",
+              "report": "p01-3-persistencia-transacional-migracao-teste.md"
+            },
+            {
+              "id": "P01.4",
+              "title": "Localização EN/PT-BR e validação integrada",
+              "state": "approved",
+              "report": "p01-4-localizacao-validacao-integrada.md"
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "title": "Resolver central de atributos",
+          "state": "active",
+          "desc": "Centralizar atributos e parâmetros de combate preservando a equivalência legada.",
+          "sub": [
+            {
+              "id": "P02.1",
+              "title": "Auditoria e baseline de equivalência",
+              "state": "approved",
+              "report": "p02-1-auditoria-atributos-baseline-equivalencia.md"
+            },
+            {
+              "id": "P02.2",
+              "title": "Implementação isolada do resolver",
+              "state": "approved",
+              "report": "p02-2-attribute-resolver-equivalencia-legada.md"
+            },
+            {
+              "id": "P02.3",
+              "title": "Integração Run/Hero Lab e regressão funcional",
+              "state": "active",
+              "note": "Autorizada. Prompt enviado ao Codex; aguardando relatório e aceite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "name": "Jornada e novas mecânicas",
+      "steps": [
+        {
+          "id": "P03",
+          "title": "Estrutura da jornada e Enemy Director",
+          "state": "planned",
+          "desc": "Cinco profundidades, hordas contínuas de 4 min, estados, relógios, densidade e transições. Primeiro vertical slice na Depth I com chefe provisório."
+        },
+        {
+          "id": "P04",
+          "title": "Soul Contracts",
+          "state": "planned",
+          "desc": "Contratos Common/Rare/Epic (3/5/7 moedas), tiers fixos, preparação automática, estoque e migração das reservas e raridades legadas."
+        },
+        {
+          "id": "P05",
+          "title": "Ashes e Soul Bar",
+          "state": "planned",
+          "desc": "Substituir cristais, integrar coleta, barra, escolhas de 3 cartas, pausa, excedente e mira com mouse."
+        },
+        {
+          "id": "P06",
+          "title": "Hero Leveling e Soul Awakening",
+          "state": "planned",
+          "desc": "XP coletiva, níveis 1–5, bônus, cura integral ao evoluir, aura e despertar permanente por classe."
+        },
+        {
+          "id": "P07",
+          "title": "Cartas roguelike",
+          "state": "planned",
+          "desc": "47 cartas sem eventos: 6 ofensivas, 6 de suporte, 12 passivas de heróis, 6 da torre, 14 de recrutamento e 3 contratos."
+        },
+        {
+          "id": "P08",
+          "title": "Chefes e jornada intermediária",
+          "state": "planned",
+          "desc": "8 chefes regulares (3 Lesser, 3 Greater, 2 Supreme), habilidades, baús, recompensas e integração das profundidades até o confronto final."
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "name": "Metaprogressão e conteúdo complementar",
+      "steps": [
+        {
+          "id": "P09",
+          "title": "Mastery Tree e Hero Soul Mastery",
+          "state": "planned",
+          "desc": "42 melhorias globais, 70 individuais (56 preservadas + 14 novas), topologia, compras, migração e restituição auditada."
+        },
+        {
+          "id": "P10",
+          "title": "World Events",
+          "state": "planned",
+          "desc": "Cursed Altar, Forgotten Treasure, Treasure Goblin e Abyssal Portal; mais 4 cartas, completando 51."
+        },
+        {
+          "id": "P11",
+          "title": "Relíquias",
+          "state": "planned",
+          "desc": "20 relíquias, descoberta, proteção contra azar, coleção e equipamento antes da partida, 1–4 slots."
+        },
+        {
+          "id": "P12",
+          "title": "Bestiário",
+          "state": "planned",
+          "desc": "39 contadores de espécies oficiais, descoberta e histórico de chefes, 30 passivas permanentes e interface."
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "name": "Integração e finalização",
+      "steps": [
+        {
+          "id": "P13",
+          "title": "Interface e localização completa",
+          "state": "planned",
+          "desc": "Santuário, loja, heróis, Mastery Tree, relíquias, Bestiário, HUD, cartas, eventos, resultados e Settings; acabamento visual e 12 idiomas."
+        },
+        {
+          "id": "P14",
+          "title": "Demon Lord e finalização",
+          "state": "planned",
+          "desc": "Fechar a especificação do chefe final, implementar vitória, balancear economia e combate, estabilizar, medir desempenho e validar lançamento."
+        }
+      ]
+    }
+  ],
+  "scope": [
+    [
+      14,
+      "Classes de heróis"
+    ],
+    [
+      30,
+      "Inimigos comuns"
+    ],
+    [
+      9,
+      "Chefes (8 + Demon Lord)"
+    ],
+    [
+      51,
+      "Cartas roguelike"
+    ],
+    [
+      20,
+      "Relíquias"
+    ],
+    [
+      4,
+      "World Events"
+    ],
+    [
+      42,
+      "Maestrias globais"
+    ],
+    [
+      70,
+      "Maestrias individuais"
+    ],
+    [
+      30,
+      "Passivas do Bestiário"
+    ],
+    [
+      5,
+      "Profundidades"
+    ],
+    [
+      12,
+      "Idiomas"
+    ],
+    [
+      500,
+      "Meta de comuns simultâneos"
+    ]
+  ],
+  "pending": [
+    [
+      "Persistência v4",
+      "Experimental; ativação em produção exige autorização, mapa de migração e validação de recuperação/concorrência."
+    ],
+    [
+      "Composição de atributos",
+      "Definir normalização de fontes legadas e aditivas antes da integração de novas fontes."
+    ],
+    [
+      "Migração de progresso",
+      "Preservar direitos e reservas; restituições auditadas na P09."
+    ],
+    [
+      "Desempenho E11",
+      "Meta de 500 comuns a 60 FPS em combate completo ainda não comprovada; medir densidade e limites na P03 e gates relevantes."
+    ],
+    [
+      "Demon Lord",
+      "Especificação de habilidades, fases e pós-vitória antes de P14."
+    ]
+  ]
+};
+const $ = id=>document.getElementById(id);
+const labels={approved:'Aprovada',active:'Etapa atual',planned:'Planejada',blocked:'Bloqueada',validated:'Validada · aguarda aceite'};
+const reports='https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/relatorios/';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const steps=roadmap.phases.flatMap(p=>p.steps);
+const done=steps.filter(s=>s.state==='approved').length;
+const current=steps.find(s=>s.state==='active')||steps.find(s=>s.state==='validated')||steps.find(s=>s.state==='blocked');
+const sub=current?.sub?.find(s=>['active','validated','blocked'].includes(s.state));
+const currentItem=sub||current;
+const next=current?steps.slice(steps.indexOf(current)+1).find(s=>s.state==='planned'):steps.find(s=>s.state==='planned');
+const pct=(n,d)=>d?n/d*100:0;
+const num=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const status=s=>'<span class="state '+esc(s)+'">'+esc(labels[s]||s)+'</span>';
+const report=s=>s.report?'<a class="report" href="'+reports+encodeURIComponent(s.report)+'">Relatório ↗</a>':'';
+$('updated').textContent='Atualizado em '+roadmap.updated;
+$('percent').textContent=num(pct(done,steps.length))+'%';
+$('count').innerHTML='<strong>'+done+' de '+steps.length+' etapas</strong><br><small>Aprovadas integralmente</small>';
+$('segments').innerHTML=steps.map(s=>'<span class="segment '+esc(s.state)+'" title="'+esc(s.id+' — '+labels[s.state])+'"></span>').join('');
+$('segments').setAttribute('aria-label',done+' de '+steps.length+' etapas aprovadas');
+$('current-title').textContent=currentItem?currentItem.id+' — '+currentItem.title:done===steps.length?'Plano concluído':'Nenhuma etapa ativa';
+$('current-desc').textContent=currentItem?(currentItem.note||currentItem.desc||labels[currentItem.state]):'Consulte o Plano Operacional.';
+$('next').textContent=next?next.id+' — '+next.title:'Nenhuma etapa principal posterior.';
+$('phase-overview').innerHTML=roadmap.phases.map(p=>{const n=p.steps.filter(s=>s.state==='approved').length;return '<a class="phase-mini" href="#phase-'+p.letter+'"><div class="label">Fase '+p.letter+'</div><div class="name">'+esc(p.name)+'</div><div class="meter" role="progressbar" aria-label="Fase '+p.letter+'" aria-valuenow="'+Math.round(pct(n,p.steps.length))+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct(n,p.steps.length)+'%"></span></div><small>'+n+'/'+p.steps.length+' aprovadas · '+num(pct(n,p.steps.length))+'%</small></a>'}).join('');
+function render(filter='all'){ $('phases').innerHTML=roadmap.phases.map(p=>{const shown=p.steps.filter(s=>filter==='all'||s.state===filter);if(!shown.length)return '';const n=p.steps.filter(s=>s.state==='approved').length;return '<section class="phase" id="phase-'+p.letter+'"><div class="phase-header"><h2><span class="phase-letter">'+p.letter+'</span>'+esc(p.name)+'</h2><span class="phase-count">'+n+'/'+p.steps.length+' aprovadas</span></div><div class="steps">'+shown.map(s=>'<article id="'+esc(s.id)+'" class="step '+esc(s.state)+'"><div class="step-code">'+esc(s.id)+'</div><div><div class="row"><h3>'+esc(s.title)+'</h3>'+status(s.state)+'</div><p class="desc">'+esc(s.desc)+'</p>'+report(s)+(s.sub?.length?'<div class="substeps">'+s.sub.map(t=>'<div class="sub '+esc(t.state)+'"><span class="sub-id">'+esc(t.id)+'</span><div>'+esc(t.title)+(t.note?'<span class="sub-note">'+esc(t.note)+'</span>':'')+' '+report(t)+'</div>'+status(t.state)+'</div>').join('')+'</div>':'')+'</div></article>').join('')+'</div></section>'}).join('')||'<p class="muted">Nenhuma etapa neste estado.</p>'; }
+render();
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.filter)}));
+document.querySelectorAll('#phase-overview a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[data-filter="all"]').click()}));
+$('scope').innerHTML=roadmap.scope.map(([n,t])=>'<div class="stat"><strong>'+esc(n)+'</strong><span>'+esc(t)+'</span></div>').join('');
+$('pending').innerHTML=roadmap.pending.map(([t,d])=>'<li><strong>'+esc(t)+'</strong><span>'+esc(d)+'</span></li>').join('');
+</script>
+</body>
+</html>
