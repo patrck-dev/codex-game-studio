@@ -112,9 +112,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
 | P02.3 | APROVADO | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; aceite do desenvolvedor |
 | P02 | APROVADO | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
-| P03 | EM ANDAMENTO | P03.1 autorizada; P03.2 planejada |
-| P03.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Slice e Director inicial](relatorios/p03-1-estrutura-jornada-director-inicial.md); jornada focada passou; suíte padrão bloqueada no teste do Mage |
-| P03.2 | PLANEJADO | Catálogo fixo, pools por profundidade e calibração do Director |
+| P03 | EM ANDAMENTO | P03.1 aprovada; P03.2 autorizada |
+| P03.1 | APROVADO | [Slice e Director inicial](relatorios/p03-1-estrutura-jornada-director-inicial.md); teste de jornada e aceite explícito do desenvolvedor |
+| P03.2 | PLANEJADO — AUTORIZADO | Catálogo fixo, pools das cinco Depths, ranged, Director e calibração inicial |
 | P04–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -192,3 +192,12 @@ Aplicar Run Progression, Enemy Catalog e Boss System. Preservar resolver aprovad
 [Relatório](relatorios/p03-1-estrutura-jornada-director-inicial.md): slice DIAGNOSTIC reutiliza ArenaCombat, E11/E08.1 e resolver; 240 s de horda, chefe único, confirmação sem prêmio e transição ativa de 10 s sem reset/cura. Seed 704 chegou à Depth II em 256,65 s, torre 20 HP (24 HP antes da transição). Teste de jornada e regressões focadas passaram. Pool bone_spider/branch_golem, emissão a cada 4 s, orçamento 1–3, máximo 2 por emissão e cap 18 são provisórios, não catálogo/balanceamento aprovados. Run de produção e Hero Lab mantêm fluxos anteriores. Sem evidência de FPS sustentado.
 
 Suíte padrão bloqueada no cenário letal do Mage em tests/heroes.gd, relatado como preexistente; confirmar origem e corrigir de forma direcionada ou justificar a pendência antes do gate da P03.2, sem relaxar expectativas nem alterar gameplay para fazer o teste passar. Playtest do desenvolvedor e aceite P03.1 pendentes; P03.2 não autorizada.
+
+
+### Aceite P03.1 e autorização P03.2
+
+O desenvolvedor aprovou a P03.1 após acessar o playtest isolado. A captura mostra o HUD em PT-BR, Profundidade I/V, tempo de combate 00:34, horda restante 03:26 e controle Retomar. O aceite é explícito; a imagem por si só não comprova o fluxo completo de chefe/transição, cuja evidência técnica está no relatório anterior. A P03 permanece em andamento (3/15 etapas principais aprovadas).
+
+P03.2 autorizada conforme Enemy Catalog, Run Progression e escopo anterior: fichas fixas das 30 espécies, incluindo ATK fracionário, 21 Melee e 9 Ranged de alvo único; pools e Threat Cost por espécie; emissão, pesos e limites configuráveis; calibrar inicialmente sem atribuir caráter definitivo ao cap 18 do slice nem à meta E11 de 500. Preservar E11/E08.1, IDs, recuperação, geometria de alcance e resolver. Concluir estrutura de jornada em contexto isolado, com chefes provisórios e gate de recompensa sem recursos novos; preservar fluxo de produção legado enquanto não houver integração funcional completa e aceite específico. Não simular vitória definitiva na ausência do Demon Lord nem antecipar P04–P14.
+
+Investigar pontualmente a falha letal do Mage em tests/heroes.gd no início da entrega; confirmar causa, corrigir fixture se comprovadamente inadequada, ou registrar bloqueio real. Não alterar gameplay ou enfraquecer asserções apenas para obter aprovação. Validar catálogo e pools com testes de dados, trajetórias de ranged/ATK fracionário, cap/rotas e relógios; usar testes curtos representativos e playtest manual comparável para calibração/performance. Números de emissão, pesos, cap e projectile speed ainda não definidos são parâmetros provisórios explícitos, sujeitos a aceite. Sem benchmarks extensos, novas auditorias ou alterações de save. A P04 depende de aceite da P03.
