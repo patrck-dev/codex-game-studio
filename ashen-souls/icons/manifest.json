@@ -1,0 +1,562 @@
+[
+  {
+    "category": "basic-attacks",
+    "name": "Sword Strike",
+    "path": "basic-attacks/sword-strike.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Arrow Shot",
+    "path": "basic-attacks/arrow-shot.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Magic Orb",
+    "path": "basic-attacks/magic-orb.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Dagger Strike",
+    "path": "basic-attacks/dagger-strike.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Heavy Swing",
+    "path": "basic-attacks/heavy-swing.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Axe Sweep",
+    "path": "basic-attacks/axe-sweep.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Holy Bolt",
+    "path": "basic-attacks/holy-bolt.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Ember Shot",
+    "path": "basic-attacks/ember-shot.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Sound Wave",
+    "path": "basic-attacks/sound-wave.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Holy Cleave",
+    "path": "basic-attacks/holy-cleave.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Spear Thrust",
+    "path": "basic-attacks/spear-thrust.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Thorn Burst",
+    "path": "basic-attacks/thorn-burst.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Shadow Bolt",
+    "path": "basic-attacks/shadow-bolt.png"
+  },
+  {
+    "category": "basic-attacks",
+    "name": "Volatile Flask",
+    "path": "basic-attacks/volatile-flask.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Sword Slash",
+    "path": "hero-skills/sword-slash.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Precise Shot",
+    "path": "hero-skills/precise-shot.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Arcane Bolt",
+    "path": "hero-skills/arcane-bolt.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Twin Strike",
+    "path": "hero-skills/twin-strike.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Shield Bash",
+    "path": "hero-skills/shield-bash.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Whirlwind",
+    "path": "hero-skills/whirlwind.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Divine Blessing",
+    "path": "hero-skills/divine-blessing.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Fireball",
+    "path": "hero-skills/fireball.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "War Anthem",
+    "path": "hero-skills/war-anthem.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Divine Judgment",
+    "path": "hero-skills/divine-judgment.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Piercing Lance",
+    "path": "hero-skills/piercing-lance.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Nature's Grasp",
+    "path": "hero-skills/natures-grasp.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Raise the Dead",
+    "path": "hero-skills/raise-the-dead.png"
+  },
+  {
+    "category": "hero-skills",
+    "name": "Corrosive Flask",
+    "path": "hero-skills/corrosive-flask.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Meteor Shower",
+    "path": "cards/active-offensive/meteor-shower.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Thunderstrike",
+    "path": "cards/active-offensive/thunderstrike.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Inferno",
+    "path": "cards/active-offensive/inferno.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Divine Judgment",
+    "path": "cards/active-offensive/divine-judgment.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Abyssal Rift",
+    "path": "cards/active-offensive/abyssal-rift.png"
+  },
+  {
+    "category": "cards/active-offensive",
+    "name": "Arrow Rain",
+    "path": "cards/active-offensive/arrow-rain.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Divine Healing",
+    "path": "cards/active-support/divine-healing.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Sacred Ground",
+    "path": "cards/active-support/sacred-ground.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Battle Fury",
+    "path": "cards/active-support/battle-fury.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Guardian's Blessing",
+    "path": "cards/active-support/guardians-blessing.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Tower Restoration",
+    "path": "cards/active-support/tower-restoration.png"
+  },
+  {
+    "category": "cards/active-support",
+    "name": "Arcane Renewal",
+    "path": "cards/active-support/arcane-renewal.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Vitality",
+    "path": "cards/passive-hero/vitality.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Warrior's Might",
+    "path": "cards/passive-hero/warriors-might.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Battle Tempo",
+    "path": "cards/passive-hero/battle-tempo.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Swift Souls",
+    "path": "cards/passive-hero/swift-souls.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Extended Reach",
+    "path": "cards/passive-hero/extended-reach.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Arcane Mastery",
+    "path": "cards/passive-hero/arcane-mastery.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Soul Growth",
+    "path": "cards/passive-hero/soul-growth.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Iron Will",
+    "path": "cards/passive-hero/iron-will.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Vanguard",
+    "path": "cards/passive-hero/vanguard.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Marksman's Focus",
+    "path": "cards/passive-hero/marksmans-focus.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Sacred Devotion",
+    "path": "cards/passive-hero/sacred-devotion.png"
+  },
+  {
+    "category": "cards/passive-hero",
+    "name": "Giant Slayer",
+    "path": "cards/passive-hero/giant-slayer.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Fortification",
+    "path": "cards/passive-tower/fortification.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Tower Might",
+    "path": "cards/passive-tower/tower-might.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Rapid Fire",
+    "path": "cards/passive-tower/rapid-fire.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Watchtower",
+    "path": "cards/passive-tower/watchtower.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Reinforced Walls",
+    "path": "cards/passive-tower/reinforced-walls.png"
+  },
+  {
+    "category": "cards/passive-tower",
+    "name": "Sacred Repairs",
+    "path": "cards/passive-tower/sacred-repairs.png"
+  },
+  {
+    "category": "cards/soul-contract",
+    "name": "Common Soul Contract",
+    "path": "cards/soul-contract/common-soul-contract.png"
+  },
+  {
+    "category": "cards/soul-contract",
+    "name": "Rare Soul Contract",
+    "path": "cards/soul-contract/rare-soul-contract.png"
+  },
+  {
+    "category": "cards/soul-contract",
+    "name": "Epic Soul Contract",
+    "path": "cards/soul-contract/epic-soul-contract.png"
+  },
+  {
+    "category": "cards/world-event",
+    "name": "Cursed Altar",
+    "path": "cards/world-event/cursed-altar.png"
+  },
+  {
+    "category": "cards/world-event",
+    "name": "Forgotten Treasure",
+    "path": "cards/world-event/forgotten-treasure.png"
+  },
+  {
+    "category": "cards/world-event",
+    "name": "Treasure Goblin",
+    "path": "cards/world-event/treasure-goblin.png"
+  },
+  {
+    "category": "cards/world-event",
+    "name": "Abyssal Portal",
+    "path": "cards/world-event/abyssal-portal.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Knight",
+    "path": "cards/hero-recruitment/reincarnate-knight.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Archer",
+    "path": "cards/hero-recruitment/reincarnate-archer.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Mage",
+    "path": "cards/hero-recruitment/reincarnate-mage.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Assassin",
+    "path": "cards/hero-recruitment/reincarnate-assassin.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Guardian",
+    "path": "cards/hero-recruitment/reincarnate-guardian.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Barbarian",
+    "path": "cards/hero-recruitment/reincarnate-barbarian.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Cleric",
+    "path": "cards/hero-recruitment/reincarnate-cleric.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Firemage",
+    "path": "cards/hero-recruitment/reincarnate-firemage.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Bard",
+    "path": "cards/hero-recruitment/reincarnate-bard.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Paladin",
+    "path": "cards/hero-recruitment/reincarnate-paladin.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Lancer",
+    "path": "cards/hero-recruitment/reincarnate-lancer.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Druid",
+    "path": "cards/hero-recruitment/reincarnate-druid.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Necromancer",
+    "path": "cards/hero-recruitment/reincarnate-necromancer.png"
+  },
+  {
+    "category": "cards/hero-recruitment",
+    "name": "Reincarnate Alchemist",
+    "path": "cards/hero-recruitment/reincarnate-alchemist.png"
+  },
+  {
+    "category": "relics/war",
+    "name": "Demon Hunter's Sigil",
+    "path": "relics/war/demon-hunters-sigil.png"
+  },
+  {
+    "category": "relics/war",
+    "name": "Blade of the Fallen",
+    "path": "relics/war/blade-of-the-fallen.png"
+  },
+  {
+    "category": "relics/war",
+    "name": "Eye of the Hunt",
+    "path": "relics/war/eye-of-the-hunt.png"
+  },
+  {
+    "category": "relics/war",
+    "name": "Bloodstained Banner",
+    "path": "relics/war/bloodstained-banner.png"
+  },
+  {
+    "category": "relics/protection",
+    "name": "Ashen Chalice",
+    "path": "relics/protection/ashen-chalice.png"
+  },
+  {
+    "category": "relics/protection",
+    "name": "Heart of the Phoenix",
+    "path": "relics/protection/heart-of-the-phoenix.png"
+  },
+  {
+    "category": "relics/protection",
+    "name": "Black Iron Idol",
+    "path": "relics/protection/black-iron-idol.png"
+  },
+  {
+    "category": "relics/protection",
+    "name": "Forgotten Hourglass",
+    "path": "relics/protection/forgotten-hourglass.png"
+  },
+  {
+    "category": "relics/sanctuary",
+    "name": "Crown of the Fallen",
+    "path": "relics/sanctuary/crown-of-the-fallen.png"
+  },
+  {
+    "category": "relics/sanctuary",
+    "name": "Eternal Ember",
+    "path": "relics/sanctuary/eternal-ember.png"
+  },
+  {
+    "category": "relics/sanctuary",
+    "name": "Sanctuary Stone",
+    "path": "relics/sanctuary/sanctuary-stone.png"
+  },
+  {
+    "category": "relics/sanctuary",
+    "name": "Last Bastion",
+    "path": "relics/sanctuary/last-bastion.png"
+  },
+  {
+    "category": "relics/arcane",
+    "name": "Ancient Grimoire",
+    "path": "relics/arcane/ancient-grimoire.png"
+  },
+  {
+    "category": "relics/arcane",
+    "name": "Astral Prism",
+    "path": "relics/arcane/astral-prism.png"
+  },
+  {
+    "category": "relics/arcane",
+    "name": "Runic Talisman",
+    "path": "relics/arcane/runic-talisman.png"
+  },
+  {
+    "category": "relics/arcane",
+    "name": "Echo of Eternity",
+    "path": "relics/arcane/echo-of-eternity.png"
+  },
+  {
+    "category": "relics/soul",
+    "name": "Soulbound Ring",
+    "path": "relics/soul/soulbound-ring.png"
+  },
+  {
+    "category": "relics/soul",
+    "name": "Ashen Lantern",
+    "path": "relics/soul/ashen-lantern.png"
+  },
+  {
+    "category": "relics/soul",
+    "name": "Pact of Rebirth",
+    "path": "relics/soul/pact-of-rebirth.png"
+  },
+  {
+    "category": "relics/soul",
+    "name": "Soul of the Ancients",
+    "path": "relics/soul/soul-of-the-ancients.png"
+  },
+  {
+    "category": "ui/states",
+    "name": "Undiscovered",
+    "path": "ui/states/undiscovered.png"
+  },
+  {
+    "category": "ui/states",
+    "name": "Locked Slot",
+    "path": "ui/states/locked-slot.png"
+  },
+  {
+    "category": "ui/states",
+    "name": "Empty Slot",
+    "path": "ui/states/empty-slot.png"
+  },
+  {
+    "category": "ui/states",
+    "name": "Equipped",
+    "path": "ui/states/equipped.png"
+  },
+  {
+    "category": "ui/states",
+    "name": "New Discovery",
+    "path": "ui/states/new-discovery.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Active Offensive",
+    "path": "ui/card-types/active-offensive.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Active Support",
+    "path": "ui/card-types/active-support.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Hero Recruitment",
+    "path": "ui/card-types/hero-recruitment.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Soul Contract",
+    "path": "ui/card-types/soul-contract.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "World Event",
+    "path": "ui/card-types/world-event.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Passive Hero",
+    "path": "ui/card-types/passive-hero.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Passive Tower",
+    "path": "ui/card-types/passive-tower.png"
+  },
+  {
+    "category": "ui/card-types",
+    "name": "Roguelike Card",
+    "path": "ui/card-types/roguelike-card.png"
+  }
+]
