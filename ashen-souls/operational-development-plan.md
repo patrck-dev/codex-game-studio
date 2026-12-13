@@ -126,9 +126,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P08.2 | APROVADO | Três Greater, seis especiais, reforços finitos, seleção III e HUD; aceite explícito |
 | P08.3 | APROVADO | Dois Supreme, seis especiais, reforços finitos, seleção IV e HUD; aceite explícito |
 | P08.4 | APROVADO | Softlock corrigido e retestado; fila temporária, crédito único e materialização posterior; aceite explícito |
-| P09 | EM ANDAMENTO | P09.1 aprovada; P09.2 autorizada no escopo isolado |
+| P09 | EM ANDAMENTO | P09.1 aprovada; P09.2 validada tecnicamente, decisão matemática e aceite pendentes |
 | P09.1 | APROVADO | 89 IDs, quatro decisões consolidadas, 11 projeções válidas/5 rejeições esperadas; aceite explícito |
-| P09.2 | PLANEJADO — AUTORIZADO | 39 globais compráveis, 3 reservadas P11, resolver e preservação de direitos; sem migração real |
+| P09.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 39/39 globais, 56/56 efeitos legados, 3 slots reservados; cinco cenários preservados aguardam decisão |
 | P09.3 | PLANEJADO | Hero Soul Mastery, 56 legadas + 14 novas |
 | P09.4 | PLANEJADO | Interface/topologia e migração integrada em cópias, sem ativação real |
 | P10–P14 | PLANEJADO | Dependências e gates deste plano |
@@ -433,3 +433,18 @@ P09.1 aprovada expressamente pelo desenvolvedor com base nos resumos de entrega 
 Antes de normalizar consumidores legados, comparar somente casos afetados contra fixture congelada P02.1 e mapa P09.1. Benefícios já adquiridos devem ser preservados: ajustes de HP/ATK da torre conforme mapa com etapa II efetiva; 56 efeitos individuais legados e direitos anteriores intactos inclusive sem despertar; reservas pagas com RNG/ordem/chance legados, novos contratos tier fixo. Usar candidatos sintéticos/descartáveis representando direitos mapeados, não executar escritor de migração. Preservar as regras aprovadas de compensação e conversão sem efetivar créditos de migração nesta etapa. Não alterar o baseline congelado, reaplicar bônus em snapshots de summons, mudar atributos de inimigos, recuperação de movimento, skill/ataque ou ativar raridades novas. Normalizar diferenças explicitamente previstas pelo design e mapa; se houver redução de benefício adquirido ou mudança matemática relevante não coberta (inclusive interação com maestria individual, buffs, classe, caps ou unidades), identificar fonte, cenário, valor antes/depois e alternativa. Bloquear apenas integração afetada até decisão, continuar partes independentes; não inventar fórmula híbrida permanente, preservar adaptador e não declarar aceite completo se pendente. P09.3 implementará 14 novas maestrias e P09.4 interface/topologia e migração em cópias; relíquias P11, Bestiary P12.
 
 **Aceite e economia:** validar 39/39 compras com efeito observável por ID e custo, três indisponíveis, dependências, saldo, compras repetidas, persistência/reload, falha/retry e invariantes de oferta/moedas. Reutilizar fixtures de P02/P04/P05/P06/P07.2 e casos do mapa, validar escopos, exemplos, caps, 56 efeitos existentes por regressões focadas reutilizáveis, paridade Lab/run e isolamento. Não repetir os 16 cenários de migração, auditoria geral, benchmark, build ou exportação. Testes diretamente afetados até 30 s por execução quando aplicável. Resumo no chat até 150 palavras com cobertura, resultados, diferenças materiais/bloqueios e instruções de playtest; sem relatório formal ou publicação pelo Codex. Se houver conflito matemático, anexar somente tabela técnica mínima de diferenças necessária à decisão. P09.3 não autorizada até aceite. 9/15 etapas principais aprovadas.
+
+
+### P09.2 — Validação técnica e decisão matemática pendente (13/12/2026)
+
+Conforme resumo do Codex fornecido pelo desenvolvedor, 39/39 globais funcionais (7.955 Ashes), três slots de relíquia bloqueados até P11, 56/56 efeitos individuais equivalentes ao baseline. Compras, persistência, rollback, composição, limites, Hero Lab, progressão e baús passaram nos testes direcionados; interface EN/PT-BR validada. Playtest: tools/playtest_p04.gd, --stock-fixture --locale=pt_BR, perfil descartável.
+
+| Cenário | Preservado | Normalização aditiva |
+|---|---:|---:|
+| Assassin · intervalo (s) | 1,239669 | 1,25 |
+| Assassin + Anthem · intervalo (s) | 0,991736 | 1,034483 |
+| Lancer · movimento | 99 | 97,5 |
+| Archer · projétil | 422,4 | 416 |
+| Mage · ATK | 5,06 | 5,00 |
+
+Cinco diferenças já conhecidas da P02.1 foram mantidas conforme Mastery Tree §8.1. Parecer favorável à validação funcional relatada. Proposta para decisão explícita: preservar os resultados das combinações legadas documentadas mediante adaptador/modificadores de compatibilidade identificados, mantendo composição aditiva de novas fontes elegíveis e limites já aprovados. Não introduzir exceções por classe hardcoded ou multiplicar novas fontes por conveniência; delimitar fonte/escopo/estágio dos direitos protegidos e usar o mesmo resolver em Lab e run. Não substituir a baseline nem normalizar com perda de benefício nesta etapa. Eventual normalização futura com mudança de balanceamento exige decisão própria. O resumo não demonstra por si só o escopo exato dos adaptadores nem todos os cruzamentos entre fontes novas/legadas; não afirmar equivalência universal. Se houver ambiguidade material, esclarecer com base no código e resultados existentes, sem repetir testes aprovados. P09.2 aguarda decisão e aceite explícitos; P09.3 não autorizada. Migração real permanece bloqueada. 9/15 etapas principais aprovadas.
