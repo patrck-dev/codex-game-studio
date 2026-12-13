@@ -112,9 +112,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
 | P02.3 | APROVADO | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; aceite do desenvolvedor |
 | P02 | APROVADO | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
-| P03 | EM ANDAMENTO | P03.1 aprovada; P03.2 autorizada |
+| P03 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Slice DIAGNOSTIC validado; B04 pendente, integração de produção ainda não autorizada |
 | P03.1 | APROVADO | [Slice e Director inicial](relatorios/p03-1-estrutura-jornada-director-inicial.md); teste de jornada e aceite explícito do desenvolvedor |
-| P03.2 | PLANEJADO — AUTORIZADO | Catálogo fixo, pools das cinco Depths, ranged, Director e calibração inicial |
+| P03.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Catálogo e Director](relatorios/p03-2-catalogo-enemy-director.md); 30/30 fichas, cinco pools e estados; B04 pendente |
 | P04–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -201,3 +201,10 @@ O desenvolvedor aprovou a P03.1 após acessar o playtest isolado. A captura most
 P03.2 autorizada conforme Enemy Catalog, Run Progression e escopo anterior: fichas fixas das 30 espécies, incluindo ATK fracionário, 21 Melee e 9 Ranged de alvo único; pools e Threat Cost por espécie; emissão, pesos e limites configuráveis; calibrar inicialmente sem atribuir caráter definitivo ao cap 18 do slice nem à meta E11 de 500. Preservar E11/E08.1, IDs, recuperação, geometria de alcance e resolver. Concluir estrutura de jornada em contexto isolado, com chefes provisórios e gate de recompensa sem recursos novos; preservar fluxo de produção legado enquanto não houver integração funcional completa e aceite específico. Não simular vitória definitiva na ausência do Demon Lord nem antecipar P04–P14.
 
 Investigar pontualmente a falha letal do Mage em tests/heroes.gd no início da entrega; confirmar causa, corrigir fixture se comprovadamente inadequada, ou registrar bloqueio real. Não alterar gameplay ou enfraquecer asserções apenas para obter aprovação. Validar catálogo e pools com testes de dados, trajetórias de ranged/ATK fracionário, cap/rotas e relógios; usar testes curtos representativos e playtest manual comparável para calibração/performance. Números de emissão, pesos, cap e projectile speed ainda não definidos são parâmetros provisórios explícitos, sujeitos a aceite. Sem benchmarks extensos, novas auditorias ou alterações de save. A P04 depende de aceite da P03.
+
+
+### P03.2 — Validação técnica (13/12/2026)
+
+[Relatório](relatorios/p03-2-catalogo-enemy-director.md): 30 fichas fixas, 21 melee e 9 ranged de alvo único com dano fracionário, pools das cinco profundidades, estados e transições testados no contexto DIAGNOSTIC; encerramento sem vitória definitiva. Fluxos do Santuário e Hero Lab e saves reais preservados. Mage corrigido na fixture sem mudar IA nem asserções. B04 permanece falhando: seed 21 termina em derrota aos 92,43 s, mesmo resultado anterior relatado. Confirmar pontualmente se expectativa da fixture está desatualizada ou há regressão funcional; não ajustar gameplay, selecionar seed conveniente, desabilitar teste ou relaxar asserções para obter sucesso. Parecer: validação técnica do slice satisfatória, aceite final sujeito ao diagnóstico B04 e playtest representativo do desenvolvedor.
+
+Seed 704 em entradas diretas com Knight/Mage/Archer, torre 30 HP e sem reposicionamento: Depth I confirmação com 25,10 HP; III derrota durante chefe; V derrota na horda aos 94,15 s. Não inferir balanceamento final nem necessidade de reduzir dificuldade: progressão, cartas e recompensas futuras ainda ausentes. Caps provisórios 16–24, emissão 6,0–4,75 s, orçamento configurável; não são limites de produção. Meta de desempenho E11 e integração à batalha convencional continuam pendentes. P04 não autorizada.
