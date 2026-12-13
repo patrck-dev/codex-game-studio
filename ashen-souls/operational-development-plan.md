@@ -138,8 +138,13 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P11.1 | APROVADO | Catálogo, coleção, loadout, pity, snapshot e persistência; aceite explícito |
 | P11.2 | APROVADO TECNICAMENTE | 20/20 efeitos, 4/4 combinações e regressões; aceite explícito; visual manual pendente |
 | P11.3 | APROVADO FUNCIONALMENTE | Greater, terminal, equipamento, slots e UI; aceite explícito, ícones individuais pendentes |
-| P12 | TESTADO FUNCIONALMENTE — AGUARDA ACEITE | 39 entradas, 30 recompensas, seis famílias, terminal e UI; selo provisório e custo focal inconclusivo |
-| P13–P14 | PLANEJADO | Dependências e gates deste plano |
+| P12 | APROVADO FUNCIONALMENTE | 39 entradas, 30 recompensas, seis famílias; selo oficial pendente; ensaio focal sem custo adicional consistente |
+| P13 | EM ANDAMENTO | P13.1 autorizada; P13.2–P13.4 planejadas |
+| P13.1 | PLANEJADO — AUTORIZADO | Design system, Santuário, loja e metaprogressão |
+| P13.2 | PLANEJADO | Preparação, HUD, cartas, eventos, chefes, pausa e resultados |
+| P13.3 | PLANEJADO | 12 idiomas e Settings |
+| P13.4 | PLANEJADO | Validação integrada e acabamento |
+| P14 | PLANEJADO | Demon Lord, balanceamento e desempenho |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -566,3 +571,10 @@ Conforme resumo de entrega do Codex fornecido pelo desenvolvedor, Bestiary integ
 Comparação focal relatada: Intel Core i7-8700, 100 comuns E11, oito pares de amostras, mediana de um tick mais baixas em lote 5,94 ms sem contabilização e 5,92 ms com contabilização (diferença −0,02 ms, aproximadamente −0,34% do baseline sem contagem). Segunda rodada inverteu a diferença, sem valores numéricos informados. A medição não demonstra aumento consistente de custo nem ganho real, não estabelece equivalência estatística, não representa frame time completo com 500 comuns ou comprova 60 FPS. Não repetir benchmark focal sem motivo; reservar validação quantitativa de combate completo para P14.
 
 Parecer favorável ao aceite funcional da P12, mantendo pendência visual e validação final de desempenho. Resumo não discrimina todos os 30 IDs de passiva, reconciliação de totais pré-existentes, lote acima do marco, contagem após maestria, abandono/crash, todas as fontes e exclusões de baixa ou caminhos de terminal; reutilizar evidências P01/P09/P11 e esclarecer somente lacunas materiais, sem inferir cobertura independente. Runtime/testes e inspeção visual não verificados independentemente. P12 aguarda aceite explícito; P13 permanece planejada. Migração real e ativação de produção bloqueadas. 12/15 etapas principais aprovadas; 13/15 após aceite da P12.
+
+
+### Aceite funcional P12 e autorização P13.1 — 13/12/2026
+
+P12 aprovada funcionalmente pelo desenvolvedor (39 entradas, 30 recompensas, seis famílias, terminal/snapshot, composição e UI conforme resumo). Selo oficial de maestria pendente; ensaio focal E11 com 100 comuns inconclusivo quanto a custo adicional consistente, sem comprovar 500 comuns/60 FPS. Pendências anteriores preservadas: quatro folhas de World Events, 20 ícones individuais de Relics e inspeção visual manual dos efeitos de relíquias em combate. Migração real e produção bloqueadas.
+
+P13 subdividida: P13.1 tema/componentes, Santuário/loja/metaprogressão; P13.2 interface de batalha e feedback; P13.3 localização dos 12 idiomas e Settings; P13.4 validação integrada/acabamento. Somente P13.1 autorizada ao enviar prompt, no playtest isolado, conforme [Sanctuary UX/UI — P13](sanctuary-ux-ui.md), [UI demo](ui-demo/index.html), [UI Kit](ui-kit-visual-assets.md), [Display](display-rendering.md), [Localization](localization.md) e [Permanent Progression](permanent-progression-visual-assets.md). Consolidar Theme/componentes existentes e estados de Santuário, loja, Mastery Tree, Heroes, Relics, Bestiary e navegação, não reconstruir telas ou alterar lógica, dados, topologia e compras. EN/PT-BR com fallback EN; preservar Smooth, 16:9 e referência de tokens/painéis neutros/laranja. Integrar ícones individuais e selo oficial se efetivamente disponíveis; fallback e indicação de ausências, sem gerar arte/publicar binários. Verificar fluxos, estados e resolução/resize em execução, reaproveitar verificador geométrico se layout afetado; headless não comprova visual. Reusar evidências P04/P09/P11/P12 e testar apenas consumidores alterados, até 30 s por execução quando aplicável. Sem auditoria repetida, build/export, benchmark amplo, redesign geral ou mudança matemática. Sol Médio Standard, escalar somente conflito material. Resumo até 150 palavras sem relatório formal/publicação, instruções de playtest e pendências. P13.2–P13.4/P14 aguardam autorização posterior. 13/15 etapas principais aprovadas.
