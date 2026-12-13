@@ -36,7 +36,7 @@ P03 usa vertical slice e integra o chefe existente como referência provisória,
 Ler GDD e documentos desta seção; inspecionar versão Godot, project.godot, árvore de cenas/scripts/recursos, autoloads, pipeline de morte/drop, runtime E11, Hero Lab, atributos/resolvers, ataques/skills, saves e IDs existentes, pacotes/contratos/moedas, árvore, UI, renderização, inputs, catálogo e assets. Distinguir funcionalidade comprovada no código, relatada, planejada e divergente. Não modificar código/assets/saves nem executar migração. Identificar caminho real do projeto, dependências, testes disponíveis, mudanças locais e baseline reproduzível (se não puder medir, registrar não medido). Entregar relatório com mapeamento arquivo/símbolo para cada sistema, inventário de IDs persistentes, exemplos de esquema de save anonimizados, proposta de migração/refund, riscos, decisões pendentes e próximos arquivos mínimos de P01. Sem acesso ao runtime, bloquear somente o item correspondente; não inferir implementação. Gate: desenvolvedor aprova auditoria e ordem ajustada.
 
 ### P01 — Fundação
-[Enemy System](enemy-system-2.md), [Enemy Catalog](enemy-catalog.md), [Ashes](ashes-system.md), [Bestiary](bestiary-system.md), [Localization](localization.md), [Run Progression](run-progression.md). Catálogos configuráveis e IDs estáveis independentes de idioma; adaptadores de dados sem mudar ficha. Contexto Run vs Hero Lab/diagnóstico. Evento de morte lógica único, contadores/deltas de Bestiary e base de recompensa; commit de encerramento versionado, idempotente e transacional; backup/migração somente perfil de teste até aceite. Definir com desenvolvedor abandono/crash, atomicidade/precedência de eventos e política de save antes de ativar em produção. Chaves estáveis, en fallback e pt-BR, sem strings de gameplay como IDs. Aceite: uma morte/um crédito, nenhum efeito colateral no Lab, save/recarga/teste de duplicação, não contar despawn, preservar saves, regressão E11. Não criar segunda economia.
+[Enemy System](enemy-system-2.md), [Enemy Catalog](enemy-catalog.md), [Ashes](ashes-system.md), [Bestiary](bestiary-system.md), [Localization](localization.md), [Run Progression](run-progression.md). Catálogos configuráveis e IDs estáveis independentes de idioma; adaptadores de dados sem mudar ficha. Contexto Run vs Hero Lab/diagnóstico. Evento de morte lógica único, contadores/deltas de Bestiary e base de recompensa; commit de encerramento versionado, idempotente e transacional; backup/migração somente perfil de teste até aceite. Aplicar a política de persistência aprovada na seção 8; validar atomicidade/precedência de eventos antes de ativar em produção. Chaves estáveis, en fallback e pt-BR, sem strings de gameplay como IDs. Aceite: uma morte/um crédito, nenhum efeito colateral no Lab, save/recarga/teste de duplicação, não contar despawn, preservar saves, regressão E11. Não criar segunda economia.
 
 ### P02 — Resolver
 [Mastery Tree](mastery-tree.md), [Hero Soul Mastery](hero-soul-mastery.md), [Hero Progression](hero-progression.md), [Hero Skills](hero-skills.html), [Basic Attacks](hero-basic-attacks.html), [Damage Area](damage-area-system.md). Refatorar apenas pontos necessários, referência → fixos → percentuais aditivos → escopos → clamps. Verificar conversões de atributos e caps legados, fontes únicas, frequência vs intervalo, Skill CDR independente, HP fracionário, dano/curas e condições. Sem alterar atributos base/efeitos legados sem aprovação; casos de equivalência e limites, valores de referência, recovery 0,5 s. Aceite: comparação de ataques/skills e 56 efeitos legados antes/depois, exemplos matemáticos da documentação, nenhuma duplicação, Lab e run usam mesmos resolvers. Se legacy incompatível, reportar antes de mudar.
@@ -78,7 +78,7 @@ Ler GDD e documentos desta seção; inspecionar versão Godot, project.godot, á
 Antes de implementar, fechar spec Demon Lord (fases, habilidades, recompensas, pós-vitória, cenário/arte) e critérios de vitória/derrota simultânea. Não ampliar catálogo. Integrar final Depth V, resultados e reconciliação terminal, sem nova carta após fim. Balancear parâmetros configuráveis com playtests: Ashes/min e custos, escolha 15–25 como referência não obrigação, XP, dificuldade inicial, densidade, duração boss, perdas, eventos, relíquias, Bestiary, combinações aditivas e economia. Testes de regressão funcional e desempenho E11 em condições comparáveis; meta 500 comuns simultâneos a 60 FPS não garantida, anotar hardware, frame time, média/baixos FPS, contagem e efeitos. Validação manual pelo desenvolvedor; release somente após aceite de funcionalidade, dados, UI/localização, estabilidade e saves; build/export quando autorizado. Se meta não atingida, investigar gargalo sem desfazer E11 ou sacrificar gameplay sem aprovação.
 
 ## 5. Decisões que bloqueiam apenas suas respectivas etapas
-- P00/P01: runtime real, schema/IDs, política de abandono/crash, atomicidade/backup, migração de raridades/pacotes e restituição.
+- P00/P01: runtime real, schema/IDs e política de abandono/crash aprovados conforme seção 8; atomicidade/backup e mapa de migração de raridades/pacotes e restituição ainda exigem validação e autorização de ativação.
 - P02: conversões e caps legados, composição de efeitos específicos; não substituir silenciosamente.
 - P03/P04: cap de entidades/equipe, densidade e curva de Threat Budget; não fixar valores não aprovados.
 - P08: parâmetros de habilidades/telegraph, reforços, transições e assets de biomas.
@@ -94,3 +94,31 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 
 ## 7. Primeiro prompt — P00 (copiar para Codex)
 > Execute somente P00 do Plano Operacional de Ashen Souls. Leia o Master GDD 0.28 e o plano em https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/operational-development-plan.md, além dos documentos vinculados pertinentes. Faça auditoria somente leitura do projeto Godot local. Identifique versão, cenas/scripts/recursos/autoloads, E11 e Hero Lab, morte lógica/drop/XP, catálogo/IDs, combate e atributos, estados da run, economia/contratos, maestrias, saves/migrações, UI/localização e testes. Compare código real com as regras aprovadas; classifique implementado/testado/planejado/divergente com arquivo/símbolo como evidência. Identifique mudanças locais e preserve-as. Entregue inventário de IDs/esquema de save sem dados pessoais, riscos e mapeamento de migração/refund proposto, baseline reproduzível ou não medido, dependências e lista de arquivos mínimos para P01. Não altere arquivos do jogo, assets ou saves, não rode migração, não exporte/build, não reescreva E11, não implemente features. Se testes de leitura/diagnóstico forem úteis, apenas focados e não destrutivos. Não invente resultados. Termine com relatório e proposta de P01; aguarde aprovação antes de implementar.
+
+
+## 8. Registro operacional — aceites e política de persistência
+
+**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01 como um todo ainda não aprovada; P01.3 é a próxima entrega, seguida de P01.4 (localização e validação integrada).
+
+| Etapa | Estado | Evidência |
+|---|---|---|
+| P00 | APROVADO | [Auditoria](relatorios/p00-auditoria-tecnica.md); aceite explícito |
+| P01.1 | APROVADO | [Catálogo e contexto](relatorios/p01-1-catalogo-especies-contexto-sessao.md); playtest sem erros relatados |
+| P01.2 | APROVADO | [Baixa lógica e deltas](relatorios/p01-2-evento-baixa-logica-deltas.md); playtest sem anormalidades relatadas |
+| P01.3 | PLANEJADO | Persistência e migração em perfil de teste |
+| P01.4 | PLANEJADO | Localização inicial e validação integrada |
+| P02–P14 | PLANEJADO | Dependências e gates deste plano |
+
+A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
+
+### Política de persistência aprovada
+
+- Vitória e derrota normais consolidam progresso elegível uma única vez, automaticamente no encerramento lógico da partida, sem depender de interação com a tela de resultados.
+- Abandono voluntário durante combate e crash/fechamento forçado antes do encerramento descartam progresso temporário da partida; preservar progresso permanente anterior e recuperar último perfil válido. Não alterar nesta fundação a lógica legada de reservas/loja sem necessidade ou aprovação.
+- Fechamento após gravação terminal bem-sucedida preserva o progresso consolidado. Não implementar autosave periódico ou retomada de combate interrompido.
+- Falha de gravação: preservar último save válido, manter transação pendente em memória enquanto possível e permitir retry sem duplicação. Não reportar sucesso antes da confirmação de gravação.
+- Corrupção do save principal: tentar recuperar backup válido, sem reset silencioso. Recibo único de encerramento impede reaplicação de recompensas após retry, recarga ou reabertura dos resultados.
+- Hero Lab e diagnóstico nunca concedem progresso permanente. Preservar precedência de derrota simultânea e reconciliação de recompensas legadas.
+- P01.3 implementa e valida o contrato somente em perfis descartáveis/fixtures; ativação no perfil real, migração econômica, conversão para Ashes e restituições continuam dependentes de autorização própria e mapa auditado. Não conceder passivas do Bestiário antes da etapa autorizada.
+
+Estas decisões substituem as menções anteriores a política de abandono/crash ainda pendente nos documentos de design; não alteram os demais requisitos, a sequência P00–P14 ou os gates de migração.
