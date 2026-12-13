@@ -90,3 +90,8 @@ P10.1 aceita funcionalmente com marcadores provisórios. Integrar sprites dos qu
 ## P10.2 — Resultado parcial da integração visual (13/12/2026)
 
 Conforme resumo do Codex, os quatro ícones oficiais foram integrados ao HUD e às cartas. As quatro folhas de animação oficiais (Cursed Altar, Forgotten Treasure, Treasure Goblin e Abyssal Portal) permanecem indisponíveis no runtime; os objetivos usam marcadores provisórios, verificados EN/PT-BR. Não confundir produção gráfica já documentada com integração concluída. Pendências: disponibilizar PNG oficiais/frames no projeto, aplicar estados/loop, escala/pivot e validar em arena preservando pixels e geometrias de combate; nenhuma necessidade de recriar arte. Aceite funcional da P10 não implica aceite visual. Não publicar binários inexistentes ou ativar produção/migração real.
+
+
+## Aceite funcional da P10 — pendência visual mantida (13/12/2026)
+
+O desenvolvedor aprovou funcionalmente P10.2/P10, mantendo explícita a pendência das quatro folhas de animação indisponíveis. A integração posterior deve ser intervenção visual separada mediante disponibilidade dos arquivos oficiais, preservando mecânicas, geometrias e pixels. Não bloquear P11 nem registrar conclusão visual. Quatro ícones já integrados conforme resumo.
