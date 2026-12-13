@@ -159,3 +159,9 @@ P02.2 aprovada pelo desenvolvedor no escopo isolado. [Relatório](relatorios/p02
 Autoriza-se P02.3: integrar incrementalmente o núcleo e adaptador existentes aos consumidores reais da Run e Hero Lab, preservando composição/caps legados, relógios, estados e snapshots. Comparação em sombra somente em diagnóstico temporário; ao concluir a equivalência, eliminar caminhos redundantes de produção sem perder rollback de código. Reutilizar baseline e testes existentes, confirmar os 56 efeitos individuais no caminho novo e validar regressões diretamente afetadas; playtest do desenvolvedor antes do aceite da P02. Não ativar fontes futuras, migrações ou rebalanceamento. Desempenho integrado e política híbrida de fontes futuras continuam pendentes.
 
 **Economia de processamento:** consultar somente referências pertinentes, reutilizar evidências/fixtures, evitar auditorias repetidas e testes sem relação com a mudança. Relatórios concisos; regressões abrangentes apenas em gates que as justifiquem. Aplicam-se os limites de execução da seção 2. Não avançar para P03 sem aceite.
+
+### Roadmap visual — atualização contínua
+
+[Roadmap visual](roadmap/index.html) · https://codex-game-studio.vercel.app/ashen-souls/roadmap/
+
+Manter o índice visual sincronizado com este Plano Operacional e os relatórios a cada mudança de etapa ou aceite. Atualizar os estados, subtarefas, evidências, pendências pertinentes e data no bloco de dados de `roadmap/index.html`, no mesmo ciclo de documentação. A página calcula os indicadores automaticamente a partir das etapas principais aprovadas (P00–P14); subtarefas não aumentam a contagem geral. Diferenciar autorização, implementação, validação e aceite. Não marcar uma etapa aprovada sem aceite explícito. Esta página não substitui o Plano Operacional nem mede esforço, tempo restante ou funcionalidades do runtime.
