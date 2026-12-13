@@ -85,3 +85,8 @@ IDs de pasta: cursed-altar, forgotten-treasure, treasure-goblin, abyssal-portal.
 ## P10.2 — Integração visual autorizada (13/12/2026)
 
 P10.1 aceita funcionalmente com marcadores provisórios. Integrar sprites dos quatro eventos efetivamente disponíveis no playtest isolado conforme inventário, sem presumir publicação/disponibilidade no checkout. Alturas visuais de referência 80/40/48/96 px ajustáveis em runtime, sem editar originais. Validar pivô, estados, legibilidade, transições e loop; apresentação respeita pausa, não comanda recompensa nem altera colisões. Ausências: registrar por evento/arquivo e manter fallback provisório, sem criar arte ou declarar conclusão visual. Critérios em [World Events §12](world-events.md). Sem publicação de binários pelo Codex ou migração real.
+
+
+## P10.2 — Resultado parcial da integração visual (13/12/2026)
+
+Conforme resumo do Codex, os quatro ícones oficiais foram integrados ao HUD e às cartas. As quatro folhas de animação oficiais (Cursed Altar, Forgotten Treasure, Treasure Goblin e Abyssal Portal) permanecem indisponíveis no runtime; os objetivos usam marcadores provisórios, verificados EN/PT-BR. Não confundir produção gráfica já documentada com integração concluída. Pendências: disponibilizar PNG oficiais/frames no projeto, aplicar estados/loop, escala/pivot e validar em arena preservando pixels e geometrias de combate; nenhuma necessidade de recriar arte. Aceite funcional da P10 não implica aceite visual. Não publicar binários inexistentes ou ativar produção/migração real.
