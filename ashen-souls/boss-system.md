@@ -2,6 +2,8 @@
 
 **12/12/2026 — Direção e conceitos aprovados pelo desenvolvedor; implementação, parâmetros e balanceamento pendentes.** Complementa [Master GDD 0.26](index.html), [Run Progression](run-progression.md), [Enemy Catalog](enemy-catalog.md), [Ashes & Hero Souls](ashes-system.md). Não presumir que as habilidades descritas já existem no runtime.
 
+**Assets visuais:** [especificação, inventário e dependências técnicas](resources-rewards-visual-assets.md).
+
 ## 1. Classificação e progressão
 
 | Caveiras | Categoria | Pool aprovado | Depth | Meta inicial de duração |

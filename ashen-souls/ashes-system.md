@@ -8,6 +8,8 @@
 | Ashes / Cinzas | Inimigos derrotados, baús de chefes e recompensas específicas | Mastery Tree global |
 | Hero Souls / Almas de Herói | Chefes e eventos | Melhorias individuais de almas despertas |
 
+**Assets visuais:** [especificação, inventário e dependências técnicas](resources-rewards-visual-assets.md).
+
 ## 1. Recompensa de inimigos comuns
 - Cada inimigo comum derrotado gera exatamente 1 objeto coletável de Ashes, de valor 1, independentemente de Enemy Level, profundidade, momento do spawn ou poder do jogador. A decisão substitui a proposta anterior de recompensa crescente por nível e toda a tabela antiga de cores/valores/probabilidades. Não criar raridades de Ashes.
 - A quantidade é configurável para futuros testes, mas o baseline vigente é 1 para todos os comuns. Manter o valor de recompensa separado do Threat Cost; este continua inicialmente igual ao nível do inimigo.

@@ -10,6 +10,8 @@
 
 O tier é propriedade fixa da classe. Não existe raridade individual, 42 variantes ou modificadores de HP/ATK por raridade. Cada contrato sorteia uma classe elegível do tier correspondente; pesos por classe ainda não definidos. Duplicatas podem coexistir como unidades independentes, com XP próprio. Novas classes serão classificadas posteriormente.
 
+**Assets visuais:** [especificação, inventário e dependências técnicas](resources-rewards-visual-assets.md).
+
 ## Loja e preparação
 Começar com 5/5 moedas, 2 ofertas Common pagas, Rare/Epic desbloqueados progressivamente pela Mastery Tree. Manter limites de ofertas, uma compra por slot, sem renovar ao alternar abas. Preservar sequência de oito desbloqueios anterior (Rare, Common, Rare, Epic, Rare, Common, Rare, Epic), resultando em 4 Common / 4 Rare / 2 Epic; verificar catálogo local e salvar sem duplicação. Capacidade de moedas aumenta via árvore; curva aprovada Reserves I–VII: 5 → 7 → 9 → 11 → 13 → 15 → 17 → 20. Compra de capacidade soma o delta ao saldo sem renovar estoque; compra de oferta adiciona apenas slot novo. Ver [Mastery Tree 3.0](mastery-tree.md). Restaurar saldo e renovar ofertas após término de run por vitória ou derrota. Compras devem validar desbloqueio, oferta e saldo atomicamente.
 Inventário Próxima batalha reserva contratos comprados. Utilização automática, sem etapa manual de abrir pacote: no fluxo de preparação da próxima batalha, resolver cada contrato exatamente uma vez, mostrar o herói reencarnado e permitir Batalhar após resolver todos. Preservar spawn válido e início explícito da simulação. Direção de layout em [Sanctuary UX/UI 2.0](sanctuary-ux-ui.md); não revelar resultado aleatório antes de resolução da preparação.
