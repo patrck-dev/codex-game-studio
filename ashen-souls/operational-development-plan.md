@@ -109,8 +109,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P01.4 | APROVADO | [Localização e validação integrada](relatorios/p01-4-localizacao-validacao-integrada.md); aceite do desenvolvedor |
 | P01 | APROVADO | Fundação integrada; v4 continua exclusivamente experimental |
 | P02.1 | APROVADO | [Auditoria e baseline](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md); 56 testes focados e duas capturas idênticas; aceite explícito |
-| P02.2 | PLANEJADO — AUTORIZADO | Núcleo tipado e adaptador legado isolados; comparação com baseline; sem integração ao gameplay |
-| P02.3 | PLANEJADO | Integração e validação de combate e maestrias |
+| P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
+| P02.3 | PLANEJADO — AUTORIZADO | Integração Run/Hero Lab, regressão funcional e aceite final da P02 |
 | P03–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -150,3 +150,12 @@ P02 será dividida em P02.1 (auditoria somente leitura do runtime e baseline rep
 - Especificação vinculante da transição: [Mastery Tree, seção 8.1](mastery-tree.md#81-transição-do-resolver--decisão-aprovada-na-p021-12122026). Evidências: [relatório](relatorios/p02-1-auditoria-atributos-baseline-equivalencia.md), [fichas](relatorios/p02-1-fichas-maestrias-medidas.md) e [baseline](relatorios/p02-1-baseline-equivalencia.json).
 
 A aprovação não habilita o v4 em produção, a remoção das raridades legadas, novas fontes de atributos, nem comprova a meta de desempenho E11. Permanecem os gates de persistência e balanceamento das etapas posteriores.
+
+
+### Aceite P02.2 e autorização P02.3
+
+P02.2 aprovada pelo desenvolvedor no escopo isolado. [Relatório](relatorios/p02-2-attribute-resolver-equivalencia-legada.md) e [matriz de equivalência](relatorios/p02-2-matriz-equivalencia.json): 140 casos, 6.127 verificações, nenhuma falha, erro absoluto máximo de 5,6843418860808e-14 e 76 hashes de insumos preservados. Os dois trechos obsoletos de AGENTS.md foram alinhados conforme autorização. A composição aditiva e os caps futuros permanecem exclusivamente sintéticos.
+
+Autoriza-se P02.3: integrar incrementalmente o núcleo e adaptador existentes aos consumidores reais da Run e Hero Lab, preservando composição/caps legados, relógios, estados e snapshots. Comparação em sombra somente em diagnóstico temporário; ao concluir a equivalência, eliminar caminhos redundantes de produção sem perder rollback de código. Reutilizar baseline e testes existentes, confirmar os 56 efeitos individuais no caminho novo e validar regressões diretamente afetadas; playtest do desenvolvedor antes do aceite da P02. Não ativar fontes futuras, migrações ou rebalanceamento. Desempenho integrado e política híbrida de fontes futuras continuam pendentes.
+
+**Economia de processamento:** consultar somente referências pertinentes, reutilizar evidências/fixtures, evitar auditorias repetidas e testes sem relação com a mudança. Relatórios concisos; regressões abrangentes apenas em gates que as justifiquem. Aplicam-se os limites de execução da seção 2. Não avançar para P03 sem aceite.
