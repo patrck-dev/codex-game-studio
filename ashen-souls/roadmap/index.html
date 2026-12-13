@@ -176,7 +176,7 @@ const roadmap = {
         {
           "id": "P08",
           "title": "Chefes e jornada intermediária",
-          "state": "validated",
+          "state": "approved",
           "desc": "8 chefes regulares (3 Lesser, 3 Greater, 2 Supreme), habilidades, baús, recompensas e integração das profundidades até o confronto final.",
           "sub": [
             {
@@ -200,8 +200,8 @@ const roadmap = {
             {
               "id": "P08.4",
               "title": "Baús, recompensas e jornada integrada",
-              "state": "validated",
-              "note": "Softlock corrigido: recrutamento pendente com contrato fixo, crédito único, busca a cada 1 s ativo e prioridade sobre recrutamentos opcionais. Fixture confirmou avanço e materialização; regressão Soul Bar e indicador EN/PT-BR passaram conforme resumo. Jornada natural pendente; aguarda aceite."
+              "state": "approved",
+              "note": "Aceite explícito: quatro baús, recompensas e terminal; softlock corrigido e retestado com fila temporária e crédito único. Jornada natural e FPS ainda não medidos."
             }
           ]
         }
@@ -214,8 +214,34 @@ const roadmap = {
         {
           "id": "P09",
           "title": "Mastery Tree e Hero Soul Mastery",
-          "state": "planned",
-          "desc": "42 melhorias globais, 70 individuais (56 preservadas + 14 novas), topologia, compras, migração e restituição auditada."
+          "state": "active",
+          "desc": "42 melhorias globais, 70 individuais (56 preservadas + 14 novas), topologia, compras, migração e restituição auditada.",
+          "sub": [
+            {
+              "id": "P09.1",
+              "title": "Mapa de migração e preservação do progresso",
+              "state": "active",
+              "note": "Autorizada: reutilizar P00/P01/P02/P04, mapear 89 IDs legados e direitos/saldos, evidências de restituição e reservas; simulação pura em fixtures, sem gravação real. Gate de aceite do mapa."
+            },
+            {
+              "id": "P09.2",
+              "title": "Mastery Tree global e composição de atributos",
+              "state": "planned",
+              "note": "42 compras lógicas, 39 liberáveis (7.955 Ashes), 3 slots de relíquia reservados P11. Gate de diferenças matemáticas e direitos legados antes de normalizar; compras atômicas e efeitos reais."
+            },
+            {
+              "id": "P09.3",
+              "title": "Hero Soul Mastery",
+              "state": "planned",
+              "note": "70 compras, 56 IDs/efeitos preservados + 14 novas, 553 Hero Souls. Despertar para novas compras, cadeia I–V, sem gates de tier."
+            },
+            {
+              "id": "P09.4",
+              "title": "Interface, topologia e validação integrada",
+              "state": "planned",
+              "note": "Mastery Tree e Heroes, geometria sem cruzamentos, migração versionada em cópias/fixtures, recuperação e integração final. Produção exige autorização separada."
+            }
+          ]
         },
         {
           "id": "P10",
