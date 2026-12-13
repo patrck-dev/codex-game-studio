@@ -58,3 +58,7 @@ Não existem cristais como recurso do jogo atual, conforme confirmação do dese
 
 ## 8. Aceite futuro
 Validar 5 profundidades, 240 s de hordas por etapa, relógios congelados durante pausas, início de chefe único, cessação de spawns ordinários, exceções somente específicas do chefe, avanço após morte, transição contínua, atributos fixos por tipo, recompensas únicas e relíquia somente de 2 caveiras. Testar derrota durante chefes e transições, vitória, simultaneidade, cartas e coleta, cap e desempenho. Hero Lab não altera saves. [Bestiary 1.0](bestiary-system.md): consolidar mortes por espécie no encerramento normal (inclusive derrota) uma vez, passivas novas válidas apenas na próxima run; sem salvar por morte. Preservar combate existente até integração validada. Eventos secretos, calibração de recompensas/curva de spawns, biomas e pós-vitória seguem pendentes.
+
+
+## Referência visual da torre central
+[Central Tower — Visual Assets 1.0](tower-visual-assets.md): estados de conservação, Idle, Attack, plataforma e chamas ambientais; apresentação visual e integração pendente, sem alterar regras de derrota ou continuidade da arena.
