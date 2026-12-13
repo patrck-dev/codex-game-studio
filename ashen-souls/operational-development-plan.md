@@ -134,9 +134,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P10 | APROVADO FUNCIONALMENTE | Quatro eventos e 51 cartas, quatro ícones; folhas de animação pendentes |
 | P10.1 | APROVADO FUNCIONALMENTE | Director, altar, baú, 49 cartas; arte provisória transferida P10.2 |
 | P10.2 | APROVADO FUNCIONALMENTE | Goblin, portal, integração e regressões; aceite explícito, arte provisória |
-| P11 | EM ANDAMENTO | P11.1 validada tecnicamente, aguarda aceite; efeitos e integração pendentes |
-| P11.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 20 IDs, coleção, loadout, snapshot, pity e persistência validados conforme resumo; slots apenas fixtures |
-| P11.2 | PLANEJADO | 20 efeitos reais, resolver e sinergias |
+| P11 | EM ANDAMENTO | P11.1 aprovada; P11.2 autorizada no diagnóstico isolado |
+| P11.1 | APROVADO | Catálogo, coleção, loadout, pity, snapshot e persistência; aceite explícito |
+| P11.2 | PLANEJADO — AUTORIZADO | 20 efeitos reais, resolver, sinergias e paridade Lab/run; descoberta e slots reservados |
 | P11.3 | PLANEJADO | Baú Greater, slots e interface integrada |
 | P12–P14 | PLANEJADO | Dependências e gates deste plano |
 
@@ -527,3 +527,8 @@ P11 dividida em P11.1 fundação de catálogo/coleção/loadout/sorteio/persist�
 ### P11.1 — Validação técnica da fundação (13/12/2026)
 
 Conforme resumo de entrega do Codex fornecido pelo desenvolvedor, catálogo de 20 relíquias com metadados EN/PT-BR, coleção sem duplicatas, equipamento restrito a descobertas, snapshot imutável na preparação e limites 1–4 slots exercitados em fixtures. Testes relatados como aprovados: elegibilidade exclusiva Greater, primeira descoberta garantida, chance base 40%, garantia após duas falhas, confirmação única e consolidação terminal do ledger; rollback, recarga, recuperação por backup, abandono, crash e isolamento Hero Lab. Artefato local informado: tests/relic_foundation.gd, executor Godot isolado com ASHEN_FIXTURE_ROOT apontando para raiz descartável. Parecer favorável ao aceite técnico da fundação, condicionado à decisão explícita do desenvolvedor; efeitos de combate, descoberta na jornada e compras de slots permanecem desativados. Resumo não explicita separadamente coleção completa, reset de pity após sucesso, rejeição de baú cancelado ou derrota normal posterior à confirmação; reaproveitar evidências existentes e esclarecer apenas lacunas materiais no gate integrado, sem repetir auditorias ou testes aprovados. O arquivo de teste local e runtime não foram inspecionados independentemente. P11.2 não autorizada até aceite. Sem migração real/produção. 11/15 etapas principais aprovadas.
+
+
+### Aceite P11.1 e autorização P11.2 — 13/12/2026
+
+P11.1 aprovada expressamente pelo desenvolvedor no escopo isolado: catálogo de 20 IDs, coleção, loadout, snapshot, sorteio/pity e persistência conforme resumo. Política terminal de §9 do Relic System permanece vigente. P11.2 autorizada exclusivamente no playtest isolado: [Relic System §§3–5,11](relic-system.md), [Mastery Tree §§8–8.1 e aceite P09.2](mastery-tree.md), [Cards](roguelike-cards.md), [Boss System](boss-system.md). Implementar 20 efeitos reais usando resolver compartilhado, loadouts diagnósticos até quatro IDs e snapshot antes da reencarnação. Preservar matemática legada e composição aditiva de novas fontes elegíveis, escopos, caps, precisão e timing. Phoenix interceptação fatal atômica única por run, Sanctuary Stone cura única da torre viva sem mudar prioridade da derrota; validar condicionais, cura, cartas/raio/pulsos, cooldown independente, XP, Soul Bar, pesos e sinergias de referência §11. Não aplicar efeitos diretos exclusivos de heróis a invocações; preservar herança existente. Reutilizar fixtures/evidências, testar cada ID, quatro combinações documentadas e regressões afetadas, sem produto cartesiano. Divergência matemática material exige decisão antes de alterar regras. Sem descoberta na jornada normal, compra dos slots reservados, UI definitiva, migração real, Bestiary ou Demon Lord. P11.3 não autorizada até aceite. Astra Médio Standard; testes diretamente afetados até 30 s por execução quando aplicável, sem auditoria duplicada, build, export ou benchmark amplo. Resumo no chat até 150 palavras, sem relatório formal ou publicação pelo Codex. 11/15 etapas principais aprovadas.
