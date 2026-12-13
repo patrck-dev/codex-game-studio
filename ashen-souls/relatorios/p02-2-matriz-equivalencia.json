@@ -1,0 +1,851 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "baseline_sha256": "d9d43f6b8f9a67247f4dce63136b1c1352f10eef770ef67d1f54932d3a52a2cd",
+  "baseline_unchanged_input_hashes": 76,
+  "test": "res://tests/attribute_resolver.gd",
+  "tolerance_absolute": 0.0001,
+  "checks": 6127,
+  "max_abs_error": 5.6843418860808e-14,
+  "cases": [
+    {
+      "case": "Inventário",
+      "checks": 124,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "knight/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "knight/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "knight/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "knight/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "knight · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 3.77475828372553e-15
+    },
+    {
+      "case": "archer/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "archer/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "archer/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "archer/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "archer · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 2.8421709430404e-14
+    },
+    {
+      "case": "mage/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "mage/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "mage/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "mage/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "mage · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 5.6843418860808e-14
+    },
+    {
+      "case": "assassin/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 3.5527136788005e-15
+    },
+    {
+      "case": "assassin/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 3.5527136788005e-15
+    },
+    {
+      "case": "assassin/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 3.5527136788005e-15
+    },
+    {
+      "case": "assassin/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 3.5527136788005e-15
+    },
+    {
+      "case": "assassin · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 3.33066907387547e-15
+    },
+    {
+      "case": "guardian/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "guardian/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "guardian/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "guardian/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "guardian · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 7.105427357601e-15
+    },
+    {
+      "case": "barbarian/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "barbarian/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "barbarian/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "barbarian/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "barbarian · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "cleric/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "cleric/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "cleric/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "cleric/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "cleric · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "firemage/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "firemage/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "firemage/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "firemage/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "firemage · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "bard/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "bard/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "bard/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "bard/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "bard · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "paladin/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "paladin/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "paladin/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "paladin/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "paladin · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "lancer/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "lancer/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "lancer/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "lancer/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "lancer · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "druid/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "druid/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "druid/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "druid/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "druid · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "necromancer/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "necromancer/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "necromancer/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "necromancer/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "necromancer · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "alchemist/legacy",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "alchemist/common",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "alchemist/rare",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "alchemist/epic",
+      "checks": 47,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "alchemist · cadeia completa e globais",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 7.105427357601e-15
+    },
+    {
+      "case": "Global isolada · heroes_atk",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Global isolada · heroes_hp",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Global isolada · heroes_move",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Global isolada · heroes_projectile_speed",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Global isolada · heroes_reach",
+      "checks": 46,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.knight.iron_constitution",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.knight.sword_mastery",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 3.77475828372553e-15
+    },
+    {
+      "case": "hero.knight.wide_slash",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.knight.cleave_mastery",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.archer.eagle_eye",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.archer.swift_arrows",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.archer.rapid_fire",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 3.77475828372553e-15
+    },
+    {
+      "case": "hero.archer.deadly_precision",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.mage.arcane_knowledge",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 4.44089209850063e-16
+    },
+    {
+      "case": "hero.mage.mana_flow",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.mage.lingering_magic",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.mage.arcane_empowerment",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.assassin.shadow_step",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "hero.assassin.quick_hands",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 3.5527136788005e-15
+    },
+    {
+      "case": "hero.assassin.sharpened_daggers",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.assassin.relentless_assassin",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.guardian.heavy_armor",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.guardian.heavy_impact",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.guardian.shield_expansion",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.guardian.reinforced_shield",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.barbarian.brute_strength",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.barbarian.blood_rush",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.barbarian.expanded_whirlwind",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.barbarian.furious_cleave",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.cleric.sacred_protection",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.cleric.greater_blessing",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.cleric.divine_reach",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.cleric.holy_empowerment",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.firemage.flame_mastery",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.firemage.burning_embers",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.firemage.greater_explosion",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.firemage.infernal_blast",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.bard.resonance",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.bard.echoing_anthem",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.bard.lasting_melody",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.bard.song_of_war",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.paladin.divine_armor",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.paladin.sacred_blade",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.paladin.radiant_judgment",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.paladin.divine_aegis",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.lancer.swift_advance",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "hero.lancer.piercing_spear",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.lancer.wide_thrust",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.lancer.lance_mastery",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.druid.natural_vitality",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.druid.thorn_expansion",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.druid.grasp_of_nature",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.druid.ancient_roots",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.necromancer.shadow_power",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.necromancer.dark_reach",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.necromancer.reinforced_bones",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.necromancer.undead_mastery",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.alchemist.light_equipment",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "hero.alchemist.volatile_mixture",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 7.105427357601e-15
+    },
+    {
+      "case": "hero.alchemist.concentrated_acid",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "hero.alchemist.advanced_corrosion",
+      "checks": 43,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Torre · all",
+      "checks": 8,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "Torre · reference",
+      "checks": 8,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Torre · tower_atk",
+      "checks": 8,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Torre · tower_atk_spd",
+      "checks": 8,
+      "failures": [],
+      "max_abs_error": 1.77635683940025e-15
+    },
+    {
+      "case": "Torre · tower_hp",
+      "checks": 8,
+      "failures": [],
+      "max_abs_error": 0
+    },
+    {
+      "case": "Condições legadas e snapshots",
+      "checks": 22,
+      "failures": [],
+      "max_abs_error": 1.4210854715202e-14
+    },
+    {
+      "case": "Composição aditiva e caps sintéticos",
+      "checks": 14,
+      "failures": [],
+      "max_abs_error": 8.88178419700125e-16
+    },
+    {
+      "case": "Determinismo, identidade e entradas inválidas",
+      "checks": 13,
+      "failures": [],
+      "max_abs_error": 0
+    }
+  ]
+}
