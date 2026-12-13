@@ -159,3 +159,8 @@ P11.2 aprovada tecnicamente pelo desenvolvedor conforme resumo: 20/20 efeitos e 
 ## 14. P11.3 — Validação integrada (13/12/2026)
 
 Conforme resumo do Codex, descoberta em baús Greater, confirmação, consolidação terminal e equipamento para a próxima jornada integrados no perfil descartável. Aba Relíquias com coleção/detalhes/equipamento; três slots adicionais em cadeia, 42 globais/9.905 Ashes. Derrota normal, abandono, rollback, recarga, compra confirmada e efeito na jornada seguinte passaram. Aba renderizada inspecionada em PT-BR 1280×720 e EN 1600×900, resize validado. Ícones por especialidade são fallback porque individuais não foram encontrados; integração dos ícones individuais permanece pendente. Testes P11.1/P11.2 mantidos como evidência anterior (20 efeitos e quatro combinações validados). Inspeção visual manual dos efeitos em combate não explicitada no resumo. Playtest tools/playtest_p04.gd -- --relic-fixture --locale=pt_BR em perfil descartável, pouco antes do Greater. Parecer favorável ao aceite funcional, sem afirmar inspeção independente ou conclusão de todos os assets. Aguarda aceite explícito P11.3/P11; P12 não autorizada, migração real bloqueada.
+
+
+## 15. P11 — Aceite funcional integral (13/12/2026)
+
+P11.3/P11 aprovadas funcionalmente pelo desenvolvedor conforme resumos: 20 efeitos, quatro combinações, descoberta Greater, persistência terminal, equipamento, capacidade 1–4 e UI Relics. Ícones individuais e inspeção visual manual dos efeitos em combate continuam pendentes; não declarar entrega visual integral. Pendências não bloqueiam P12. Migração real permanece bloqueada.
