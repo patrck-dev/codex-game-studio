@@ -161,3 +161,8 @@ O desenvolvedor aprovou P09.2, a preservação dos resultados matemáticos legad
 ## P09.3 — Validação técnica (13/12/2026)
 
 Conforme resumo de entrega do Codex, implementadas 70 melhorias individuais no playtest isolado (553 Hero Souls no catálogo completo), com 14 efeitos novos validados e 56 efeitos equivalentes ao baseline. Novas compras exigem despertar e etapas anteriores; aquisições legadas preservadas mesmo em classes adormecidas ou com lacunas na cadeia. Compras únicas, saldo insuficiente, rollback por falha de gravação, recarga e paridade jornada/Hero Lab/novos recrutas relatados como aprovados; confirmação de compra EN/PT-BR validada. Playtest: tools/playtest_p04.gd -- --hero-mastery-fixture --locale=pt_BR, perfil descartável, Heróis. Aguarda aceite explícito da P09.3. Interface definitiva e ensaio integrado de migração reservados à P09.4. Nenhuma migração real autorizada.
+
+
+## P09.3 — Aceite definitivo (13/12/2026)
+
+Aprovada expressamente pelo desenvolvedor conforme resumo de validação. P09.4 autorizada para interface final, topologia global e ensaio integrado em ambiente descartável, preservando os 70 efeitos, regras de compra, despertar e matemática legada. Nenhuma migração real autorizada; não alterar os direitos adquiridos.
