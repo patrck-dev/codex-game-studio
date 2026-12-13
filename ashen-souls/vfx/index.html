@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFX Library — Ashen Souls</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#19191f;--line:#34313a;--gold:#c9aa72;--muted:#a5a0a7;--text:#ece7df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25212a 0, var(--bg) 540px);color:var(--text);font:15px/1.5 system-ui,sans-serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button,input,select{background:#202027;border:1px solid var(--line);border-radius:7px;padding:10px 14px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{max-width:1440px;padding:32px clamp(16px,4vw,56px) 60px;margin:auto}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:700}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,62px);line-height:1.1;margin:10px 0}header p{color:var(--muted);margin:12px 0 26px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);padding:15px 0;margin-bottom:24px}.toolbar input{flex:1;min-width:180px;max-width:380px}.count{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.tile{display:block;text-align:left;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.tile:hover{transform:translateY(-2px);border-color:var(--gold)}.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#0c0d11;padding:12px;border-bottom:1px solid var(--line)}.thumb img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}.tile-text{padding:12px 14px}.name{display:block;font-weight:600;overflow-wrap:anywhere}.file{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.empty{text-align:center;color:var(--muted);padding:50px}
+dialog{padding:0;width:min(1120px,96vw);max-height:94dvh;max-width:none;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #554939;border-radius:12px;box-shadow:0 24px 100px #000a}dialog::backdrop{background:#060609d9;backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:2px 0;font-size:26px;overflow-wrap:anywhere}.dialog-head>div{min-width:0}.dialog-head button{font-size:22px;line-height:1}.viewer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:16px}.viewer>button{padding:14px 10px;font-size:24px}.stage{min-height:220px;height:min(55vh,550px);display:flex;justify-content:center;align-items:center;overflow:auto;background:#0c0d11;border:1px solid var(--line);border-radius:7px;padding:10px}.stage.checker{background-color:#202027;background-image:conic-gradient(#303039 25%,#202027 0 50%,#303039 0 75%,#202027 0);background-size:24px 24px}.stage img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}.stage img.native{max-width:none;max-height:none;flex:none;margin:auto}.meta{color:var(--muted);font-size:13px}.dialog-foot{padding:0 22px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dialog-foot .meta{margin-right:auto}.dialog-foot a{border:1px solid var(--line);padding:10px 14px;border-radius:7px}.hint{color:var(--muted);font-size:12px;padding:0 22px 16px;margin:0}.error{color:#edb1a5}[hidden]{display:none!important}@media(max-width:550px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.viewer{gap:4px;padding:8px}.viewer>button{padding:9px 6px}.dialog-head{padding:12px}.dialog-foot{padding:0 12px 12px}.stage{height:48vh}.count{margin-left:0}}
+</style>
+</head>
+<body><main>
+<header><a href="../">← Ashen Souls / Master GDD</a><p class="eyebrow">Codex Game Studio · Visual assets</p><h1>VFX Library</h1><p>Biblioteca de efeitos visuais. Selecione um spritesheet para inspecionar os frames originais.</p></header>
+<div class="toolbar"><input id="search" type="search" aria-label="Buscar efeitos" placeholder="Buscar efeito pelo nome..."><span id="count" class="count" role="status"></span></div>
+<section class="grid" id="grid" aria-label="Efeitos visuais"></section><p class="empty" id="empty" hidden>Nenhum efeito encontrado.</p>
+</main>
+<dialog id="modal" aria-labelledby="title">
+<div class="dialog-head"><div><div class="eyebrow" id="position"></div><h2 id="title"></h2><div class="meta" id="filename"></div></div><button id="close" aria-label="Fechar">×</button></div>
+<div class="viewer"><button id="prev" aria-label="Efeito anterior">‹</button><div class="stage" id="stage"><img id="large" alt=""><span id="error" class="error" hidden>Não foi possível carregar a imagem.</span></div><button id="next" aria-label="Próximo efeito">›</button></div>
+<div class="dialog-foot"><span id="dimensions" class="meta" aria-live="polite"></span><button id="zoom" aria-pressed="false">Tamanho original</button><button id="bg" aria-pressed="false">Fundo quadriculado</button><a id="original" target="_blank" rel="noopener">Abrir PNG</a><a id="download" download>Baixar PNG</a></div>
+<p class="hint">← / → para navegar · Esc para fechar · A navegação termina no primeiro e no último efeito da seleção.</p>
+</dialog>
+<script>
+"use strict";
+const files=["arrow.png","black-hole.png","blunt-hit.png","boulder.png","buff-burst.png","charge-up-golden.png","charge-up.png","confused.png","dagger-slashes.png","dark-explosion.png","divine-shield.png","double-slash.png","earth-stomp.png","energy-disc-purple.png","energy-disc.png","fire-breath.png","fire-ring.png","fire-tornado.png","fireball.png","glacial-ball.png","grasping-hands.png","ground-pound.png","ground-slam.png","hammer-smash.png","heal-aoe.png","healing-area.png","healing-bloom.png","healing-burst.png","heavy-landing.png","hex-sigil.png","hit-particles.png","hit-particles2.png","ice-breath.png","implosion-neon.png","implosion.png","laser-bolt.png","leaf-storm.png","lightning-call.png","lightning-strike.png","parry.png","plasma-shot-purple.png","plasma-shot.png","poof.png","ripples.png","shadow-tendrils-toxic.png","shadow-tendrils.png","smite.png","spear-sweep-purple.png","spear-sweep.png","spear-thrust.png","spell-charge-neon.png","spin-slash-pink.png","spin-slash.png","spore-burst.png","star-fall-glacial.png","star-fall-holy.png","star-fall-purple.png","sword-slash-golden.png","sword-slash-neon.png","sword-slash.png","time-stop.png","toxic-ball.png","toxic-breath.png","toxic-ring.png","void-orb-c98761e0.png"];
+const $=id=>document.getElementById(id);
+const grid=$("grid"),modal=$("modal"),large=$("large"),stage=$("stage");
+let visible=[],index=-1,lastFocus=null,native=false,checker=false;
+const label=f=>f.replace(/\.png$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+const url=f=> "./"+encodeURIComponent(f);
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ visible=files.filter(f=>f.toLowerCase().includes(q)||label(f).toLowerCase().includes(q));
+ grid.replaceChildren();$("count").textContent=visible.length+" de "+files.length+" efeitos";$("empty").hidden=visible.length!==0;
+ visible.forEach((f,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="tile";
+  const thumb=document.createElement("div");thumb.className="thumb";
+  const img=new Image();img.loading="lazy";img.decoding="async";img.alt="";img.src=url(f);img.addEventListener("error",()=>{img.hidden=true;thumb.textContent="PNG indisponível"});
+  thumb.append(img);const t=document.createElement("div");t.className="tile-text";const n=document.createElement("span");n.className="name";n.textContent=label(f);const p=document.createElement("span");p.className="file";p.textContent=f;t.append(n,p);b.append(thumb,t);b.addEventListener("click",()=>open(i,b));grid.append(b);
+ });
+}
+function show(i){
+ if(i<0||i>=visible.length)return;
+ index=i;const f=visible[i],src=url(f);$("position").textContent=(i+1)+" / "+visible.length;$("title").textContent=label(f);$("filename").textContent=f;
+ $("prev").disabled=i===0;$("next").disabled=i===visible.length-1;
+ $("original").href=src;$("download").href=src;$("download").download=f;
+ $("dimensions").textContent="Carregando…";$("error").hidden=true;large.hidden=false;large.alt=label(f);
+ large.onload=()=>{$("dimensions").textContent=large.naturalWidth+" × "+large.naturalHeight+" px";$("error").hidden=true;large.hidden=false};
+ large.onerror=()=>{$("dimensions").textContent="Dimensões indisponíveis";$("error").hidden=false;large.hidden=true};
+ large.src=src;if(large.complete&&large.naturalWidth)large.onload();stage.scrollTop=stage.scrollLeft=0;
+}
+function open(i,button){lastFocus=button;show(i);modal.showModal();document.body.style.overflow="hidden";$("close").focus();}
+$("search").addEventListener("input",render);$("prev").onclick=()=>show(index-1);$("next").onclick=()=>show(index+1);$("close").onclick=()=>modal.close();
+modal.addEventListener("close",()=>{document.body.style.overflow="";if(lastFocus?.isConnected)lastFocus.focus();});
+modal.addEventListener("click",e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+document.addEventListener("keydown",e=>{if(!modal.open)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(index+(e.key==="ArrowLeft"?-1:1));}});
+$("zoom").onclick=()=>{native=!native;large.classList.toggle("native",native);$("zoom").textContent=native?"Ajustar à tela":"Tamanho original";$("zoom").setAttribute("aria-pressed",String(native));};
+$("bg").onclick=()=>{checker=!checker;stage.classList.toggle("checker",checker);$("bg").textContent=checker?"Fundo escuro":"Fundo quadriculado";$("bg").setAttribute("aria-pressed",String(checker));};
+render();
+</script></body></html>
