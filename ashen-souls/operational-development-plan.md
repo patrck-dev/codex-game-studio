@@ -118,9 +118,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P04 | APROVADO | [Soul Contracts](relatorios/p04-soul-contracts.md); suíte 25/25, playtest gráfico e aceite explícito no escopo isolado |
 | P05 | APROVADO | [Ashes e Soul Bar](relatorios/p05-ashes-soul-bar.md); nove cartas e fluxo isolado validados; aceite explícito |
 | P06 | APROVADO | [Hero Leveling e Awakening](relatorios/p06-hero-leveling-awakening.md); aceite explícito no escopo isolado; spritesheets pendentes |
-| P07 | EM ANDAMENTO | P07.1 aprovada; P07.2 autorizada |
+| P07 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 47/47 cartas sem eventos no playtest isolado; composição aditiva experimental |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
-| P07.2 | PLANEJADO — AUTORIZADO | 17 passivas restantes, composição aditiva no diagnóstico e validação dos 47 IDs |
+| P07.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 17 novas passivas, composição e caps confirmados nos testes focados conforme resumo de entrega |
 | P08–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -300,3 +300,10 @@ Frequência básica: referência de intervalo permanente ×(1−0,05×(nível−
 Passivas valem até o fim da run, acumulam linearmente, excluem-se no cap e aplicam-se a recrutas futuros. HP máximo preserva HP absoluto perdido em aquisição de passiva, não ressuscita; evolução por XP mantém cura integral. Classificação melee/ranged explícita; alcance respeita escopo vigente de ATK REACH. Marksman's Focus afeta apenas básico ranged; Giant Slayer, dano atribuído ao herói contra chefe; Sacred Devotion, cura produzida por skills de herói, não cartas ou level up. Aplicar coeficientes no escopo correto uma vez e preservar snapshots existentes. Proposta provisória para invocações: não receber stacks diretamente, XP ou nível; somente influência indireta já prevista pelo snapshot do invocador, sem reaplicação. Soul Growth aplica XP fracionária coletiva, sem modificar contabilidade de Ashes. Preservar frações de dano, HP e regeneração, sem truncamento por conveniência.
 
 Validar composição em casos representativos antes de integrar; reutilizar baseline P02 e fixtures P06/P07.1, sem repetir auditoria das 56 maestrias. Testar 17 novas passivas e regressão dos 30 IDs existentes, caps, elegibilidade/pesos (95 de peso-base não-evento antes de ajustes), recrutamento posterior, reset, HP, frequência/CDR, dano recebido e escopos; diagnóstico Hero Lab → Cartas com executor comum, sem progresso permanente. Interface funcional EN/PT-BR com efeito e aquisições/cap. Não executar benchmark extenso, balanceamento definitivo ou suíte ampla sem necessidade; testes até 30 s por execução quando aplicável. Entrega exclusivamente resumo no chat de até 150 palavras com resultados e eventuais deltas/conflitos, sem relatório formal ou releituras para redigi-lo. Gate de aceite da P07 antes de P08.
+
+
+### P07.2 — Validação técnica (13/12/2026)
+
+Registro baseado no resumo de entrega do Codex fornecido pelo desenvolvedor, conforme política de entrega enxuta. Playtest isolado com 47 cartas funcionais EN/PT-BR, incluindo 17 novas passivas com efeito, aquisições e limite. Passivas aplicam-se a heróis atuais e futuros, preservam HP perdido e são descartadas ao encerrar a jornada. Testes confirmaram ATK de referência ×1,70 no nível 5 com três Warrior's Might e caps de Skill CDR 50%, redução de dano 60% e intervalo básico mínimo 0,20 s. Testes de cartas, progressão, Attribute Resolver e habilidades relatados como aprovados; gráfico confirmou pausa, mira e cancelamento. Diagnóstico em Hero Lab → Cartas. Fluxo legado e saves reais preservados.
+
+Parecer técnico favorável ao aceite de P07.2/P07 no escopo isolado, sem solicitar nova auditoria. O resumo não individualiza todos os casos da matriz de aceite nem comprova suíte ampla, FPS sustentado, balanceamento natural ou normalização das fontes permanentes legadas. Composição aditiva e novos caps permanecem restritos ao diagnóstico; integração e revisão permanente sujeitas a gate posterior. Quatro cartas de eventos ficam para P10. P07.2 e P07 aguardam aceite explícito; P08 não autorizada.
