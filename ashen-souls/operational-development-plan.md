@@ -113,7 +113,7 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P02.3 | APROVADO | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; aceite do desenvolvedor |
 | P02 | APROVADO | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
 | P03 | EM ANDAMENTO | P03.1 autorizada; P03.2 planejada |
-| P03.1 | PLANEJADO — AUTORIZADO | Estados, relógios, Director inicial e vertical slice Depth I |
+| P03.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Slice e Director inicial](relatorios/p03-1-estrutura-jornada-director-inicial.md); jornada focada passou; suíte padrão bloqueada no teste do Mage |
 | P03.2 | PLANEJADO | Catálogo fixo, pools por profundidade e calibração do Director |
 | P04–P14 | PLANEJADO | Dependências e gates deste plano |
 
@@ -185,3 +185,10 @@ P03 dividida em duas entregas para separar o fluxo da jornada da ampliação do 
 - **P03.2 (planejada, sujeita ao aceite e refinamento após P03.1):** integrar fichas fixas do catálogo, pools das cinco Depths, ataque ranged comum de alvo único quando necessário, orçamento/pesos/pacing configuráveis e validação de densidade. Fechar o fluxo e a integração autorizada da P03, sem antecipar chefes finais, cartas, recompensas ou demais sistemas de etapas posteriores. Definir parâmetros e limites com evidência e aprovação, evitando uma auditoria ampla ou reconstrução do E11.
 
 Aplicar Run Progression, Enemy Catalog e Boss System. Preservar resolver aprovado, E11/E08.1, P01, cristais e reservas até respectivas substituições. P03.1 não autoriza alterar fichas de produção, implementar novos chefes, importar biomas finais, ativar v4 ou antecipar P04+. Relatório focado e aceite obrigatório antes de P03.2.
+
+
+### P03.1 — Validação técnica (13/12/2026)
+
+[Relatório](relatorios/p03-1-estrutura-jornada-director-inicial.md): slice DIAGNOSTIC reutiliza ArenaCombat, E11/E08.1 e resolver; 240 s de horda, chefe único, confirmação sem prêmio e transição ativa de 10 s sem reset/cura. Seed 704 chegou à Depth II em 256,65 s, torre 20 HP (24 HP antes da transição). Teste de jornada e regressões focadas passaram. Pool bone_spider/branch_golem, emissão a cada 4 s, orçamento 1–3, máximo 2 por emissão e cap 18 são provisórios, não catálogo/balanceamento aprovados. Run de produção e Hero Lab mantêm fluxos anteriores. Sem evidência de FPS sustentado.
+
+Suíte padrão bloqueada no cenário letal do Mage em tests/heroes.gd, relatado como preexistente; confirmar origem e corrigir de forma direcionada ou justificar a pendência antes do gate da P03.2, sem relaxar expectativas nem alterar gameplay para fazer o teste passar. Playtest do desenvolvedor e aceite P03.1 pendentes; P03.2 não autorizada.
