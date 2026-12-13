@@ -162,3 +162,8 @@ Conforme resumo do Codex, a Mastery Tree do playtest isolado contém 42 compras 
 ### P09 — Aceite integral (13/12/2026)
 
 P09.4 e P09 aprovadas expressamente pelo desenvolvedor conforme resumos de validação no ambiente isolado. Catálogo global/individual, compatibilidade matemática, interface, topologia e ensaio integrado em cópias descartáveis aceitos. As três compras de slots de relíquias permanecem reservadas até P11. Migração real, ativação em produção e restituição efetiva continuam bloqueadas até autorização explícita independente.
+
+
+### P11.3 — Autorização dos slots de relíquias (13/12/2026)
+
+P11.2 aceita tecnicamente, P11.3 autorizada no playtest isolado para habilitar as três compras reservadas existentes (§7), em cadeia 250/600/1.100 Ashes, capacidade inicial 1 e máxima 4, total global 42 compras/9.905 Ashes após validação. Preservar IDs, custos, topologia P09.4, compras anteriores, atomicidade e geometria sem cruzamentos/travessias. Nenhum efeito sobre chance de descoberta; não conceder relíquias automaticamente. A autorização não comprova implementação e não permite migração real.
