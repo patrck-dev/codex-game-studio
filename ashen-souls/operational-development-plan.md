@@ -121,8 +121,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P07 | APROVADO | 47/47 cartas sem eventos; composição aditiva e caps no diagnóstico; aceite explícito |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
 | P07.2 | APROVADO | 17 novas passivas, composição e caps confirmados conforme resumo; aceite explícito |
-| P08 | EM ANDAMENTO | P08.1 autorizada no escopo; parâmetros propostos para aceite ao enviar prompt |
-| P08.1 | PLANEJADO — AUTORIZADO | Infraestrutura compartilhada e três Lesser Bosses; baseline de skills proposto em Boss System |
+| P08 | EM ANDAMENTO | P08.1 validada tecnicamente; P08.2–P08.4 planejadas |
+| P08.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Três Lesser, sprites oficiais, especiais compartilhados, seleção I/II e HUD; testes focados e gráfico conforme resumo |
 | P08.2 | PLANEJADO | Três Greater Bosses |
 | P08.3 | PLANEJADO | Dois Supreme Bosses |
 | P08.4 | PLANEJADO | Baús, recompensas e jornada integrada |
@@ -319,3 +319,10 @@ Parecer técnico favorável ao aceite de P07.2/P07 no escopo isolado, sem solici
 P07.2 e P07 aprovadas expressamente pelo desenvolvedor no escopo isolado (8/15 etapas principais). 47 cartas sem eventos, composição aditiva e caps experimentais validados conforme resumo; preservar produção e saves reais. A normalização das fontes permanentes, FPS, calibração e quatro cartas de eventos seguem pendentes.
 
 P08 seguirá as quatro subentregas já previstas: P08.1 infraestrutura compartilhada + três Lesser; P08.2 três Greater; P08.3 dois Supreme; P08.4 baús, recompensas, HUD e integração da jornada. Executar uma por vez com aceite. P08.1 autorizada no escopo; parâmetros faltantes são proposta configurável em [Boss System, seção 7](boss-system.md), condicionados à aceitação pelo desenvolvedor ao enviar o prompt. Não interpretar proposta como balanceamento definitivo. Reutilizar boss runtime próprio, catálogos/IDs P01, ArenaCombat e journey P03; não duplicar combate nem criar chefes como inimigos comuns. Expor diagnóstico de chefes com executor compartilhado, sem progresso permanente. Implementar Lesser em I/II com seleção uniforme sem repetição, ficha fixa oficial, telegraph correspondente à geometria, ataque especial por relógio ativo, cancelamento e avisos/HUD funcionais. Demais profundidades mantêm placeholders explícitos no teste até suas etapas. Reutilizar gate de confirmação sem novos prêmios na P08.1–P08.3; baús/recursos/contratos e fila antes da transição na P08.4, sem descoberta de relíquia antes P11 nem Demon Lord antes P14. Não simular vitória definitiva. Assets oficiais se disponíveis no runtime, feedback funcional provisório se ausentes; não gerar arte. Preservar E11/E08.1, P01–P07 e fluxo legado. Validar cada Lesser isoladamente e na jornada diagnóstica com casos curtos, incluindo simultaneidade e pausa; não exigir jornada completa ou benchmark amplo por subentrega. Resumo até 150 palavras, sem relatório formal, publicação ou releituras para redigir. P08.2 exige aceite da P08.1 e parâmetros próprios.
+
+
+### P08.1 — Validação técnica (13/12/2026)
+
+Registro baseado no resumo de entrega do Codex, conforme política de economia. Varkhan, Ghorvak e Morghast usam sprites oficiais e infraestrutura compartilhada de aviso, execução, recovery e recarga. Seleção nas Depths I/II sem repetição; emissão ordinária cessa aos 240 s, inicia aviso de chegada; HUD exibe nome, HP e uma caveira. Testes focados dos três especiais passaram conforme resumo: geometria, pausa, cancelamento por morte, investida bloqueada pela torre, XP única e transição sem reset. Verificação gráfica confirmou HUD e aviso; jornada, progressão e B04 passaram. Diagnóstico: Hero Lab → Unidades → Inimigos. Depths III–V conservam chefes provisórios.
+
+Parecer técnico favorável ao aceite da P08.1 no escopo isolado, sem testes adicionais para documentação. O resumo não comprova balanceamento dos especiais, oportunidades de reação em diferentes composições, FPS sustentado ou suíte ampla. Baús e recompensas definitivas seguem na P08.4; Demon Lord na P14. P08.1 aguarda aceite explícito; P08.2 ainda não autorizada. Definir parâmetros dos Greater Bosses e limites de reforços de Nethrion antes da próxima implementação.
