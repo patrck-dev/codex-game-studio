@@ -29,7 +29,7 @@
 <script>
 // Atualizar somente os dados abaixo a cada mudança de estado. Indicadores e fases são calculados automaticamente.
 const roadmap = {
-  "updated": "12/12/2026",
+  "updated": "13/12/2026",
   "phases": [
     {
       "letter": "A",
@@ -77,7 +77,7 @@ const roadmap = {
         {
           "id": "P02",
           "title": "Resolver central de atributos",
-          "state": "validated",
+          "state": "approved",
           "desc": "Centralizar atributos e parâmetros de combate preservando a equivalência legada.",
           "sub": [
             {
@@ -95,8 +95,8 @@ const roadmap = {
             {
               "id": "P02.3",
               "title": "Integração Run/Hero Lab e regressão funcional",
-              "state": "validated",
-              "note": "Integração concluída: 56/56 efeitos funcionais, 4.432 campos equivalentes. Aguardando playtest e aceite do desenvolvedor.",
+              "state": "approved",
+              "note": "Integração aprovada: 56/56 efeitos funcionais e 4.432 campos equivalentes. Desempenho integrado ainda não quantificado.",
               "report": "p02-3-integracao-resolver-validacao.md"
             }
           ]
@@ -110,8 +110,21 @@ const roadmap = {
         {
           "id": "P03",
           "title": "Estrutura da jornada e Enemy Director",
-          "state": "planned",
-          "desc": "Cinco profundidades, hordas contínuas de 4 min, estados, relógios, densidade e transições. Primeiro vertical slice na Depth I com chefe provisório."
+          "state": "active",
+          "desc": "Cinco profundidades, hordas contínuas de 4 min, estados, relógios, densidade e transições. Primeiro vertical slice na Depth I com chefe provisório.",
+          "sub": [
+            {
+              "id": "P03.1",
+              "title": "Estrutura da jornada e vertical slice da Depth I",
+              "state": "active",
+              "note": "Autorizada: estados, relógios, Director inicial e chefe provisório em cenário isolado."
+            },
+            {
+              "id": "P03.2",
+              "title": "Catálogo fixo, pools por profundidade e calibração do Director",
+              "state": "planned"
+            }
+          ]
         },
         {
           "id": "P04",
