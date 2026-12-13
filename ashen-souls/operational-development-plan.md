@@ -121,11 +121,11 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P07 | APROVADO | 47/47 cartas sem eventos; composição aditiva e caps no diagnóstico; aceite explícito |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
 | P07.2 | APROVADO | 17 novas passivas, composição e caps confirmados conforme resumo; aceite explícito |
-| P08 | EM ANDAMENTO | P08.1–P08.3 aprovadas; P08.4 autorizada |
+| P08 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Oito chefes regulares e quatro baús integrados no playtest isolado; jornada em tempo real pendente |
 | P08.1 | APROVADO | Três Lesser, sprites oficiais, especiais compartilhados, seleção I/II e HUD; aceite explícito |
 | P08.2 | APROVADO | Três Greater, seis especiais, reforços finitos, seleção III e HUD; aceite explícito |
 | P08.3 | APROVADO | Dois Supreme, seis especiais, reforços finitos, seleção IV e HUD; aceite explícito |
-| P08.4 | PLANEJADO — AUTORIZADO | Quatro baús, Hero Souls, contratos, Ashes/Soul Bar, crédito terminal e jornada integrada |
+| P08.4 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Quatro baús, 40 Ashes/35 Hero Souls, contratos T1/T1/T2/T3, fila e terminal; verificar recuperação de bloqueio de spawn e jornada real |
 | P09–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -363,3 +363,10 @@ Implementar um fluxo compartilhado de baú dos quatro chefes intermediários. Ap
 HUD funcional EN/PT-BR: profundidade, relógios ativos, estado de chefe/transição, recursos distintos, baú/recompensa e resultado com chefes, recursos e despertares; Soul Bar sem números. Assets oficiais se presentes, fallback funcional leve se ausentes, sem produzir arte ou antecipar redesign/biomas. Preservar transição ativa existente (~10 s configurável), sem reset de entidades, posições, HP, níveis, efeitos e cooldowns, sem spawns ordinários no chefe/transição. Depth V conserva final de teste provisório, claramente identificado, sem vitória final ou recompensa definitiva. Demon Lord P14, relíquias P11, metaprogressão/migração P09.
 
 Validação focal com fixtures existentes: quatro baús em sequência e totais exatos, tiers/recrutamento tardio e passivas, fila/pausa/mira, clique repetido, falha de spawn, morte simultânea, derrota, abandono, retry e recarga do perfil; transições até V sem resets e isolamento Lab. Usar jornada acelerada/fixtures de estados quando necessário; distinguir simulação de playtest natural, não executar jornada longa/benchmark só para documentação. Regressões diretamente afetadas, até 30 s por execução quando aplicável. Resumo até 150 palavras no chat, sem relatório formal ou publicação pelo Codex. P08 integral aguarda validação e aceite; P09 não autorizada. 8/15 etapas principais aprovadas.
+
+
+### P08.4 — Validação técnica (13/12/2026)
+
+Registro baseado no resumo de entrega do Codex, conforme política de economia. Continue confirma cada baú uma única vez, recruta nível 1 e alimenta Soul Bar. Transição aguarda escolhas e mira; sem posição válida, baú permanece disponível com contrato fixo e sem crédito parcial. Simulação acelerada dos quatro baús confirmou 40 Ashes, 35 Hero Souls e contratos T1/T1/T2/T3. Testes de derrota simultânea, abandono, gravação terminal, isolamento Lab e regressões de cartas, contratos e Supreme Bosses relatados como aprovados. Interface conferida em PT-BR e EN. Launcher: tools/playtest_p04.gd com perfil descartável e -- --locale=pt_BR. Depth V segue como encerramento diagnóstico.
+
+Parecer técnico favorável condicionado ao aceite: jornada natural não executada; o resumo comprova preservação do contrato e ausência de crédito parcial em posição bloqueada, mas não demonstra que o bloqueio é recuperável com o modal pausado. Verificar por playtest dirigido, sem repetir suíte, se o jogador consegue concluir o baú quando inicialmente não há posição válida; caso exista softlock, solicitar decisão pontual sobre recuperação antes do aceite. Não presumir balanceamento, FPS sustentado, migração ou integração de produção. P08.4/P08 aguardam aceite explícito; P09 não autorizada. 8/15 etapas principais aprovadas.
