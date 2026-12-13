@@ -112,10 +112,11 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P02.2 | APROVADO | [Resolver e equivalência](relatorios/p02-2-attribute-resolver-equivalencia-legada.md); 140 casos, 6.127 verificações, nenhuma falha; aceite explícito |
 | P02.3 | APROVADO | [Integração e validação](relatorios/p02-3-integracao-resolver-validacao.md); 56/56 focais, 4.432 campos equivalentes; aceite do desenvolvedor |
 | P02 | APROVADO | Resolver integrado à Run e Hero Lab; desempenho integrado não medido |
-| P03 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Slice DIAGNOSTIC validado; B04 resolvido; integração de produção ainda não autorizada |
+| P03 | APROVADO | Jornada e Director no escopo isolado; integração de produção e calibração definitiva pendentes |
 | P03.1 | APROVADO | [Slice e Director inicial](relatorios/p03-1-estrutura-jornada-director-inicial.md); teste de jornada e aceite explícito do desenvolvedor |
-| P03.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | [Catálogo e Director](relatorios/p03-2-catalogo-enemy-director.md); 30/30 fichas, cinco pools e estados; [B04 resolvido](relatorios/p03-investigacao-b04-seed-21.md) |
-| P04–P14 | PLANEJADO | Dependências e gates deste plano |
+| P03.2 | APROVADO | [Catálogo e Director](relatorios/p03-2-catalogo-enemy-director.md); 30/30 fichas, cinco pools e estados; [B04 resolvido](relatorios/p03-investigacao-b04-seed-21.md); aceite explícito |
+| P04 | PLANEJADO — AUTORIZADO | Soul Contracts, loja e preparação automática em perfil isolado; mapa de compatibilidade legado |
+| P05–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -213,3 +214,12 @@ Seed 704 em entradas diretas com Knight/Mage/Archer, torre 30 HP e sem reposicio
 ### P03 — Encerramento da investigação B04 (13/12/2026)
 
 [Relatório B04](relatorios/p03-investigacao-b04-seed-21.md): revisão histórica 1816ceb vencia automaticamente na seed 21 (99,68 s, torre 12 HP); runtime atual perde coerentemente aos 92,43 s após morte do Guardian isolado aos 55,43 s. Não foi isolada uma única mudança de runtime responsável por toda a diferença histórica. Corrigida exclusivamente a fixture tests/b04_playtest.gd: reposicionamento do Guardian aos 50 s pela ação normal ArenaCombat.try_reposition, com verificação de aceite. Seed, equipe, fichas e asserções preservadas; vitória aos 106,28 s com torre 17 HP. B04 headless e gráfico, reposicionamento e progressão passaram. Ciclo gráfico completo passou sem V-Sync após timeout com V-Sync ativo; não há comprovação de desempenho sustentado nem de nova execução integral da suíte padrão. O teste agora valida uma vitória com intervenção tática, não vitória automática. Pendência B04 resolvida no escopo da fixture; não alterar balanceamento nem solicitar nova auditoria. P03 permanece aguardando aceite explícito do desenvolvedor; P04 não autorizada. Integração à Run convencional, calibração definitiva e meta E11 permanecem pendentes.
+
+
+### Aceite P03 e autorização P04 — 13/12/2026
+
+P03.2 e P03 aprovadas expressamente pelo desenvolvedor no escopo de jornada/Director isolados (4/15 etapas principais). B04 e Mage resolvidos nas fixtures; nenhuma nova execução integral da suíte padrão ou medição de FPS foi comprovada. Não inferir autorização de integração ao perfil real, balanceamento definitivo ou vitória final. Preservar jornada e catálogo aprovados para os próximos incrementos.
+
+Autoriza-se P04 em uma entrega funcional, em perfil descartável: loja, estoque, compra atômica e preparação automática de Soul Contracts com tier exato e sem bônus de raridade individual para novos contratos; utilizar o resolver e recrutamento compartilhados, ligar o fluxo à jornada isolada da P03 sem duplicar combate. Aplicar a especificação Soul Contracts e os direitos compatíveis de Reserves/Contracts já existentes, mantendo a economia legada de cristais, 56 efeitos individuais e IDs adquiridos. UI funcional EN/PT-BR; acabamento P13. Sorteio uniforme de classes dentro do tier como baseline provisório para loja, configurável e separado dos antigos bônus de chance. Não fixar cap de equipe nem nova regra de zero heróis sem decisão; verificar comportamento atual e explicitar limites provisórios necessários ao diagnóstico.
+
+Reutilizar a auditoria P00 e o contrato P01 para testar preservação das reservas pagas, ordem, seed/estado RNG, resultados revelados e histórico em fixtures. Preservar dados e direitos legados; não rerrolar reservas, converter saldo, apagar compras de chance incompatíveis, inventar restituições ou ativar save v4. O destino de reservas antigas ainda não resolvidas e de bônus de raridade previamente adquiridos deve ser mapeado/proposto, não decidido implicitamente. Migração de perfil real e refund dependem de autorização e mapa aprovado, conforme P09. A produção permanece no v3 e no fluxo legado até autorização específica. Preparar uma entrada de recrutamento reutilizável por cartas e baús, sem implementar esses sistemas, XP ou despertar. Reutilizar testes focados de sessão, Santuário, resolver e persistência; não repetir auditorias ou a suíte de maestrias sem necessidade. Relatório conciso e aceite antes de P05.
