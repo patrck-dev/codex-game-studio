@@ -121,9 +121,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P07 | APROVADO | 47/47 cartas sem eventos; composição aditiva e caps no diagnóstico; aceite explícito |
 | P07.1 | APROVADO | 30/47 cartas; aceite explícito com base no resumo de testes focados e gráfico |
 | P07.2 | APROVADO | 17 novas passivas, composição e caps confirmados conforme resumo; aceite explícito |
-| P08 | EM ANDAMENTO | P08.1 aprovada; P08.2 autorizada |
+| P08 | EM ANDAMENTO | P08.1 aprovada; P08.2 validada tecnicamente; P08.3–P08.4 planejadas |
 | P08.1 | APROVADO | Três Lesser, sprites oficiais, especiais compartilhados, seleção I/II e HUD; aceite explícito |
-| P08.2 | PLANEJADO — AUTORIZADO | Três Greater, seis especiais e reforços finitos de Nethrion; baseline proposto em Boss System |
+| P08.2 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Três Greater, seis especiais, reforços finitos, seleção III e HUD; testes focados e gráfico conforme resumo |
 | P08.3 | PLANEJADO | Dois Supreme Bosses |
 | P08.4 | PLANEJADO | Baús, recompensas e jornada integrada |
 | P09–P14 | PLANEJADO | Dependências e gates deste plano |
@@ -331,3 +331,10 @@ Parecer técnico favorável ao aceite da P08.1 no escopo isolado, sem testes adi
 ### Aceite P08.1 e autorização P08.2 — 13/12/2026
 
 P08.1 aprovada expressamente pelo desenvolvedor com base no resumo de entrega. P08.2 autorizada no escopo: Zyrax, Dolmorr e Nethrion, seis especiais e seleção da Depth III. Parâmetros propostos em [Boss System, seção 8](boss-system.md), condicionados ao aceite ao enviar o prompt; reutilizar infraestrutura P08.1 e catálogos. Dois relógios independentes de especiais, execução exclusiva e intervalo mínimo pós-recovery, avisos fixos, áreas com relógio ativo, cancelamento/limpeza na baixa do chefe. Nenhum especial direto contra torre. Prison of the Damned até dois reforços por resolução, duas resoluções por encontro, máximo quatro no total; Skeleton Warrior e Skeleton Crawler, sem dívida de spawn, XP/Ashes normais por baixa. Preservar E11/E08.1, recompensas provisórias, produção e saves reais. Testar seleção III, efeitos e telegraphs, limites/posições/cancelamento de reforços e regressões diretamente afetadas, com Hero Lab compartilhado. IV/V provisórias, P08.3/P08.4 não autorizadas. Não antecipar relíquias ou Demon Lord. Resumo de até 150 palavras, sem relatório formal, publicação, releituras ou testes adicionais para documentação. 8/15 etapas principais aprovadas.
+
+
+### P08.2 — Validação técnica (13/12/2026)
+
+Registro baseado no resumo de entrega do Codex, conforme política de economia. Depth III sorteia Zyrax, Dolmorr ou Nethrion, com sprites oficiais, barra global de HP e duas caveiras. Seis especiais utilizam recargas independentes e execução exclusiva. Venom Pool aplica cinco pulsos e é removida na morte de Zyrax. Nethrion limitado a duas invocações e quatro reforços por confronto, com XP e Ashes normais por baixa. Testes Greater, regressões Lesser/jornada e gráfico HUD PT-BR relatados como aprovados; cobertura de pausa, cancelamento por morte, posições bloqueadas, recompensas únicas e transição sem reset. Diagnóstico: Hero Lab → Unidades → Inimigos. Depths IV/V permanecem provisórias.
+
+Parecer técnico favorável ao aceite da P08.2 no escopo isolado, sem testes adicionais para documentação. O resumo não comprova duração e dificuldade em jornada natural, janelas efetivas de reação, desempenho sustentado ou cobertura individual de todos os parâmetros. P08.2 aguarda aceite explícito; P08.3 ainda não autorizada. Definir parâmetros de Aureth e Thal’Zerath, incluindo limite acumulado dos reforços, antes de implementar Supreme Bosses. Baús e recompensas definitivas permanecem na P08.4; Demon Lord na P14.
