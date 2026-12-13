@@ -126,8 +126,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P08.2 | APROVADO | Três Greater, seis especiais, reforços finitos, seleção III e HUD; aceite explícito |
 | P08.3 | APROVADO | Dois Supreme, seis especiais, reforços finitos, seleção IV e HUD; aceite explícito |
 | P08.4 | APROVADO | Softlock corrigido e retestado; fila temporária, crédito único e materialização posterior; aceite explícito |
-| P09 | EM ANDAMENTO | P09.1 validada tecnicamente conforme resumo; quatro decisões de migração pendentes |
-| P09.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 89 IDs; 16 simulações, sete projeções válidas e nove bloqueios esperados; mapa local e decisões pendentes |
+| P09 | EM ANDAMENTO | P09.1 validada tecnicamente; quatro decisões aprovadas e consolidadas; aguarda aceite definitivo |
+| P09.1 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 89 IDs; 11 projeções válidas e cinco rejeições preservadas nas 16 simulações conforme resumos; mapa local consolidado |
 | P09.2 | PLANEJADO | Mastery Tree global e composição de atributos |
 | P09.3 | PLANEJADO | Hero Soul Mastery, 56 legadas + 14 novas |
 | P09.4 | PLANEJADO | Interface/topologia e migração integrada em cópias, sem ativação real |
@@ -415,3 +415,8 @@ Registro baseado exclusivamente no resumo do Codex fornecido pelo desenvolvedor:
 4. Reservas antigas pagas e resolvidas conservam classe/tier/raridade, ordem, revelação e loadout aplicável. Reservas antigas pagas ainda não sorteadas conservam direito ao sorteio legado, com pool, modificadores de chance adquiridos e RNG/ordem compatíveis com o estado original; resolver uma única vez na preparação, sem cobrança, reroll ou revelar antes da preparação. Capturar os dados necessários antes de remover os modificadores incompatíveis; nenhuma influência sobre contratos novos. Se estado legado insuficiente para reproduzir sorteio/direito, bloquear candidato e reportar em vez de inventar resultado. Compensação pela remoção de chance e preservação do direito já pago não equivalem a duplicar compra nova.
 
 Parecer favorável à validação técnica relatada, não ao aceite do mapa completo sem decisões e acesso ao artefato. P09.1 aguarda decisão explícita; P09.2 não autorizada. Recomenda-se solicitar o JSON local para revisão focal dos conflitos e mapeamento, sem nova auditoria. Sem migração real, alteração de atributos, restituição efetiva ou ativação de nova árvore. 9/15 etapas principais aprovadas.
+
+
+### P09.1 — Consolidação e reteste das decisões (13/12/2026)
+
+O desenvolvedor aprovou expressamente as quatro decisões de migração propostas no registro anterior. Conforme resumo do Codex, o mapa local docs/p09-1-mapa-migracao.json foi atualizado exclusivamente para incorporar a conversão de PM→Ashes 1:1, compatibilidade de HP/ATK de torre preservando benefício real da etapa II, compensação fixa de 10/20 Ashes por ID adquirido com recibo idempotente e direitos de reservas pagas (RNG, ordem e bônus de chance; tier fixo apenas em novos Soul Contracts). Dos nove casos antes bloqueados, quatro passaram e cinco continuam rejeitados: variante oculta sem evidência suficiente, versão incompatível, ID desconhecido, aquisição duplicada ou saldo incompatível com compras. Somados às sete projeções já válidas, são 11 projeções válidas e cinco bloqueios preservados entre 16 casos, não uma nova execução da suíte completa. Parecer favorável ao aceite técnico do mapa com base no resumo, mantendo rejeição segura de entradas inválidas ou insuficientemente comprovadas; não forçar conversão, inferir variante, descartar IDs, deduplicar compras ou corrigir saldos por conveniência. O JSON local não foi inspecionado externamente; critérios precisos dos cinco casos e mapeamento por ID não verificados independentemente. Nenhuma migração real autorizada. P09.1 aguarda aceite explícito do desenvolvedor; P09.2 não autorizada. 9/15 etapas principais aprovadas.
