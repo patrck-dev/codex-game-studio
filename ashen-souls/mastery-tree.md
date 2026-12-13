@@ -167,3 +167,8 @@ P09.4 e P09 aprovadas expressamente pelo desenvolvedor conforme resumos de valid
 ### P11.3 — Autorização dos slots de relíquias (13/12/2026)
 
 P11.2 aceita tecnicamente, P11.3 autorizada no playtest isolado para habilitar as três compras reservadas existentes (§7), em cadeia 250/600/1.100 Ashes, capacidade inicial 1 e máxima 4, total global 42 compras/9.905 Ashes após validação. Preservar IDs, custos, topologia P09.4, compras anteriores, atomicidade e geometria sem cruzamentos/travessias. Nenhum efeito sobre chance de descoberta; não conceder relíquias automaticamente. A autorização não comprova implementação e não permite migração real.
+
+
+### P11.3 — Validação dos slots (13/12/2026)
+
+Conforme resumo do Codex, as três compras reservadas de capacidade de relíquias foram habilitadas em cadeia no perfil isolado, completando 42 melhorias globais e custo agregado de 9.905 Ashes. Compra confirmada, rollback, recarga e efeito na jornada seguinte relatados como validados. A geometria integral aprovada na P09.4 permanece requisito; o resumo P11.3 não apresenta nova medição nem confirmação explícita de invariância. Aguarda aceite explícito P11.3/P11. Sem migração real.
