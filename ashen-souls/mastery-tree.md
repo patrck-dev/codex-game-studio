@@ -137,3 +137,8 @@ Validar 42 compras e 9.905 Ashes; cada efeito real no jogo e Hero Lab, saldo/est
 
 ## Referência de produção visual
 [Permanent Progression — Visual Assets 1.0](permanent-progression-visual-assets.md): inventário dos assets recebidos e orientações de reutilização. Produção gráfica concluída; integração pendente. Não altera as regras deste documento.
+
+
+### 10.1. Decisões de migração aprovadas — P09.1 (13/12/2026)
+
+O desenvolvedor aprovou a conversão do saldo PM para Ashes em proporção 1:1, a preservação dos benefícios superiores adquiridos de HP/ATK da torre por compatibilidade sem duplicação (novas etapas continuam efetivas), a compensação fixa de 10/20 Ashes por ID de chance adquirido conforme preços históricos confirmados (máximo 90, recibo idempotente; não equivale a reembolso comprovado individualmente) e a preservação dos direitos das reservas antigas pagas, incluindo RNG, ordem e bônus de chance, com tier fixo exclusivamente para novos Soul Contracts. Conforme resumo do Codex, as quatro decisões foram consolidadas no mapa local docs/p09-1-mapa-migracao.json e quatro dos nove casos antes bloqueados passaram em memória. Rejeições por evidência insuficiente de variante, versão incompatível, ID desconhecido, aquisição duplicada e saldo incompatível continuam bloqueadas, sem migração forçada ou reset. Aceite definitivo da P09.1 pendente; valores exatos de compatibilidade e mapeamento por ID dependem do artefato técnico local. Nenhuma autorização para migração real, compras novas ou alteração de runtime.
