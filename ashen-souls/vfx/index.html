@@ -58,7 +58,7 @@ function estimateAxis(proj,original){
  for(let n=1;n<=Math.min(40,Math.floor(original/8));n++){
   if(original%n!==0)continue;
   const step=len/n;if(step<4)continue;
-  const bins=32,phase=new Float64Array(bins),counts=new Float64Array(bins);let boundary=0,low=0,nonempty=0;
+  const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Float64Array(bins);let boundary=0,low=0,nonempty=0;
   for(let i=0;i<len;i++){const p=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[p]+=proj[i];counts[p]++}
   for(let p=0;p<bins;p++)phase[p]/=counts[p]||1;
   const peak=Math.max(...phase),avg=phase.reduce((a,b)=>a+b,0)/bins;
@@ -70,7 +70,7 @@ function estimateAxis(proj,original){
   for(let j=0;j<n;j++){let mass=0;for(let i=Math.floor(j*step);i<Math.floor((j+1)*step);i++)mass+=proj[i];if(mass>mean*step*.025)nonempty++}
   // Favor repeated phases with clear boundaries; do not reward empty subdivisions.
   const edge=n>1?boundary/(n-1):1,clear=n>1?low/(n-1):0;
-  const phases=peak>0?(phase[0]+phase[1]+phase[bins-1]+phase[bins-2])/(4*peak):1;
+  const phases=peak>0?(phase[0]+phase[bins-1])/(2*peak):1;
   const coherence=varAll?phaseVar/varAll:0;
   let score=1.5*coherence+.75*(den?corr/den:0)+.65*clear-.9*edge-.5*phases-.9*(1-nonempty/n)+.08*Math.log(n);
   if(n===1)score-=1.6;if(original/n%4===0)score+=.12;
@@ -105,7 +105,7 @@ async function queue(f){
  if(pending.has(f))return;const item=cards.get(f);if(!item||item.img)return;
  pending.add(f);
  try{const img=await loadImage(f);if(!active.has(f)||cards.get(f)!==item)return;
-  const m=getMeta(f,img);item.img=img;item.m=m;item.placeholder.hidden=true;item.canvas.hidden=false;item.status.textContent=m.frames+" frames · "+(img.naturalWidth/m.cols)+" × "+(img.naturalHeight/m.rows);
+  const m=getMeta(f,img);item.img=img;item.m=m;item.last=-1;item.placeholder.hidden=true;item.canvas.hidden=false;item.status.textContent=m.frames+" frames · "+(img.naturalWidth/m.cols)+" × "+(img.naturalHeight/m.rows);
   draw(item.canvas,img,m,Math.min(m.frames-1,Math.floor(m.frames/3)));
  }catch{if(cards.get(f)===item){item.placeholder.hidden=false;item.placeholder.textContent="PNG indisponível"}}
  finally{pending.delete(f);if(active.has(f)&&cards.get(f)!==item)queue(f)}
@@ -122,7 +122,7 @@ function syncGrid(){if(!current)return;const {m,img}=current;$("cols").value=m.c
 }
 function renderFrame(){
  if(!current)return;const {m,img}=current;draw(preview,img,m,frame,$("scale").value);$("scrub").value=frame+1;$("frame-readout").textContent=(frame+1)+" / "+m.frames;
- const o=$("overlay"),ctx=o.getContext("2d");o.width=img.naturalWidth;o.height=img.naturalHeight;const w=o.width/m.cols,h=o.height/m.rows;ctx.strokeStyle="#c9aa7266";ctx.lineWidth=Math.max(1,o.width/800);
+ const o=$("overlay"),ctx=o.getContext("2d"),factor=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),ow=Math.max(1,Math.round(img.naturalWidth*factor)),oh=Math.max(1,Math.round(img.naturalHeight*factor));if(o.width!==ow||o.height!==oh){o.width=ow;o.height=oh}ctx.clearRect(0,0,ow,oh);const w=o.width/m.cols,h=o.height/m.rows;ctx.strokeStyle="#c9aa7266";ctx.lineWidth=Math.max(1,o.width/800);
  for(let x=1;x<m.cols;x++){ctx.beginPath();ctx.moveTo(x*w,0);ctx.lineTo(x*w,o.height);ctx.stroke()}for(let y=1;y<m.rows;y++){ctx.beginPath();ctx.moveTo(0,y*h);ctx.lineTo(o.width,y*h);ctx.stroke()}
  ctx.strokeStyle="#fff0a0";ctx.lineWidth=Math.max(2,o.width/350);ctx.strokeRect((frame%m.cols)*w+ctx.lineWidth/2,Math.floor(frame/m.cols)*h+ctx.lineWidth/2,w-ctx.lineWidth,h-ctx.lineWidth);
 }
