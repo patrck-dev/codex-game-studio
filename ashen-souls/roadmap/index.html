@@ -110,21 +110,22 @@ const roadmap = {
         {
           "id": "P03",
           "title": "Estrutura da jornada e Enemy Director",
-          "state": "active",
+          "state": "validated",
           "desc": "Cinco profundidades, hordas contínuas de 4 min, estados, relógios, densidade e transições. Primeiro vertical slice na Depth I com chefe provisório.",
           "sub": [
             {
               "id": "P03.1",
               "title": "Estrutura da jornada e vertical slice da Depth I",
               "state": "approved",
-              "note": "Aceite do desenvolvedor após acesso ao playtest isolado e confirmação visual do HUD/pausa. Testes de jornada aprovados; investigação do Mage permanece pendente.",
+              "note": "Aprovada pelo desenvolvedor. Teste letal do Mage corrigido na fixture na P03.2, sem alterar IA.",
               "report": "p03-1-estrutura-jornada-director-inicial.md"
             },
             {
               "id": "P03.2",
               "title": "Catálogo fixo, pools por profundidade e calibração do Director",
-              "state": "active",
-              "note": "Autorizada: 30 fichas fixas, pools das cinco Depths, ranged de alvo único, Director e calibração inicial; investigar falha do Mage."
+              "state": "validated",
+              "note": "30/30 fichas e cinco profundidades validadas no diagnóstico. Mage corrigido; B04 seed 21 ainda falha (derrota aos 92,43 s, resultado preexistente). Playtest e aceite pendentes; calibração e integração à Run convencional não concluídas.",
+              "report": "p03-2-catalogo-enemy-director.md"
             }
           ]
         },
