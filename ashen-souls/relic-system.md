@@ -108,3 +108,8 @@ Gate: catálogo 20 IDs, primeira garantida, 40% via RNG controlado, duas falhas 
 ### Gates posteriores
 
 P11.2 implementará 20 efeitos pelo resolver compartilhado P02/P09, preservando compatibilidade legada e composição aditiva de novas fontes elegíveis; testar Phoenix interceptação fatal única, Sanctuary Stone sem ressuscitar torre, limites, condições, efeitos de carta/XP/Soul Bar/pesos e herança de invocações. Resolver diferenças materiais do catálogo/escopo antes de mudar matemática. P11.3 conectará baú Greater, descoberta/resultado/terminal, UI Relics e três compras de slots reais em cadeia 250/600/1.100 Ashes, somente com efeitos aprovados. Validar todas as interações integradas e UI EN/PT-BR, sem duplicar testes anteriores. Não antecipar Bestiary, UI geral, Demon Lord ou migração real.
+
+
+## 10. P11.1 — Validação técnica da fundação (13/12/2026)
+
+Conforme resumo do Codex, catálogo com 20 relíquias e metadados EN/PT-BR, coleção sem duplicatas, equipamento apenas de itens descobertos, snapshot imutável e capacidade 1–4 exercitada em fixtures. Elegibilidade Greater, primeira descoberta garantida, chance base 40%, garantia após duas falhas, confirmação única, consolidação terminal, rollback, recarga, backup, abandono, crash e isolamento Hero Lab relatados como validados. Teste local: tests/relic_foundation.gd, ASHEN_FIXTURE_ROOT em raiz descartável. Parecer favorável ao aceite da fundação no ambiente isolado, sem inspeção independente do arquivo/runtime. Efeitos, descobertas em jornada e compras dos slots adicionais ainda não habilitados. Aguarda aceite explícito da P11.1; P11.2/P11.3 não autorizadas. Manter política terminal e reutilizar evidências existentes; nenhuma migração real.
