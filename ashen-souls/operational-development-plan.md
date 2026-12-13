@@ -98,7 +98,7 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 
 ## 8. Registro operacional — aceites e política de persistência
 
-**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01 como um todo ainda não aprovada. P01.3 posteriormente aprovada pelo desenvolvedor no escopo de perfis descartáveis; P01.4 (localização e validação integrada) autorizada como próxima entrega.
+**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01.3 posteriormente aprovada no escopo de perfis descartáveis. P01.4 e P01 integralmente aprovadas pelo desenvolvedor; P02.1 autorizada como próxima entrega.
 
 | Etapa | Estado | Evidência |
 |---|---|---|
@@ -106,8 +106,12 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P01.1 | APROVADO | [Catálogo e contexto](relatorios/p01-1-catalogo-especies-contexto-sessao.md); playtest sem erros relatados |
 | P01.2 | APROVADO | [Baixa lógica e deltas](relatorios/p01-2-evento-baixa-logica-deltas.md); playtest sem anormalidades relatadas |
 | P01.3 | APROVADO | [Persistência transacional](relatorios/p01-3-persistencia-transacional-migracao-teste.md); validação em fixtures descartáveis e aceite do desenvolvedor; v4 não habilitado em produção |
-| P01.4 | PLANEJADO — AUTORIZADO | Localização inicial e validação integrada; próxima entrega |
-| P02–P14 | PLANEJADO | Dependências e gates deste plano |
+| P01.4 | APROVADO | [Localização e validação integrada](relatorios/p01-4-localizacao-validacao-integrada.md); aceite do desenvolvedor |
+| P01 | APROVADO | Fundação integrada; v4 continua exclusivamente experimental |
+| P02.1 | PLANEJADO — AUTORIZADO | Auditoria de atributos e baseline de equivalência |
+| P02.2 | PLANEJADO | Resolver centralizado |
+| P02.3 | PLANEJADO | Integração e validação de combate e maestrias |
+| P03–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -126,3 +130,9 @@ Estas decisões substituem as menções anteriores a política de abandono/crash
 ### Aceite P01.3 e condições remanescentes
 
 P01.3 aprovada no escopo experimental: snapshot terminal v4, recibo por ciclo e nonce de tentativa, retry e recuperação, migração sintética v2/v3. O fluxo de produção continua v3. A aprovação não autoriza migração ou ativação em perfis reais. Fixture ampliada de 4.087 bytes (limite de 64 KiB); não representa limite máximo futuro. Antes de ativar em produção, revisar proteção contra múltiplos escritores, interrupção durante escrita e recuperação por backup anterior (possível perda do último commit), medir latência e autorizar o mapa de migração. Falhas físicas de armazenamento não foram testadas. P01.4 deve preservar o isolamento do v4, validar regressões integradas e estabelecer localização en/pt-BR com fallback en; tradução integral fica para P13. Meta de desempenho E11 permanece não comprovada.
+
+### Aceite P01.4 / P01 e sequência P02
+
+Fundação aprovada pelo desenvolvedor. Localização inicial en/pt-BR, fallback en, seleção persistida nas configurações e 67 mensagens por catálogo, com inspeção visual limitada às telas relatadas em 1280 × 720. A aprovação não significa tradução integral, ativação do v4 em produção ou validação quantitativa de desempenho. Novos textos visíveis devem seguir as convenções en/pt-BR estabelecidas na P01.4. Permanecem pendentes a medição de desempenho, a revisão de instruções obsoletas em AGENTS.md e os gates de persistência anteriores.
+
+P02 será dividida em P02.1 (auditoria somente leitura do runtime e baseline reproduzível com fixtures de teste), P02.2 (implementação do resolver compartilhado com equivalência legada e regras de composição validadas), P02.3 (integração dos consumidores, regressões de run/Hero Lab e 56 maestrias). Autoriza-se apenas P02.1, sem alteração de fórmulas, atributos, efeitos, economia ou dados de produção. Registrar divergências entre legado e especificações como decisões pendentes; não alterar silenciosamente balanceamento nem ativar funcionalidades futuras. Cada subtarefa exige relatório e aceite próprio.
