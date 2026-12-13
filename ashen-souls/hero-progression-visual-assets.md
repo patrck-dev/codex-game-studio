@@ -36,3 +36,6 @@ Nomes propostos para arquivamento final: fx-level-up, fx-max-level-aura, fx-soul
 - [ ] Validação de pivô, timing, loop, gatilhos e desempenho em runtime autorizado.
 
 Próxima frente artística: cursores personalizados, conforme roadmap Categoria 06. Os demais indicadores de combate e sombra universal permanecem pendentes. Não iniciar implementação automaticamente.
+
+
+**Atualização da Categoria 06:** [Combat Indicators — Visual Assets 1.0](combat-indicators-visual-assets.md) consolida cursores, sombras, seleção e indicadores nativos; produção gráfica recebida, integração pendente. A lista de frentes pendentes acima corresponde ao registro original da Categoria 06.1.
