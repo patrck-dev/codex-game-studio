@@ -127,3 +127,8 @@ Integrar sprites oficiais dos quatro eventos efetivamente disponíveis no projet
 ## 13. P10.2 — Validação funcional integrada (13/12/2026)
 
 Conforme resumo do Codex, quatro eventos compartilham o World Event Director, com 51 cartas funcionais no playtest isolado. Goblin: interceptação mediante reposicionamento e IA ativa, duas paradas, fuga, expiração e recompensa única validadas. Portal: cinco profundidades, cap e grupo incompleto sem bônus validados. Recuperação de ofertas inválidas, isolamento Hero Lab e regressões da P10.1 passaram. Quatro ícones oficiais integram HUD/cartas; folhas de animação dos quatro eventos indisponíveis, marcadores de arena provisórios verificados em PT-BR e EN. Playtest: tools/playtest_p04.gd -- --locale=pt_BR, perfil descartável, Hero Lab → Cartas. Parecer favorável ao aceite funcional da P10.2 e da P10, não à conclusão visual, mediante aceite explícito. A integração dos sprites depende do fornecimento dos PNG oficiais e validação visual posterior; não alterar mecânicas para compensar ausência de assets. Métricas quantitativas de desempenho e balanceamento de jornadas naturais não apresentadas neste resumo. P11 não autorizada; migração real bloqueada.
+
+
+## 14. P10 — Aceite funcional integral (13/12/2026)
+
+P10.2 e P10 aprovadas funcionalmente pelo desenvolvedor no playtest isolado: quatro eventos, 51 cartas e quatro ícones oficiais integrados. Quatro folhas de animação continuam pendentes de disponibilização, integração e validação em arena; aceite visual não concedido. Pendência exclusivamente visual não bloqueia P11 e não autoriza alteração das mecânicas. Desempenho quantitativo e balanceamento natural permanecem pendentes da validação apropriada. Migração real bloqueada.
