@@ -98,15 +98,15 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 
 ## 8. Registro operacional — aceites e política de persistência
 
-**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01 como um todo ainda não aprovada; P01.3 é a próxima entrega, seguida de P01.4 (localização e validação integrada).
+**12/12/2026 — Aprovação explícita do desenvolvedor.** P00, P01.1 e P01.2 aprovadas após leitura dos relatórios e, para P01.1/P01.2, playtests manuais sem anormalidades relatadas. P01 como um todo ainda não aprovada. P01.3 posteriormente aprovada pelo desenvolvedor no escopo de perfis descartáveis; P01.4 (localização e validação integrada) autorizada como próxima entrega.
 
 | Etapa | Estado | Evidência |
 |---|---|---|
 | P00 | APROVADO | [Auditoria](relatorios/p00-auditoria-tecnica.md); aceite explícito |
 | P01.1 | APROVADO | [Catálogo e contexto](relatorios/p01-1-catalogo-especies-contexto-sessao.md); playtest sem erros relatados |
 | P01.2 | APROVADO | [Baixa lógica e deltas](relatorios/p01-2-evento-baixa-logica-deltas.md); playtest sem anormalidades relatadas |
-| P01.3 | PLANEJADO | Persistência e migração em perfil de teste |
-| P01.4 | PLANEJADO | Localização inicial e validação integrada |
+| P01.3 | APROVADO | [Persistência transacional](relatorios/p01-3-persistencia-transacional-migracao-teste.md); validação em fixtures descartáveis e aceite do desenvolvedor; v4 não habilitado em produção |
+| P01.4 | PLANEJADO — AUTORIZADO | Localização inicial e validação integrada; próxima entrega |
 | P02–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
@@ -122,3 +122,7 @@ A referência quebrada em enemy.tscn foi corrigida conforme confirmação do des
 - P01.3 implementa e valida o contrato somente em perfis descartáveis/fixtures; ativação no perfil real, migração econômica, conversão para Ashes e restituições continuam dependentes de autorização própria e mapa auditado. Não conceder passivas do Bestiário antes da etapa autorizada.
 
 Estas decisões substituem as menções anteriores a política de abandono/crash ainda pendente nos documentos de design; não alteram os demais requisitos, a sequência P00–P14 ou os gates de migração.
+
+### Aceite P01.3 e condições remanescentes
+
+P01.3 aprovada no escopo experimental: snapshot terminal v4, recibo por ciclo e nonce de tentativa, retry e recuperação, migração sintética v2/v3. O fluxo de produção continua v3. A aprovação não autoriza migração ou ativação em perfis reais. Fixture ampliada de 4.087 bytes (limite de 64 KiB); não representa limite máximo futuro. Antes de ativar em produção, revisar proteção contra múltiplos escritores, interrupção durante escrita e recuperação por backup anterior (possível perda do último commit), medir latência e autorizar o mapa de migração. Falhas físicas de armazenamento não foram testadas. P01.4 deve preservar o isolamento do v4, validar regressões integradas e estabelecer localização en/pt-BR com fallback en; tradução integral fica para P13. Meta de desempenho E11 permanece não comprovada.
