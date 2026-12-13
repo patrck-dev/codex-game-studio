@@ -131,10 +131,14 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P09.2 | APROVADO | 39 globais funcionais, 56 efeitos legados, 3 slots reservados; compatibilidade matemática aprovada |
 | P09.3 | APROVADO | 70 melhorias, 553 Hero Souls, 14 novos efeitos e 56 equivalentes; aceite explícito |
 | P09.4 | APROVADO | 25 conexões, zero cruzamentos/travessias, UI e migração em cópias; aceite explícito |
-| P10 | TESTADO FUNCIONALMENTE — AGUARDA ACEITE | Quatro eventos e 51 cartas; quatro ícones integrados, quatro folhas de animação pendentes |
+| P10 | APROVADO FUNCIONALMENTE | Quatro eventos e 51 cartas, quatro ícones; folhas de animação pendentes |
 | P10.1 | APROVADO FUNCIONALMENTE | Director, altar, baú, 49 cartas; arte provisória transferida P10.2 |
-| P10.2 | TESTADO FUNCIONALMENTE — AGUARDA ACEITE | Goblin, portal, integração e regressões validadas conforme resumo; 51 cartas, arte de arena provisória |
-| P11–P14 | PLANEJADO | Dependências e gates deste plano |
+| P10.2 | APROVADO FUNCIONALMENTE | Goblin, portal, integração e regressões; aceite explícito, arte provisória |
+| P11 | EM ANDAMENTO | P11.1 autorizada; P11.2/P11.3 planejadas |
+| P11.1 | PLANEJADO — AUTORIZADO | Catálogo, coleção, loadout, pity e persistência isolada; sem recompensas/slots ativos |
+| P11.2 | PLANEJADO | 20 efeitos reais, resolver e sinergias |
+| P11.3 | PLANEJADO | Baú Greater, slots e interface integrada |
+| P12–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -511,3 +515,10 @@ P10.1 aprovada funcionalmente pelo desenvolvedor conforme resumo (49 cartas, Dir
 ### P10.2 — Validação funcional integrada (13/12/2026)
 
 Conforme resumo de entrega do Codex fornecido pelo desenvolvedor, os quatro World Events compartilham o Director e o catálogo de 51 cartas está funcional no playtest isolado. Goblin: interceptação por reposicionamento e IA ativa, duas paradas, fuga, expiração e recompensa única validadas. Portal: cinco profundidades, tentativas bloqueadas pelo cap e grupos incompletos sem bônus validados. Recuperação de ofertas inválidas, isolamento do Hero Lab e regressões da P10.1 aprovadas conforme resumo. Quatro ícones oficiais integrados no HUD e cartas; quatro folhas de animação ainda indisponíveis no runtime, objetivos com marcadores provisórios verificados em PT-BR/EN. Playtest: tools/playtest_p04.gd -- --locale=pt_BR, perfil descartável, Hero Lab → Cartas. Parecer favorável ao aceite funcional da P10.2 e P10, mantendo pendência explícita de fornecimento e integração visual das quatro folhas, escala/pivot/estados/loop e validação em arena. Não repetir testes aprovados. Resumo não fornece medições de desempenho, frequência/distribuição em jornadas naturais, economia por minuto ou cobertura detalhada de todos os casos de elegibilidade/terminal; reutilizar evidências existentes e reservar balanceamento/benchmark amplo à etapa apropriada. Nenhum resultado de 500 comuns/60 FPS inferido. Aceite funcional da P10.2/P10 depende de decisão explícita do desenvolvedor; P11 não autorizada. Migração real permanece bloqueada. 10/15 etapas principais aprovadas; 11/15 após aceite funcional integral da P10.
+
+
+### Aceite funcional P10 e autorização P11.1 — 13/12/2026
+
+P10.2 e P10 integralmente aprovadas funcionalmente pelo desenvolvedor: quatro eventos e 51 cartas, quatro ícones integrados; quatro folhas de animação pendentes de disponibilização/integração exclusivamente visual, não bloqueiam P11. Desempenho quantitativo e balanceamento natural não comprovados por este aceite. Migração real permanece bloqueada.
+
+P11 dividida em P11.1 fundação de catálogo/coleção/loadout/sorteio/persistência isolada; P11.2 20 efeitos reais e composição; P11.3 descoberta Greater, slots e UI integrada. Somente P11.1 autorizada ao enviar o prompt, conforme [Relic System §§1–3,9](relic-system.md). Proposta de política compatível com P01: resultado fixo por baú, confirmação única no ledger pendente de coleção/pity, consolidação atômica terminal inclusive derrota normal, abandono/crash pré-terminal descarta deltas e preserva perfil anterior; não salvar progresso parcial durante combate nem rerrolar por retry. Aceite ao enviar prompt resolve ambiguidade do §2. Reutilizar persistência experimental P01/P09, sem writer/migração de produção. Catálogo 20, equipar descobertas únicas antes da preparação, snapshot imutável, 1–4 slots apenas exercitados por fixtures, primeira descoberta garantida/40%/garantia após 2 falhas, sem duplicatas ou recompensa substituta, Lab isolado. Nenhum efeito, descoberta em baú ativo ou compra de slot liberada nesta subetapa. Gates seguintes: efeitos P11.2, só depois baús/slots/UI P11.3. Testar via RNG controlado/fixtures e writer isolado, cenários de recarga/falha/terminal/abandono e invariantes de loadout. Testes focados até 30 s por execução quando aplicável, sem auditoria ampla, builds, export ou benchmark. Resumo até 150 palavras sem relatório formal/publicação; Astra Médio Standard P11.1/P11.2, Sol Médio P11.3 com escalada apenas por risco material. P11.2 não autorizada até aceite. 11/15 etapas principais aprovadas.
