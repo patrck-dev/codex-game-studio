@@ -147,3 +147,7 @@ M = alcance melee de referência, conforme contrato legado. Valores e coeficient
 
 ## Integração e validação
 Usar resolver de [Mastery Tree 3.0](mastery-tree.md), sem repetir bônus globais no efeito individual. CDR apenas skill, respeitar cap individual legado e teto combinado. Nature's Grasp mantém impacto inicial e acrescenta um tick ao perfil E10, sem root. Perfect Formula amplia cap de pulso de Corrosive Flask de 8 para 10 se confirmado no catálogo/runtime E11; não alterar impacto inicial nem basic. Restless Dead modifica intervalo de ataques da invocação, não quantidade, vida útil ou cooldown de Necromancer. Fire Lord aplica multiplicador específico uma vez, sem reintroduzir queimadura. Verificar as 56 melhorias existentes com seus testes focais legados; validar cada uma das 14 novas isoladamente, cadeia, moeda, despertar, saves, duplicatas e Hero Lab sem progresso. UI mostra progresso 0/5, próxima etapa, custo/efeito, estados adquirida/disponível/bloqueada e confirmação explícita. Nenhuma raridade individual. Não confundir Tier de classe (T1/T2/T3) com etapa de melhoria (I–V).
+
+
+## Referência de produção visual
+[Permanent Progression — Visual Assets 1.0](permanent-progression-visual-assets.md): inventário dos assets recebidos e orientações de reutilização. Produção gráfica concluída; integração pendente. Não altera as regras deste documento.

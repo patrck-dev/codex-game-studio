@@ -55,3 +55,7 @@ Acesso Bestiary no Santuário, visual neutro, branco/cinza, laranja nas ações 
 
 ## 6. Aceite
 Testes focados: mesma morte contabilizada uma vez com todas as fontes e AoE, tipos corretos, despawn não conta, comuns de eventos contam, chefe conta separadamente, 4.999→5.000 e múltiplas mortes no mesmo tick, vitória/derrota, commit repetido, recarga e migração, contador após maestria, aplicação aditiva somente na run seguinte, caps, ausência de recompensa de chefes e isolamento do Hero Lab (pode simular unlocks sem salvar). Perfil sem dados antigos inicializa corretamente. Teste de desempenho comparável com contagem ligada/desligada no combate completo E11; objetivo de 500 comuns simultâneos a 60 FPS ainda não medido, registrar hardware, cena, entidades e frame time. Sem alegar custo zero ou FPS garantido. Requisitos e recompensas configuráveis; calibrar por taxa real de eliminação/espécie. Não exigir grind de 150.000 para validar: usar perfil de teste isolado com limiares próximos.
+
+
+## Referência de produção visual
+[Permanent Progression — Visual Assets 1.0](permanent-progression-visual-assets.md): inventário dos assets recebidos e orientações de reutilização. Produção gráfica concluída; integração pendente. Não altera as regras deste documento.
