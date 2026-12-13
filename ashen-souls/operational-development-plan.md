@@ -126,12 +126,15 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P08.2 | APROVADO | Três Greater, seis especiais, reforços finitos, seleção III e HUD; aceite explícito |
 | P08.3 | APROVADO | Dois Supreme, seis especiais, reforços finitos, seleção IV e HUD; aceite explícito |
 | P08.4 | APROVADO | Softlock corrigido e retestado; fila temporária, crédito único e materialização posterior; aceite explícito |
-| P09 | TESTADO TECNICAMENTE — AGUARDA ACEITE | Metaprogressão, UI e ensaio de migração isolado validados conforme resumos; produção bloqueada |
+| P09 | APROVADO | Metaprogressão, UI e ensaio de migração isolado; aceite explícito, produção bloqueada |
 | P09.1 | APROVADO | 89 IDs, quatro decisões consolidadas, 11 projeções válidas/5 rejeições esperadas; aceite explícito |
 | P09.2 | APROVADO | 39 globais funcionais, 56 efeitos legados, 3 slots reservados; compatibilidade matemática aprovada |
 | P09.3 | APROVADO | 70 melhorias, 553 Hero Souls, 14 novos efeitos e 56 equivalentes; aceite explícito |
-| P09.4 | TESTADO TECNICAMENTE — AGUARDA ACEITE | 25 conexões, zero cruzamentos/travessias, UI EN/PT-BR e migração em cópias descartáveis |
-| P10–P14 | PLANEJADO | Dependências e gates deste plano |
+| P09.4 | APROVADO | 25 conexões, zero cruzamentos/travessias, UI e migração em cópias; aceite explícito |
+| P10 | EM ANDAMENTO | P10.1 autorizada; P10.2 planejada |
+| P10.1 | PLANEJADO — AUTORIZADO | World Event Director, altar, baú e duas cartas; 49/51 |
+| P10.2 | PLANEJADO | Goblin, portal, duas cartas e integração final; 51/51 |
+| P11–P14 | PLANEJADO | Dependências e gates deste plano |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -486,3 +489,10 @@ Heroes: lista das 14 classes por T1/T2/T3, filtros e busca localizada, scroll; s
 ### P09.4 — Validação técnica integrada (13/12/2026)
 
 Conforme resumo de entrega do Codex fornecido pelo desenvolvedor, Mastery Tree implementada no playtest isolado com seis regiões, 42 compras agrupadas em cadeias, três slots reservados P11; validação geométrica integral de 25 conexões encontrou zero cruzamentos e zero travessias de nós. Galeria Heroes com 14 classes, busca, filtros, sprites oficiais, atributos base e efetivos, cinco etapas de maestria. Navegação e confirmação de compras validadas em PT-BR e EN, 1280×720 e 1600×900. Migração em cópias descartáveis preservou origem, direitos, reservas e RNG; compensação única, falha de gravação, recuperação por backup, recarga, idempotência e cinco rejeições previstas passaram conforme resumo. Playtest: tools/playtest_p04.gd -- --stock-fixture --locale=pt_BR, perfil descartável. Ensaio: tests/metaprogression.gd. Parecer favorável ao aceite da P09.4 e da P09 integral no escopo isolado, sem repetir testes aprovados. Resultados não equivalem a inspeção independente do runtime, validação visual manual de fidelidade ao protótipo, comprovação de integração de todos os assets ou migração de produção. Aceite explícito da P09.4/P09 pendente; migração real permanece bloqueada até autorização posterior separada. P10 não autorizada. 9/15 etapas principais aprovadas; 10/15 após aceite da P09. 
+
+
+### Aceite P09 e autorização P10.1 — 13/12/2026
+
+P09.4 e P09 integralmente aprovadas expressamente pelo desenvolvedor no playtest isolado (10/15 etapas principais aprovadas). 42 globais lógicas (39 funcionais, três slots reservados P11), 70 individuais, interface e 25 conexões sem cruzamentos/travessias, migração em cópias e recuperação conforme resumos. Nenhuma autorização de migração real, ativação de produção ou restituição efetiva; manter diagnóstico e caminho legado isolados.
+
+P10 subdividida em duas entregas para reutilizar controlador e reduzir risco de integração: P10.1 World Event Director, Cursed Altar, Forgotten Treasure, duas cartas após validação (49/51); P10.2 Treasure Goblin, Abyssal Portal, duas cartas restantes (51/51) e integração final. Somente P10.1 autorizada. Referências: [World Events §§1–7 e 10](world-events.md), [Roguelike Cards §§8–9](roguelike-cards.md), [Enemy Catalog](enemy-catalog.md), [World Events Visual Assets](world-events-visual-assets.md). Baseline proposto no §10 (aceite ao enviar prompt): altar t10/20/30 até nove comuns do pool predominante, aviso 1,5 s, posições válidas e descarte de vagas bloqueadas; baú com loot único e fila P08.4 para contrato sem espaço; elegibilidade compartilhada, pré-validação de posições e fallback excepcional sem perder escolha. Manter horda ativa, relógios congelados em pausa/cartas/mira, 1 evento ativo/1 tentativa natural por Depth/intervalo 30 s/bloqueio ≥180 s, recompensas únicas e sem relíquias. Não alterar 47 cartas já aprovadas, E11/E08.1, saves reais, matemática ou fluxo legado. P10.2 definirá parâmetros faltantes de goblin/portal antes de implementação. Testes focados de cada evento, natural/carta, spawn/objetivo/timeout, recompensa, fila/terminal e HUD; reutilizar fixtures, até 30 s por execução quando aplicável, sem auditoria ampla/build/export/benchmark. Resumo no chat até 150 palavras sem relatório formal ou publicação pelo Codex. Modelo recomendado Sol Médio Standard, escalar apenas conflito real. P10.2 não autorizada até aceite.
