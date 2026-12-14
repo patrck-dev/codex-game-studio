@@ -1,5 +1,7 @@
 # Ashen Souls — Roadmap da visão completa 1.1
 
+**Estado vigente — 14/12/2026: Plano Operacional P00–P14 encerrado em 100% (15/15 etapas aprovadas).** P14.5 e ativação local da nova versão aprovadas com ressalvas; F5 abre o novo Santuário EN com perfil separado. Ver [Plano Operacional](operational-development-plan.md) e [roadmap visual](roadmap/). O planejamento original abaixo é histórico; não reabre etapas concluídas. Soul Bar 10/+5 e meta de 300 comuns + 10 heróis a 60 FPS prevalecem sobre números anteriores. Refinamentos somente por solicitação específica. Produção, migração real, exportação e lançamento bloqueados.
+
 **12/12/2026 — Planejamento dos dez sistemas aprovado, não ordem de implementação imediata. A sequência executável recomendada P00–P14 está em [Plano Operacional 1.0](operational-development-plan.md), que detalha dependências, gates, auditoria inicial e prompt Codex; prevalece para ordem de execução.** O protótipo funciona e Lightweight Enemy E11 foi aprovado; esta revisão não autoriza reescrever combate ou marcar sistemas novos como entregues.
 
 | Fase | Escopo | Critério de saída |
@@ -17,3 +19,10 @@ Pendências prioritárias: calibração de Ashes (1 por inimigo, 10 por chefe re
 
 
 Bestiary 1.0 aprovado: [especificação](bestiary-system.md). Contadores desde fundação, passivas/UI após resolver/metaprogressão. Sem novos catálogos após esta etapa; Demon Lord, regras pendentes, assets e balanceamento ainda precisam de especificação/validação. Não avançar sem aceite de cada etapa do plano operacional.
+
+
+## Encerramento operacional — 14/12/2026
+
+Em 14/12/2026, o desenvolvedor aprovou expressamente P14.5 e a ativação local da nova versão como fluxo principal de desenvolvimento, com as ressalvas registradas. P00–P14 concluídas: 15/15 etapas principais aprovadas (100% do Plano Operacional); P14.1–P14.5 aprovadas. F5 no Godot inicia o novo Santuário em inglês, sem runner, argumentos ou configuração manual de ambiente, com perfil persistente separado `user://ashen-souls-journey/profile.json`, conforme entrega do Codex e playtest relatado. Saves legados permanecem intactos nos caminhos originais; manter o fluxo legado e procedimento de rollback documentado até autorização de remoção. Reutilizar Hero Lab e diagnósticos existentes, sem flags de teste em partidas normais. Não há nova autorização de alteração de runtime, persistência, balanceamento, migração ou produção neste encerramento.
+
+**Ressalvas e gates posteriores:** desempenho aprovado nas condições medidas (300 comuns + 10 heróis, 59,93 FPS médios por 60 s, i7-8700/RX 580, 1280×720 Compatibility debug), P95 17,975 ms e 15 picos acima de 33,3 ms registrados; cleanup do cenário 300+10 sem confirmação explícita no último JSON/relato, manter verificação focal pendente sem repetir benchmark. Jornada natural completa, validação de build exportada, ensaio de rollback local e migração/rollback com cópias e preservação de dados pós-ativação não comprovados neste encerramento. Preservar direitos, saldos, reservas pagas e recibos. Revisão multilíngue e quatro spritesheets definitivas de World Events seguem pendências externas ao aceite operacional. Ativação local não equivale a ativação de produção. Migração real, ativação de produção, build/exportação, lançamento e remoção definitiva de legado permanecem bloqueados até autorização específica. Não declarar prontidão comercial. Refinamentos futuros serão solicitados individualmente na nova versão principal, sem abrir etapas automaticamente. Estado baseado nos relatórios e aceite do desenvolvedor; não constitui inspeção independente do runtime.
