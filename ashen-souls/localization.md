@@ -43,3 +43,10 @@ Por determinação do desenvolvedor, priorizar exclusivamente EN no desenvolvime
 ## Localização multilíngue — pendência fora do roadmap (13/12/2026)
 
 O desenvolvedor esclareceu que a execução P13.3 já iniciada deve seguir sem interrupção. Preservar traduções adicionais eventualmente produzidas. A partir do próximo prompt, novos textos e validações de localização somente em EN; manter chaves, arquitetura, fallback, catálogos e seletor existentes. A conclusão dos demais idiomas fica como pendência final fora do roadmap P00–P14, para o desenvolvedor realizar em outro momento. Não criar etapa, prazo, obrigação pré-lançamento ou gate de tradução multilíngue no plano atual; a pendência não bloqueia o aceite P13/P14 nem 100% operacional. Esta decisão prevalece sobre a menção anterior a esforço pré-lançamento obrigatório. Nenhum aceite automático ou migração real autorizados.
+
+
+## P13.3 — Validação final: baseline de 724 chaves (13/12/2026)
+
+Conforme resumo do Codex, a execução corrente concluiu as 5.240 traduções pendentes, externalizou cinco textos e corrigiu nomes de maestrias em PT-BR. Os 12 idiomas da tabela têm 724/724 chaves (8.688 entradas). Auditoria relatada sem ausências, placeholders incompatíveis ou erros de pluralização; resolução Godot sem fallback inesperado e cobertura de glifos pelas fontes disponíveis. Heróis, cartas e baús inspecionados em 1280×720 nos 12 idiomas, sem clipping nas amostras. Validação técnica, sem revisão linguística nativa ou verificação independente. Playtest: `tools/playtest_p04.gd -- --stock-fixture`, `ASHEN_FIXTURE_ROOT` em pasta temporária vazia, selecionar idioma em Settings. Parecer favorável ao aceite P13.3; aguarda aprovação explícita.
+
+Preservar a baseline multilíngue concluída. Por decisão anterior do desenvolvedor, daqui em diante novos textos e validações de localização exclusivamente em EN, com chaves estáveis e fallback EN. Atualização futura dos demais catálogos e revisão nativa ficam fora do roadmap P00–P14; não repetir auditorias multilíngues nem bloquear 100% operacional. P13.4/P14 não autorizadas; migração real bloqueada.
