@@ -139,9 +139,9 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P11.2 | APROVADO TECNICAMENTE | 20/20 efeitos, 4/4 combinações e regressões; aceite explícito; visual manual pendente |
 | P11.3 | APROVADO FUNCIONALMENTE | Greater, terminal, equipamento, slots e UI; aceite explícito, ícones individuais pendentes |
 | P12 | APROVADO FUNCIONALMENTE | 39 entradas, 30 recompensas, seis famílias; selo oficial pendente; ensaio focal sem custo adicional consistente |
-| P13 | EM ANDAMENTO | P13.1 validada, aguarda aceite; P13.2–P13.4 planejadas |
-| P13.1 | VALIDADA — AGUARDA ACEITE | Design system, Santuário, loja e metaprogressão; assets oficiais pendentes |
-| P13.2 | PLANEJADO | Preparação, HUD, cartas, eventos, chefes, pausa e resultados |
+| P13 | EM ANDAMENTO | P13.1 aprovada; P13.2 autorizada; P13.3–P13.4 planejadas |
+| P13.1 | APROVADO | Design system, Santuário, loja e metaprogressão; aceite explícito, assets oficiais pendentes |
+| P13.2 | PLANEJADO — AUTORIZADO | Preparação, HUD, cartas/mira, eventos, chefes/baús, pausa, transição, resultados e feedback |
 | P13.3 | PLANEJADO | 12 idiomas e Settings |
 | P13.4 | PLANEJADO | Validação integrada e acabamento |
 | P14 | PLANEJADO | Demon Lord, balanceamento e desempenho |
@@ -587,3 +587,12 @@ Conforme resumo do Codex fornecido pelo desenvolvedor, Santuário/loja, Mastery 
 Pendências não bloqueantes: 20 ícones individuais de relíquias e selo oficial do Bestiary; mantidos ícones por especialidade e indicador textual. Uma execução de fixture antiga do Bestiary acionou medição embutida incidentalmente; não constitui evidência da meta de desempenho, nem justifica novo benchmark. O resumo não discrimina todas as regressões de operações existentes ou matriz completa de idiomas/resoluções; não presumir cobertura independente, nem repetir gates sem motivo material. Runtime e inspeção visual não verificados independentemente.
 
 Parecer favorável ao aceite da P13.1, com pendências visuais registradas. Estado: validada, aguardando aceite explícito do desenvolvedor. P13.2–P13.4 e P14 permanecem não autorizadas; migração real e ativação de produção bloqueadas. 13/15 etapas principais aprovadas (86,7%).
+
+
+### Aceite P13.1 e autorização P13.2 — 13/12/2026
+
+P13.1 aprovada expressamente pelo desenvolvedor com base no resumo do Codex e parecer técnico anterior. Permanecem pendentes os 20 ícones individuais de Relics e o selo oficial do Bestiary, com fallbacks funcionais, para integração quando disponíveis em gate posterior. Nenhuma conclusão visual independente ou de desempenho inferida.
+
+Somente P13.2 autorizada no playtest isolado, conforme [Sanctuary UX/UI — P13](sanctuary-ux-ui.md), [Run Progression §6](run-progression.md), [Cards §10](roguelike-cards.md), [Boss System](boss-system.md), [World Events](world-events.md), [World Events Visual Assets](world-events-visual-assets.md), [Relic System](relic-system.md), [Display](display-rendering.md) e [UI demo](ui-demo/index.html). Reutilizar Theme P13.1 e componentes reais; consolidar preparação/reencarnação e início explícito, HUD e Soul Bar exclusivamente visual sem números, cartas/mira com geometria efetiva após modificadores, eventos, chefes/baús, pausa/transições, resultados e feedback contextual. Preservar ordem de overlays, cancelamento sem reroll, bloqueio de drag durante mira, relógios ativos, confirmação única, estados e valores reais, distinção entre recompensas pendentes e consolidadas; não mudar cadências, balanceamento, economia, persistência ou final provisório V. Integrar as quatro folhas de eventos oficiais se presentes no runtime (escala, pivot, estados, loop e pixels), preservar marcadores/fallbacks quando ausentes; verificar feedback visual de relíquias em combate, especialmente Phoenix e efeitos de área, sem exigir nova arte ou reexecutar todos os testes matemáticos P11.2. Não ampliar para VFX de habilidades de heróis não autorizados.
+
+Gate focal: inspeção renderizada EN/PT-BR em 1280×720 e 1600×900, resize, foco, mouse/teclado, legibilidade e ausência de captura indevida de inputs; validar preparação, HUD por fase, cartas/mira válida/inválida/cancelada com modificadores e pausa, evento/chefe/baú e fila, transição/resultados por fixtures existentes. Verificar efeitos visuais de relíquias aplicáveis com casos representativos e registrar cobertura e limitações; transferir lacunas visuais justificadas para P13.4. Reutilizar evidências P03–P12; regressões somente nos consumidores alterados, até 30 s por execução quando aplicável, sem jornada longa, benchmark amplo, build/export, nova arte ou relatório formal/publicação pelo Codex. Sol Médio Standard. Resumo até 150 palavras com telas, evidências, pendências e instruções de playtest. P13.3–P13.4 e P14 não autorizadas; migração real e produção bloqueadas. 13/15 etapas principais aprovadas (86,7%).
