@@ -77,3 +77,8 @@ P14.1 aprovada. Substituir final diagnóstico Depth V pelo confronto garantido a
 ## P14.2 — Vitória funcional validada no playtest isolado (14/12/2026)
 
 Conforme relato do Codex, Demon Lord encerra Depth V, vitória com torre viva concede recompensa final única, derrota simultânea prevalece nas duas ordens testadas; sem contrato, relíquia ou nova escolha de carta. Falha de gravação, retry e recarga preservaram crédito único. Vitória e retorno ao Santuário inspecionados em EN. Fixture acelerada não comprova jornada natural ou balanceamento. P14.2 aguarda aceite explícito; sem migração real.
+
+
+## Aceite P14.2 e autorização P14.3 (14/12/2026)
+
+P14.2 aprovada expressamente pelo desenvolvedor. P14.3 autorizada exclusivamente em perfis descartáveis para baseline quantitativa de jornada, combate, economia e metaprogressão e ajustes seletivos com evidências, conforme [Plano Operacional](operational-development-plan.md). Três perfis representativos, seeds/decisões reproduzíveis; preservar tempos lógicos, cinco profundidades, 240 s de hordas por etapa, atributos fixos por espécie, 1 Ashes por comum e contrato terminal. 25–30 min e 15–25 escolhas são referências de playtest, não metas obrigatórias. Não exigir vitória do perfil inicial, esquiva de chefes, escala dinâmica ou alterar mecânicas. Comparar parâmetros antes/depois, declarar limitações das amostras/fixtures. EN-only, sem P14.4/P14.5 ou migração real.
