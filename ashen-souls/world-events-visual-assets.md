@@ -100,3 +100,8 @@ O desenvolvedor aprovou funcionalmente P10.2/P10, mantendo explícita a pendênc
 ## P13.2 — Estado dos assets de eventos (13/12/2026)
 
 Conforme resumo do Codex, quatro ícones de eventos reutilizados na interface da jornada consolidada; os quatro spritesheets definitivos permanecem pendentes. A [biblioteca visual](visual-assets/index.html) apresenta prévias dos eventos, não comprova disponibilidade dos originais para produção. Marcadores funcionais mantidos em arena. Recomendar integração e validação visual na P13.4 se os arquivos oficiais estiverem disponíveis; sem modificar regras, gerar arte ou declarar integração concluída. P13.2 aguarda aceite.
+
+
+## P13.4 — Pendência de spritesheets definitivos (13/12/2026)
+
+Conforme resumo do Codex, os quatro spritesheets definitivos de Cursed Altar, Forgotten Treasure, Treasure Goblin e Abyssal Portal não estavam disponíveis nos caminhos oficiais consultados. Marcadores provisórios foram preservados; fluxo integrado de evento validado no playtest acelerado EN. A pendência visual permanece explícita, sem recomendar nova busca redundante ou uso de previews como originais. Integração futura somente com arquivos definitivos disponíveis e autorização correspondente, preservando pixels, geometria, pivôs, estados e mecânicas. Parecer favorável ao aceite funcional P13.4/P13; aguarda aceite do desenvolvedor. Sem migração real.
