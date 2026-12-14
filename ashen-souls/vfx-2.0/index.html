@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFX 2.0 — Ashen Souls</title>
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#19191f;--line:#34313a;--gold:#c9aa72;--muted:#a5a0a7;--text:#ece7df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25212a 0, var(--bg) 540px);color:var(--text);font:15px/1.5 system-ui,sans-serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button,input,select{background:#202027;border:1px solid var(--line);border-radius:7px;padding:10px 14px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{max-width:1440px;padding:32px clamp(16px,4vw,56px) 60px;margin:auto}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:700}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,62px);line-height:1.1;margin:10px 0}header p{color:var(--muted);margin:12px 0 26px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-block:1px solid var(--line);padding:15px 0;margin-bottom:24px}.toolbar input{flex:1;min-width:180px;max-width:380px}.count{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.tile{display:block;text-align:left;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.tile:hover{border-color:var(--gold)}.tile>*{pointer-events:none}.tile{touch-action:manipulation}.thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#0c0d11;padding:12px;border-bottom:1px solid var(--line)}.thumb img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}.tile-text{padding:12px 14px}.name{display:block;font-weight:600;overflow-wrap:anywhere}.file{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.empty{text-align:center;color:var(--muted);padding:50px}
+dialog{padding:0;width:min(1120px,96vw);max-height:94dvh;max-width:none;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #554939;border-radius:12px;box-shadow:0 24px 100px #000a}dialog::backdrop{background:#060609d9;backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:2px 0;font-size:26px;overflow-wrap:anywhere}.dialog-head>div{min-width:0}.dialog-head button{font-size:22px;line-height:1}.viewer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:16px}.viewer>button{padding:14px 10px;font-size:24px}.stage{min-height:220px;height:min(55vh,550px);display:flex;justify-content:center;align-items:center;overflow:auto;background:#0c0d11;border:1px solid var(--line);border-radius:7px;padding:10px}.stage.checker{background-color:#202027;background-image:conic-gradient(#303039 25%,#202027 0 50%,#303039 0 75%,#202027 0);background-size:24px 24px}.stage img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}.stage img.native{max-width:none;max-height:none;flex:none;margin:auto}.meta{color:var(--muted);font-size:13px}.dialog-foot{padding:0 22px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dialog-foot .meta{margin-right:auto}.dialog-foot a{border:1px solid var(--line);padding:10px 14px;border-radius:7px}.hint{color:var(--muted);font-size:12px;padding:0 22px 16px;margin:0}.error{color:#edb1a5}[hidden]{display:none!important}@media(max-width:550px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.viewer{gap:4px;padding:8px}.viewer>button{padding:9px 6px}.dialog-head{padding:12px}.dialog-foot{padding:0 12px 12px}.stage{height:48vh}.count{margin-left:0}}
+
+.thumb{position:relative;overflow:hidden}.thumb canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.thumb .placeholder{color:var(--muted);font-size:12px}.tile-status{font-size:10px;color:var(--gold);display:block;margin-top:5px}.viewer{align-items:start}.viewer>button{align-self:start;margin-top:110px}.viewer-content{min-width:0}.preview-stage{height:clamp(220px,38vh,360px);min-height:0;position:relative;overflow:hidden}.preview-stage canvas{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}.preview-stage .error{position:absolute;inset:0;display:grid;place-items:center;background:#0c0d11}.sheet-stage{height:min(35vh,360px);min-height:120px}.section-label{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;margin:16px 0 8px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.controls label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.controls input[type=number]{width:70px;padding:6px}.controls input[type=range]{width:min(100%,140px);padding:0}.controls button,.controls select{padding:6px 10px;font-size:13px}.controls input[type=checkbox]{accent-color:var(--gold)}.frame-control{flex:1;min-width:150px}.frame-control input{flex:1}.settings{border:1px solid var(--line);border-radius:7px;padding:10px;margin:12px 0}.settings summary{cursor:pointer;color:var(--muted);font-size:13px}.settings p{font-size:12px;color:var(--muted);margin:8px 0}.sheet-wrap{position:relative;display:inline-flex;max-width:100%;max-height:100%;flex:none}.sheet-wrap img{display:block;max-height:100%;max-width:100%}.sheet-wrap.native{max-width:none;max-height:none}.sheet-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:auto}.sheet-stage.native-stage{justify-content:flex-start;align-items:flex-start}.gallery-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gallery-controls label{font-size:12px;color:var(--muted)}.gallery-controls button{padding:8px 10px}.dialog-head{position:sticky;top:0;background:var(--panel);z-index:2}.preview-note{font-size:12px;color:var(--muted);margin:6px 0}.stage .sheet-wrap img{height:auto;max-height:min(33vh,340px);width:auto}.stage .sheet-wrap.native img{max-width:none;max-height:none}.frame-readout{font-variant-numeric:tabular-nums}.tile .thumb{height:auto}@media(max-width:550px){.preview-stage{height:220px}.viewer>button{margin-top:85px}.sheet-stage{height:30vh}.controls input[type=number]{width:56px}.settings{padding:7px}}
+.gallery-sections{display:flex;flex-direction:column;gap:36px}.vfx-category{min-width:0}.category-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}.category-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,2.5vw,27px);margin:0;color:var(--gold)}.category-heading span{font-size:12px;color:var(--muted);white-space:nowrap}@media(max-width:550px){.gallery-sections{gap:26px}}
+</style>
+</head>
+<body><main>
+<header><a href="../">← Ashen Souls / Master GDD</a><p class="eyebrow">Codex Game Studio · Visual assets</p><h1>VFX 2.0</h1><p>Nova biblioteca de efeitos visuais animados, com reprodução padrão a 12 FPS. Abra um efeito para inspecionar seus frames e ajustar a grade. <a href="../vfx/">Acessar galeria VFX original</a>.</p></header>
+<div class="toolbar"><input id="search" type="search" aria-label="Buscar efeitos" placeholder="Buscar efeito pelo nome..."><div class="gallery-controls"><button id="gallery-play" aria-pressed="true">Pausar galeria</button><label>FPS <select id="gallery-fps" aria-label="FPS da galeria"><option>8</option><option selected>12</option><option>16</option><option>18</option><option>24</option></select></label></div><span id="count" class="count" role="status"></span></div>
+<section class="gallery-sections" id="grid" aria-label="Efeitos visuais por categoria"></section><p class="empty" id="empty" hidden>Nenhum efeito encontrado.</p>
+</main>
+<dialog id="modal" aria-labelledby="title">
+<div class="dialog-head"><div><div class="eyebrow" id="position"></div><h2 id="title"></h2><div class="meta" id="filename"></div></div><button id="close" aria-label="Fechar">×</button></div>
+<div class="viewer"><button id="prev" aria-label="Efeito anterior">‹</button><div class="viewer-content">
+<div class="section-label">Animação</div><div class="stage preview-stage" id="preview-stage"><canvas id="preview" width="480" height="320" aria-label="Preview animado"></canvas><span id="error" class="error" hidden>Não foi possível carregar a imagem.</span></div>
+<div class="controls"><button id="play">Pausar</button><button id="restart">Reiniciar</button><button id="frame-prev" aria-label="Frame anterior">−1</button><button id="frame-next" aria-label="Próximo frame">+1</button><label>FPS <input id="fps" type="number" min="1" max="60" value="12"></label><label>Escala <select id="scale"><option value="fit">Ajustar</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div>
+<div class="controls"><label class="frame-control">Frame <input id="scrub" type="range" min="1" max="1" value="1"></label><span class="meta frame-readout" id="frame-readout">—</span></div>
+<p class="preview-note" id="layout-note">Carregando grade…</p>
+<details class="settings"><summary>Ajustar grade e velocidade deste efeito</summary><div class="controls"><label>Colunas <input id="cols" type="number" min="1" max="40" value="1"></label><label>Linhas <input id="rows" type="number" min="1" max="40" value="1"></label><label>Frames <input id="frames" type="number" min="1" max="1600" value="1"></label><button id="apply-grid">Aplicar</button><button id="save-grid">Salvar ajuste</button><button id="reset-grid">Restaurar</button></div><p id="settings-msg" role="status">Leitura da esquerda para a direita, de cima para baixo. O número de frames exclui células vazias finais. Ajustes salvos ficam neste navegador.</p></details>
+<div class="section-label">Spritesheet original</div><div class="stage sheet-stage" id="stage"><div class="sheet-wrap" id="sheet-wrap"><img id="large" alt=""><canvas id="overlay" aria-hidden="true"></canvas></div></div>
+</div><button id="next" aria-label="Próximo efeito">›</button></div>
+<div class="dialog-foot"><span id="dimensions" class="meta" aria-live="polite"></span><button id="zoom" aria-pressed="false">Tamanho original</button><button id="bg" aria-pressed="false">Fundo quadriculado</button><a id="original" target="_blank" rel="noopener">Abrir PNG</a><a id="download" download>Baixar PNG</a></div>
+<p class="hint">← / → para navegar · Esc para fechar · A navegação segue a ordem das categorias e termina no primeiro e no último efeito da seleção.</p>
+</dialog>
+<script>
+"use strict";
+const categories=[
+  {
+    "title": "Cortes, estocadas e golpes corpo a corpo",
+    "files": [
+      "attack-glint.png",
+      "axe-smear.png",
+      "block-guard.png",
+      "blood-slash.png",
+      "bone-shatter.png",
+      "combo-flash.png",
+      "crit-hit.png",
+      "dagger-slash.png",
+      "greatsword-sweep.png",
+      "guard-break.png",
+      "hammer-smash.png",
+      "hit-spark.png",
+      "laser-sword-slash.png",
+      "metal-clang.png",
+      "parry.png",
+      "punch-hit.png",
+      "quickdraw-slash.png",
+      "rapier-flurry.png",
+      "rock-shatter.png",
+      "scythe-reap.png",
+      "shadow-claw.png",
+      "shield-bash.png",
+      "spear-thrust.png",
+      "spin-slash.png",
+      "sword-combo.png",
+      "uppercut.png",
+      "whip-crack.png",
+      "wind-blade.png",
+      "wind-slash-wave.png",
+      "wood-splinter.png"
+    ]
+  },
+  {
+    "title": "Flechas, projéteis e disparos",
+    "files": [
+      "acid-glob-flight.png",
+      "acid-glob-impact.png",
+      "arcane-bolt-flight.png",
+      "arcane-bolt-impact.png",
+      "arcane-orb-projectile.png",
+      "arrow-flight.png",
+      "arrow-impact.png",
+      "ball-lightning.png",
+      "bone-spear-flight.png",
+      "bone-spear-impact.png",
+      "boulder-toss.png",
+      "bullet-impact.png",
+      "bullet-tracer.png",
+      "fireball-flight.png",
+      "fireball-impact-2.png",
+      "fireball-impact.png",
+      "holy-lance-flight.png",
+      "holy-lance-impact.png",
+      "ice-shard-flight.png",
+      "ice-shard-impact.png",
+      "ice-shard.png",
+      "laser-impact.png",
+      "lightning-bolt-flight.png",
+      "lightning-bolt-impact.png",
+      "magic-missile.png",
+      "muzzle-flash.png",
+      "plasma-bolt-flight.png",
+      "plasma-impact.png",
+      "poison-dart.png",
+      "railgun-shot.png",
+      "shadow-bolt-flight.png",
+      "shadow-bolt-impact.png",
+      "shadow-bolt.png",
+      "shotgun-blast.png",
+      "shuriken-flight.png",
+      "shuriken-impact.png",
+      "snowball-impact.png",
+      "thorn-shot-flight.png",
+      "thorn-shot-impact.png",
+      "water-bolt-flight.png",
+      "water-bolt-impact.png"
+    ]
+  },
+  {
+    "title": "Feixes, sopros e ataques direcionais",
+    "files": [
+      "acid-spit.png",
+      "arc-discharge.png",
+      "arcane-beam.png",
+      "chain-lightning.png",
+      "divine-beam.png",
+      "fire-breath.png",
+      "flamethrower.png",
+      "frost-breath.png",
+      "gale-tunnel.png",
+      "laser-beam.png",
+      "lightning-whip.png",
+      "shock-cone.png",
+      "sonic-boom.png",
+      "tidal-wave.png",
+      "water-jet.png",
+      "water-whip.png"
+    ]
+  },
+  {
+    "title": "Áreas no chão, armadilhas e indicadores",
+    "files": [
+      "aoe-circle-loop.png",
+      "aoe-circle-warn.png",
+      "aoe-cone-warn.png",
+      "aoe-cross-warn.png",
+      "aoe-line-warn.png",
+      "aoe-ring-donut.png",
+      "danger-exclamation.png",
+      "fire-wall.png",
+      "fissure.png",
+      "flame-ring.png",
+      "frozen-ground.png",
+      "gravity-well.png",
+      "ground-crack-warn.png",
+      "ground-flames.png",
+      "ice-wall.png",
+      "laser-sightline.png",
+      "lock-on-reticle.png",
+      "meteor-shadow.png",
+      "poison-cloud.png",
+      "quicksand.png",
+      "ripple.png",
+      "rune-trap.png",
+      "sanctuary.png",
+      "shadow-tendrils.png",
+      "shockwave-ring.png",
+      "storm-field.png",
+      "target-mark.png",
+      "thorn-wall.png",
+      "vine-snare.png",
+      "whirlpool.png"
+    ]
+  },
+  {
+    "title": "Explosões, impactos e ondas de energia",
+    "files": [
+      "acid-splash.png",
+      "air-burst.png",
+      "arcane-burst.png",
+      "barrel-explosion.png",
+      "big-explosion.png",
+      "blood-nova.png",
+      "blood-splat.png",
+      "boss-roar-wave.png",
+      "bubble-burst.png",
+      "cluster-bomb.png",
+      "crater-impact.png",
+      "emp-pulse.png",
+      "fire-nova.png",
+      "firework-burst.png",
+      "frost-explosion.png",
+      "frost-nova.png",
+      "ground-slam.png",
+      "holy-explosion.png",
+      "holy-nova.png",
+      "ice-shatter.png",
+      "implosion.png",
+      "lava-burst.png",
+      "lightning-explosion.png",
+      "magic-hit.png",
+      "mech-explosion.png",
+      "phoenix-burst.png",
+      "shadow-burst.png",
+      "shadow-explosion.png",
+      "shock-lines.png",
+      "shrapnel-blast.png",
+      "slime-splat.png",
+      "small-explosion.png",
+      "soot-burst.png",
+      "spore-burst.png",
+      "sprout-burst.png",
+      "static-burst.png",
+      "steam-burst.png",
+      "thunderclap.png",
+      "toxic-explosion.png",
+      "vacuum-pull.png",
+      "void-implosion.png",
+      "water-splash.png"
+    ]
+  },
+  {
+    "title": "Magias elementais e ataques celestes",
+    "files": [
+      "arcane-rain.png",
+      "blizzard.png",
+      "bone-spike-erupt.png",
+      "earth-spike.png",
+      "fire-pillar.png",
+      "fire-tornado.png",
+      "holy-smite.png",
+      "holy-sword-fall.png",
+      "ice-spike.png",
+      "icicle-rain.png",
+      "incinerate.png",
+      "leaf-storm.png",
+      "lightning-strike.png",
+      "meteor-strike.png",
+      "petal-gust.png",
+      "rockfall.png",
+      "shadow-spikes.png",
+      "tornado.png",
+      "water-geyser.png",
+      "whirlwind.png",
+      "wind-gust.png"
+    ]
+  },
+  {
+    "title": "Cura, proteção e fortalecimento",
+    "files": [
+      "barrier-block.png",
+      "berserk.png",
+      "blessed.png",
+      "bloom-heal.png",
+      "bubble-shield.png",
+      "buff-arrow.png",
+      "burning-aura.png",
+      "cloak-shimmer.png",
+      "energy-shield.png",
+      "enrage-flare.png",
+      "frost-armor.png",
+      "halo-crown.png",
+      "haste.png",
+      "heal-plus.png",
+      "holy-heal.png",
+      "mana-shield.png",
+      "power-up-aura.png",
+      "purify.png",
+      "regen-aura.png",
+      "shield-bubble.png",
+      "shield-hit.png",
+      "shield-shatter.png"
+    ]
+  },
+  {
+    "title": "Conjurações, portais e magia sombria",
+    "files": [
+      "angel-feathers.png",
+      "arcane-cast.png",
+      "blink-out.png",
+      "crimson-mist.png",
+      "dark-mist.png",
+      "death-poof.png",
+      "dispel.png",
+      "fire-cast.png",
+      "ghost-wisp.png",
+      "gloom-cloud.png",
+      "grave-rise.png",
+      "hex-sigil.png",
+      "holy-cast.png",
+      "ice-cast.png",
+      "lightning-cast.png",
+      "magic-circle.png",
+      "magic-motes.png",
+      "nature-cast.png",
+      "necro-summon-circle.png",
+      "polymorph-poof.png",
+      "portal-idle.png",
+      "portal-summon.png",
+      "respawn-shimmer.png",
+      "resurrect.png",
+      "shadow-cast.png",
+      "soul-drain.png",
+      "soul-harvest.png",
+      "spectral-chains.png",
+      "teleport-beam.png",
+      "teleport-in.png",
+      "time-stop.png",
+      "void-rift.png",
+      "water-cast.png"
+    ]
+  },
+  {
+    "title": "Estados, emoções e sinais",
+    "files": [
+      "alert-exclaim.png",
+      "anger-vein.png",
+      "bleeding.png",
+      "charm-hearts.png",
+      "confused.png",
+      "curse.png",
+      "debuff-arrow.png",
+      "doom-mark.png",
+      "electrified.png",
+      "freeze-encase.png",
+      "frozen-chill.png",
+      "happy-sparkles.png",
+      "heart-break.png",
+      "heart-pop.png",
+      "lightbulb-idea.png",
+      "music-notes.png",
+      "petrified.png",
+      "poisoned.png",
+      "question-mark.png",
+      "silenced.png",
+      "sleep.png",
+      "slowed.png",
+      "soaked.png",
+      "stun-stars.png",
+      "sweat-drop.png",
+      "thinking-dots.png"
+    ]
+  },
+  {
+    "title": "Movimentação, esquiva e rastros",
+    "files": [
+      "air-dash-burst.png",
+      "blink-dash.png",
+      "dash-dust.png",
+      "dodge-roll-whoosh.png",
+      "double-jump-ring.png",
+      "drone-thruster.png",
+      "fire-dash.png",
+      "footstep-puff.png",
+      "grapple-snap.png",
+      "ground-slide-trail.png",
+      "knockback-trail.png",
+      "landing-dust.png",
+      "ledge-grab-puff.png",
+      "lightning-dash.png",
+      "rocket-exhaust.png",
+      "shadow-step.png",
+      "skid-dust.png",
+      "speed-lines.png",
+      "super-jump-launch.png",
+      "swim-kick-bubbles.png",
+      "wall-jump-kick.png",
+      "wall-slide-sparks.png",
+      "warp-jump.png",
+      "water-dive-splash.png"
+    ]
+  },
+  {
+    "title": "Ambiente, clima e partículas",
+    "files": [
+      "ash-drift.png",
+      "broken-wire-sparks.png",
+      "campfire-sparks.png",
+      "campfire.png",
+      "candle-flame.png",
+      "chimney-smoke.png",
+      "cloud-drift.png",
+      "crystal-glow.png",
+      "drip-splash.png",
+      "dust-motes.png",
+      "dust-puff.png",
+      "falling-leaves.png",
+      "fireflies.png",
+      "fog-bank.png",
+      "forge-sparks.png",
+      "gunpowder-smoke.png",
+      "lantern-glow.png",
+      "lava-bubbles.png",
+      "mud-splash.png",
+      "oil-smoke.png",
+      "pollen-drift.png",
+      "rain.png",
+      "rising-embers.png",
+      "sandstorm.png",
+      "smoke-bomb.png",
+      "smoke-screen.png",
+      "snowfall.png",
+      "steam-vent.png",
+      "sunbeams.png",
+      "thunder-cloud.png",
+      "underwater-caustics.png",
+      "updraft.png",
+      "wall-torch.png",
+      "water-sparkle.png",
+      "water-surface-ripples.png",
+      "waterfall.png"
+    ]
+  },
+  {
+    "title": "Itens, interface e interações",
+    "files": [
+      "alchemy-bubbles.png",
+      "card-reveal-flash.png",
+      "checkpoint-lit.png",
+      "chest-open.png",
+      "click-ripple.png",
+      "coin-pickup.png",
+      "cooking-simmer.png",
+      "craft-complete.png",
+      "craft-fail-puff.png",
+      "crop-harvest-pop.png",
+      "dig-dirt-clods.png",
+      "fishing-bobber-splash.png",
+      "gem-pickup.png",
+      "heart-pickup.png",
+      "interact-prompt-pulse.png",
+      "key-pickup.png",
+      "level-up.png",
+      "lock-unlock.png",
+      "loot-beam.png",
+      "mana-pickup.png",
+      "mining-chip.png",
+      "quench-steam.png",
+      "quest-complete.png",
+      "sickle-grass-cut.png",
+      "star-burst-pickup.png",
+      "treasure-glint.png",
+      "tree-chop-chips.png",
+      "watering-splash.png",
+      "waypoint-beacon.png",
+      "xp-orb-absorb.png"
+    ]
+  },
+  {
+    "title": "Efeitos tecnológicos e outros",
+    "files": [
+      "hologram-glitch.png",
+      "scanner-sweep.png"
+    ]
+  }
+];
+const files=categories.flatMap(group=>group.files);
+const $=id=>document.getElementById(id);
+const grid=$("grid"),modal=$("modal"),large=$("large"),stage=$("stage"),preview=$("preview");
+const verified={
+  "acid-glob-flight.png": [
+    8,
+    1
+  ],
+  "acid-glob-impact.png": [
+    8,
+    3
+  ],
+  "aoe-circle-loop.png": [
+    8,
+    3
+  ],
+  "arcane-beam.png": [
+    8,
+    1
+  ],
+  "sword-combo.png": [
+    8,
+    2
+  ],
+  "campfire.png": [
+    8,
+    2
+  ],
+  "meteor-strike.png": [
+    8,
+    4
+  ],
+  "fireball-impact-2.png": [
+    8,
+    2
+  ],
+  "waterfall.png": [
+    8,
+    2
+  ],
+  "arrow-flight.png": [
+    8,
+    1
+  ],
+  "alert-exclaim.png": [
+    8,
+    2
+  ],
+  "spear-thrust.png": [
+    8,
+    2
+  ],
+  "dash-dust.png": [
+    8,
+    2
+  ],
+  "holy-sword-fall.png": [
+    8,
+    2
+  ],
+  "frost-breath.png": [
+    8,
+    2
+  ],
+  "shield-bubble.png": [
+    8,
+    2
+  ],
+  "magic-circle.png": [
+    8,
+    3
+  ],
+  "laser-beam.png": [
+    8,
+    1
+  ],
+  "rain.png": [
+    8,
+    3
+  ],
+  "heart-pickup.png": [
+    8,
+    2
+  ],
+  "level-up.png": [
+    8,
+    3
+  ],
+  "time-stop.png": [
+    8,
+    4
+  ],
+  "water-jet.png": [
+    8,
+    3
+  ],
+  "void-rift.png": [
+    8,
+    3
+  ],
+  "candle-flame.png": [
+    8,
+    2
+  ],
+  "aoe-line-warn.png": [
+    8,
+    3
+  ]
+};
+const cache=new Map(),cards=new Map(),active=new Set(),pending=new Set();
+const DEFAULT_FPS=12;
+const key="ashen-souls-vfx-2-0-layout-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+let visible=[],index=-1,lastFocus=null,native=false,checker=false,galleryPlaying=true,current=null,frame=0,playing=true,elapsed=0,serial=0;
+const label=f=>f.replace(/\.png$/i,"").replace(/_sheet_2x$/i,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),url=f=>"./"+encodeURIComponent(f);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const integer=(v,defaultValue,min,max)=>Number.isFinite(+v)?clamp(Math.round(+v),min,max):defaultValue;
+function loadImage(f){return new Promise((resolve,reject)=>{const img=new Image();img.decoding="async";img.onload=()=>resolve(img);img.onerror=reject;img.src=url(f)})}
+function sample(img){
+ const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),sw=Math.max(1,Math.round(w*s)),sh=Math.max(1,Math.round(h*s));
+ const c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);const data=x.getImageData(0,0,sw,sh).data;
+ const px=new Float64Array(sw),py=new Float64Array(sh),sat=new Uint32Array((sw+1)*(sh+1)),stride=sw+1;
+ for(let y=0;y<sh;y++){let sum=0;for(let z=0;z<sw;z++){const a=data[(y*sw+z)*4+3];px[z]+=a;py[y]+=a;sum+=a>0?1:0;sat[(y+1)*stride+z+1]=sat[y*stride+z+1]+sum}}
+ return {sw,sh,px,py,sat};
+}
+function estimateAxis(proj,original){
+ const len=proj.length,mean=proj.reduce((a,b)=>a+b,0)/len;if(!mean)return 1;
+ const max=Math.max(...proj);let best=1,scoreBest=-Infinity;
+ for(let n=1;n<=Math.min(40,Math.floor(original/8));n++){
+  if(original%n!==0)continue;
+  const step=len/n;if(step<4)continue;
+  const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Float64Array(bins);let boundary=0,low=0,nonempty=0;
+  for(let i=0;i<len;i++){const p=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[p]+=proj[i];counts[p]++}
+  for(let p=0;p<bins;p++)phase[p]/=counts[p]||1;
+  const peak=Math.max(...phase),avg=phase.reduce((a,b)=>a+b,0)/bins;
+  const phaseVar=phase.reduce((a,b)=>a+(b-avg)**2,0)/bins;
+  const varAll=proj.reduce((a,b)=>a+(b-mean)**2,0)/len;
+  let corr=0,den=0,lag=Math.round(step);
+  for(let i=0;i+lag<len;i++){corr+=(proj[i]-mean)*(proj[i+lag]-mean);den+=((proj[i]-mean)**2+(proj[i+lag]-mean)**2)/2}
+  for(let j=1;j<n;j++){const k=Math.round(j*step);let v=Infinity;for(let d=-1;d<=1;d++)v=Math.min(v,proj[clamp(k+d,0,len-1)]);boundary+=v/mean;if(v<mean*.25)low++}
+  for(let j=0;j<n;j++){let mass=0;for(let i=Math.floor(j*step);i<Math.floor((j+1)*step);i++)mass+=proj[i];if(mass>mean*step*.025)nonempty++}
+  // Favor repeated phases with clear boundaries; do not reward empty subdivisions.
+  const edge=n>1?boundary/(n-1):1,clear=n>1?low/(n-1):0;
+  const phases=peak>0?(phase[0]+phase[bins-1])/(2*peak):1;
+  const coherence=varAll?phaseVar/varAll:0;
+  let score=1.5*coherence+.75*(den?corr/den:0)+.65*clear-.9*edge-.5*phases-.9*(1-nonempty/n)+.08*Math.log(n);
+  if(n===1)score-=1.6;if(original/n%4===0)score+=.12;
+  if(score>scoreBest){scoreBest=score;best=n}
+ }
+ return best;
+}
+function occupancy(s,c,r,i){
+ const x=i%c,y=Math.floor(i/c),x0=Math.round(x*s.sw/c),x1=Math.round((x+1)*s.sw/c),y0=Math.round(y*s.sh/r),y1=Math.round((y+1)*s.sh/r),stride=s.sw+1,a=s.sat;
+ return a[y1*stride+x1]-a[y0*stride+x1]-a[y1*stride+x0]+a[y0*stride+x0];
+}
+function valid(m,w,h){return m&&Number.isInteger(m.cols)&&Number.isInteger(m.rows)&&Number.isInteger(m.frames)&&m.cols>=1&&m.rows>=1&&m.cols<=40&&m.rows<=40&&w%m.cols===0&&h%m.rows===0&&m.frames>=1&&m.frames<=m.cols*m.rows}
+function detectRows(s,w,h,cols){
+ const p=s.py,len=p.length,mean=p.reduce((a,b)=>a+b,0)/len;
+ if(!mean)return 1;
+ const variance=p.reduce((a,b)=>a+(b-mean)**2,0)/len;
+ const cw=w/cols;let best=1,bestScore=-Infinity;
+ for(let r=1;r<=Math.min(8,Math.floor(h/8));r++){
+  if(h%r!==0)continue;
+  const step=len/r,cellH=h/r;
+  const aspect=Math.log(cellH/cw);
+  const aspectPenalty=.13*Math.max(0,Math.abs(aspect)-.45)**2;
+  let score=-aspectPenalty;
+  if(r===1){score+=.36;}
+  else{
+   let seams=0,clear=0;
+   for(let j=1;j<r;j++){const k=Math.round(j*step);const a=p[clamp(k-1,0,len-1)],b=p[clamp(k,0,len-1)];const v=(a+b)/2/mean;seams+=v;clear+=v<.2?1:0;}
+   seams/=r-1;clear/=r-1;
+   const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Uint32Array(bins);
+   for(let i=0;i<len;i++){const z=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[z]+=p[i];counts[z]++}
+   for(let i=0;i<bins;i++)phase[i]/=counts[i]||1;
+   const phaseMean=phase.reduce((a,b)=>a+b,0)/bins,phaseVar=phase.reduce((a,b)=>a+(b-phaseMean)**2,0)/bins;
+   let corr=0,den=0,lag=Math.round(step);
+   for(let i=0;i+lag<len;i++){corr+=(p[i]-mean)*(p[i+lag]-mean);den+=((p[i]-mean)**2+(p[i+lag]-mean)**2)/2}
+   let occupiedRows=0,emptyInside=0,lastOccupied=-1;
+   for(let j=0;j<r;j++){let mass=0;for(let i=0;i<cols;i++)mass+=occupancy(s,cols,r,j*cols+i);if(mass>0){occupiedRows++;lastOccupied=j}}
+   for(let i=0;i<(lastOccupied+1)*cols;i++)if(!occupancy(s,cols,r,i))emptyInside++;
+   const partialPenalty=lastOccupied>0?Math.max(0,emptyInside-(cols-1))/(cols*r):0;
+   score+=.65*clear-.55*Math.min(2,seams)+.85*(variance?phaseVar/variance:0)+.5*(den?corr/den:0)-.6*(1-occupiedRows/r)-.45*partialPenalty-.06*Math.log(r);
+   if(cellH%2===0)score+=.08;
+  }
+  if(score>bestScore){bestScore=score;best=r}
+ }
+ return best;
+}
+function detect(f,img){
+ const w=img.naturalWidth,h=img.naturalHeight;const s=sample(img);
+ const defaultCols=w%8===0?8:estimateAxis(s.px,w);
+ let [cols,rows]=verified[f]||[defaultCols,detectRows(s,w,h,defaultCols)],frames=cols*rows;
+ // Preserve internal transparent frames; remove only empty trailing cells.
+ while(frames>1&&!occupancy(s,cols,rows,frames-1))frames--;
+ let m={cols,rows,frames,fps:DEFAULT_FPS,source:verified[f]?"Grade de referência":"Grade estimada automaticamente (ajustável)"};
+ if(valid(saved[f],w,h))m={...saved[f],fps:integer(saved[f].fps,DEFAULT_FPS,1,60),source:"Ajuste salvo"};
+ cache.set(f,m);return m;
+}
+function getMeta(f,img){return cache.get(f)||detect(f,img)}
+function draw(canvas,img,m,i,scale="fit"){
+ const ctx=canvas.getContext("2d"),w=img.naturalWidth/m.cols,h=img.naturalHeight/m.rows,W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
+ const factor=scale==="fit"?Math.min(W/w,H/h)*.9:Number(scale);
+ const dw=w*factor,dh=h*factor;
+ ctx.drawImage(img,(i%m.cols)*w,Math.floor(i/m.cols)*h,w,h,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);
+}
+const observer=new IntersectionObserver(entries=>{for(const e of entries){const f=e.target.dataset.file;if(e.isIntersecting){active.add(f);queue(f)}else{active.delete(f);const item=cards.get(f);if(item)item.img=null}}},{rootMargin:"80px"});
+async function queue(f){
+ if(pending.has(f))return;const item=cards.get(f);if(!item||item.img)return;
+ pending.add(f);
+ try{const img=await loadImage(f);if(!active.has(f)||cards.get(f)!==item)return;
+  const m=getMeta(f,img);item.img=img;item.m=m;item.last=-1;item.placeholder.hidden=true;item.canvas.hidden=false;item.status.textContent=m.frames+" frames · "+(img.naturalWidth/m.cols)+" × "+(img.naturalHeight/m.rows);
+  draw(item.canvas,img,m,Math.min(m.frames-1,Math.floor(m.frames/3)));
+ }catch{if(cards.get(f)===item){item.placeholder.hidden=false;item.placeholder.textContent="PNG indisponível"}}
+ finally{pending.delete(f);if(active.has(f)&&cards.get(f)!==item)queue(f)}
+}
+function render(){
+ observer.disconnect();active.clear();cards.clear();const q=$("search").value.trim().toLowerCase();visible=files.filter(f=>f.toLowerCase().includes(q)||label(f).toLowerCase().includes(q));grid.replaceChildren();$("count").textContent=visible.length+" de "+files.length+" efeitos";$("empty").hidden=!!visible.length;
+ const matches=new Set(visible);
+ categories.forEach((group,g)=>{const entries=group.files.filter(f=>matches.has(f));if(!entries.length)return;
+ const section=document.createElement("section");section.className="vfx-category";section.setAttribute("aria-labelledby","category-"+g);
+ const heading=document.createElement("div");heading.className="category-heading";
+ const title=document.createElement("h2");title.id="category-"+g;title.textContent=group.title;
+ const count=document.createElement("span");count.textContent=entries.length+(entries.length===1?" efeito":" efeitos");heading.append(title,count);
+ const categoryGrid=document.createElement("div");categoryGrid.className="grid";section.append(heading,categoryGrid);grid.append(section);
+ entries.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="tile";b.dataset.file=f;
+ const thumb=document.createElement("div");thumb.className="thumb";const canvas=document.createElement("canvas");canvas.width=240;canvas.height=180;canvas.hidden=true;canvas.setAttribute("aria-hidden","true");const placeholder=document.createElement("span");placeholder.className="placeholder";placeholder.textContent="Carregando…";thumb.append(canvas,placeholder);
+ const t=document.createElement("div");t.className="tile-text";const n=document.createElement("span");n.className="name";n.textContent=label(f);const p=document.createElement("span");p.className="file";p.textContent=f;const status=document.createElement("span");status.className="tile-status";status.textContent="Preview animado";t.append(n,p,status);b.append(thumb,t);b.setAttribute("aria-haspopup","dialog");categoryGrid.append(b);cards.set(f,{canvas,placeholder,status,img:null,m:null,last:-1});observer.observe(b)});});
+}
+function syncGrid(){if(!current)return;const {m,img}=current;$("cols").value=m.cols;$("rows").value=m.rows;$("frames").value=m.frames;$("fps").value=m.fps;$("scrub").max=m.frames;
+ $("layout-note").textContent=m.source+" · "+m.cols+" × "+m.rows+" · "+m.frames+" frames · "+img.naturalWidth/m.cols+" × "+img.naturalHeight/m.rows+" px";
+ frame=clamp(frame,0,m.frames-1);renderFrame();
+}
+function renderFrame(){
+ if(!current)return;const {m,img}=current;draw(preview,img,m,frame,$("scale").value);$("scrub").value=frame+1;$("frame-readout").textContent=(frame+1)+" / "+m.frames;
+ const o=$("overlay"),ctx=o.getContext("2d"),factor=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),ow=Math.max(1,Math.round(img.naturalWidth*factor)),oh=Math.max(1,Math.round(img.naturalHeight*factor));if(o.width!==ow||o.height!==oh){o.width=ow;o.height=oh}ctx.clearRect(0,0,ow,oh);const w=o.width/m.cols,h=o.height/m.rows;ctx.strokeStyle="#c9aa7266";ctx.lineWidth=Math.max(1,o.width/800);
+ for(let x=1;x<m.cols;x++){ctx.beginPath();ctx.moveTo(x*w,0);ctx.lineTo(x*w,o.height);ctx.stroke()}for(let y=1;y<m.rows;y++){ctx.beginPath();ctx.moveTo(0,y*h);ctx.lineTo(o.width,y*h);ctx.stroke()}
+ ctx.strokeStyle="#fff0a0";ctx.lineWidth=Math.max(2,o.width/350);ctx.strokeRect((frame%m.cols)*w+ctx.lineWidth/2,Math.floor(frame/m.cols)*h+ctx.lineWidth/2,w-ctx.lineWidth,h-ctx.lineWidth);
+}
+function setPlaying(v){playing=v;$("play").textContent=v?"Pausar":"Reproduzir"}
+async function show(i){
+ if(i<0||i>=visible.length)return;const token=++serial;index=i;const f=visible[i],src=url(f);current=null;frame=0;elapsed=0;setPlaying(true);
+ $("position").textContent=(i+1)+" / "+visible.length;$("title").textContent=label(f);$("filename").textContent=f;$("prev").disabled=i===0;$("next").disabled=i===visible.length-1;$("original").href=src;$("download").href=src;$("download").download=f;
+ $("dimensions").textContent="Carregando…";$("layout-note").textContent="Carregando grade…";$("error").hidden=true;large.hidden=true;$("overlay").hidden=true;$("frame-readout").textContent="—";preview.getContext("2d").clearRect(0,0,preview.width,preview.height);
+ $("settings-msg").textContent="Leitura da esquerda para a direita, de cima para baixo. Ajustes salvos ficam neste navegador.";
+ try{const img=await loadImage(f);if(token!==serial||!modal.open)return;const m={...getMeta(f,img)};current={f,img,m};large.src=src;large.alt=label(f);large.hidden=false;$("overlay").hidden=false;$("dimensions").textContent=img.naturalWidth+" × "+img.naturalHeight+" px";syncGrid();stage.scrollTop=stage.scrollLeft=0}
+ catch{if(token===serial){$("error").hidden=false;$("layout-note").textContent="Não foi possível ler os frames."; $("dimensions").textContent="Dimensões indisponíveis"}}
+}
+function openEffect(i,b){if(i<0||i>=visible.length)return;lastFocus=b;if(!modal.open){modal.showModal()}document.body.style.overflow="hidden";modal.scrollTop=0;show(i);$("close").focus({preventScroll:true})}
+grid.addEventListener("click",e=>{const b=e.target.closest("button.tile");if(!b||!grid.contains(b))return;openEffect(visible.indexOf(b.dataset.file),b)});
+function adjust(save){
+ if(!current)return;const {f,img}=current;const m={cols:Math.round(Number($("cols").value)),rows:Math.round(Number($("rows").value)),frames:Math.round(Number($("frames").value)),fps:integer($("fps").value,DEFAULT_FPS,1,60),source:save?"Ajuste salvo":"Ajuste manual"};
+ if(!valid(m,img.naturalWidth,img.naturalHeight)){$("settings-msg").textContent="Grade inválida: colunas e linhas devem dividir exatamente as dimensões do PNG, e frames deve ser entre 1 e colunas × linhas.";return}
+ if(save){saved[f]=m;try{localStorage.setItem(key,JSON.stringify(saved));$("settings-msg").textContent="Ajuste salvo neste navegador."}catch{$("settings-msg").textContent="Armazenamento indisponível; ajuste aplicado nesta sessão."}cache.set(f,m);const card=cards.get(f);if(card){card.m=m;card.last=-1;card.status.textContent=m.frames+" frames · "+img.naturalWidth/m.cols+" × "+img.naturalHeight/m.rows}}
+ else $("settings-msg").textContent="Ajuste aplicado nesta visualização. Salve para manter.";
+ current.m=m;frame=0;elapsed=0;syncGrid();
+}
+$("apply-grid").onclick=()=>adjust(false);$("save-grid").onclick=()=>adjust(true);$("reset-grid").onclick=()=>{if(!current)return;const {f,img}=current;delete saved[f];try{localStorage.setItem(key,JSON.stringify(saved))}catch{}cache.delete(f);current.m={...detect(f,img)};const card=cards.get(f);if(card){card.m=current.m;card.last=-1;card.status.textContent=current.m.frames+" frames · "+img.naturalWidth/current.m.cols+" × "+img.naturalHeight/current.m.rows}frame=0;elapsed=0;syncGrid();$("settings-msg").textContent="Grade inicial restaurada."};
+$("fps").onchange=()=>{if(current){current.m.fps=integer($("fps").value,DEFAULT_FPS,1,60);$("fps").value=current.m.fps;elapsed=0}};
+$("scale").onchange=renderFrame;$("play").onclick=()=>{if(current){if(!playing&&frame===current.m.frames-1)frame=0;setPlaying(!playing);renderFrame()}};
+$("restart").onclick=()=>{frame=0;elapsed=0;setPlaying(true);renderFrame()};
+function step(n){if(!current)return;setPlaying(false);frame=clamp(frame+n,0,current.m.frames-1);renderFrame()}
+$("frame-prev").onclick=()=>step(-1);$("frame-next").onclick=()=>step(1);$("scrub").oninput=()=>{if(current){setPlaying(false);frame=Number($("scrub").value)-1;renderFrame()}};
+$("gallery-play").onclick=()=>{galleryPlaying=!galleryPlaying;$("gallery-play").textContent=galleryPlaying?"Pausar galeria":"Animar galeria";$("gallery-play").setAttribute("aria-pressed",String(galleryPlaying))};
+$("search").addEventListener("input",render);$("prev").onclick=()=>show(index-1);$("next").onclick=()=>show(index+1);$("close").onclick=()=>modal.close();
+modal.addEventListener("close",()=>{serial++;current=null;document.body.style.overflow="";if(lastFocus?.isConnected)lastFocus.focus()});
+let backdropPressed=false;
+function outsideModal(e){const r=modal.getBoundingClientRect();return e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)}
+modal.addEventListener("pointerdown",e=>{backdropPressed=outsideModal(e)});
+modal.addEventListener("click",e=>{if(backdropPressed&&outsideModal(e))modal.close();backdropPressed=false});
+document.addEventListener("keydown",e=>{if(!modal.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(index+(e.key==="ArrowLeft"?-1:1))}});
+$("zoom").onclick=()=>{native=!native;$("sheet-wrap").classList.toggle("native",native);large.classList.toggle("native",native);stage.classList.toggle("native-stage",native);$("zoom").textContent=native?"Ajustar à tela":"Tamanho original";$("zoom").setAttribute("aria-pressed",String(native))};
+$("bg").onclick=()=>{checker=!checker;stage.classList.toggle("checker",checker);$("preview-stage").classList.toggle("checker",checker);$("bg").textContent=checker?"Fundo escuro":"Fundo quadriculado";$("bg").setAttribute("aria-pressed",String(checker))};
+let last=performance.now(),galleryTime=0;
+function tick(now){const dt=Math.min(100,Math.max(0,now-last));last=now;
+ if(modal.open&&current&&playing){elapsed+=dt;const interval=1000/current.m.fps;if(elapsed>=interval){const advance=Math.floor(elapsed/interval);elapsed%=interval;frame+=advance;if(frame>=current.m.frames){if($("loop").checked)frame%=current.m.frames;else{frame=current.m.frames-1;setPlaying(false)}}renderFrame()}}
+ if(!modal.open&&galleryPlaying&&!document.hidden){galleryTime+=dt;const fps=Number($("gallery-fps").value);for(const f of active){const card=cards.get(f);if(!card?.img||!card.m)continue;const i=Math.floor(galleryTime*fps/1000)%card.m.frames;if(i!==card.last){card.last=i;draw(card.canvas,card.img,card.m,i)}}}
+ requestAnimationFrame(tick)
+}
+render();requestAnimationFrame(tick);
+</script></body></html>
