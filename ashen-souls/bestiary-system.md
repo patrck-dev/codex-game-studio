@@ -94,3 +94,8 @@ Desempenho focal relatado: i7-8700, 100 comuns E11, oito pares de amostras, medi
 ## 9. P12 — Aceite funcional (13/12/2026)
 
 O desenvolvedor aprovou funcionalmente a P12 no playtest isolado conforme resumo: 39 entradas, 30 recompensas, seis famílias, persistência, snapshot, composição e interface. Selo estático oficial permanece pendente; manter fallback textual até o arquivo oficial disponível e validar integração visual sem alterar mecânicas. Ensaio focal E11 com 100 comuns não indicou custo adicional consistente, sem comprovar custo zero, equivalência estatística ou 500 comuns/60 FPS; validação quantitativa completa permanece P14. P13.1 autorizada no ambiente isolado para consolidar a interface e assets disponíveis. Nenhuma migração real.
+
+
+## P13.4 — Integração do selo oficial (13/12/2026)
+
+Conforme resumo do Codex, selo oficial de maestria integrado e layout corrigido no playtest isolado, resolvendo a pendência gráfica registrada na P12/P13.1. Não inferir inspeção independente do asset/runtime nem alteração de regras ou recompensas. P13.4/P13 aguardam aceite explícito. Sem migração real.
