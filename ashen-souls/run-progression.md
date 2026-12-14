@@ -72,3 +72,8 @@ O desenvolvedor definiu que confrontos de chefes não dependem de esquiva manual
 ## P14.2 — Encerramento definitivo autorizado (14/12/2026)
 
 P14.1 aprovada. Substituir final diagnóstico Depth V pelo confronto garantido após 240 s de hordas. Vitória somente com torre viva; derrota simultânea prioritária, sem recompensa do Demon Lord nesse caso. Baixa elegível preserva +10 XP coletiva e efeitos vigentes; reconciliar terminal normal uma vez, com bônus final de 20 Ashes e 25 Hero Souls apenas em vitória. Sem contrato final, relíquia, novas cartas, nova profundidade ou recrutamento pós-vitória. Reutilizar UI de resultados e retorno ao Santuário; não criar novo fluxo de metaprogressão. Hero Lab compartilha combate sem progresso permanente. P14.3–P14.5 não autorizadas; sem migração real.
+
+
+## P14.2 — Vitória funcional validada no playtest isolado (14/12/2026)
+
+Conforme relato do Codex, Demon Lord encerra Depth V, vitória com torre viva concede recompensa final única, derrota simultânea prevalece nas duas ordens testadas; sem contrato, relíquia ou nova escolha de carta. Falha de gravação, retry e recarga preservaram crédito único. Vitória e retorno ao Santuário inspecionados em EN. Fixture acelerada não comprova jornada natural ou balanceamento. P14.2 aguarda aceite explícito; sem migração real.
