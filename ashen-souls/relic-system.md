@@ -164,3 +164,8 @@ Conforme resumo do Codex, descoberta em baús Greater, confirmação, consolida�
 ## 15. P11 — Aceite funcional integral (13/12/2026)
 
 P11.3/P11 aprovadas funcionalmente pelo desenvolvedor conforme resumos: 20 efeitos, quatro combinações, descoberta Greater, persistência terminal, equipamento, capacidade 1–4 e UI Relics. Ícones individuais e inspeção visual manual dos efeitos em combate continuam pendentes; não declarar entrega visual integral. Pendências não bloqueiam P12. Migração real permanece bloqueada.
+
+
+## 16. P13.2 — Inspeção visual representativa em combate (13/12/2026)
+
+Conforme resumo do Codex, Heart of the Phoenix, Astral Prism e Echo of Eternity foram inspecionados visualmente em combate no playtest isolado. Gate amostral atendido, sem comprovar inspeção individual de todas as 20 relíquias; testes matemáticos P11.2 continuam como evidência funcional anterior. Ícones individuais da coleção ainda pendentes de integração confirmada. Lacunas visuais remanescentes devem ser tratadas seletivamente na P13.4, quando aplicável. P13.2 aguarda aceite explícito; sem migração real.
