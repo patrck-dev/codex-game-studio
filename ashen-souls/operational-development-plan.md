@@ -25,7 +25,7 @@ Uma etapa por vez, uma entrega pequena por prompt, podendo dividir subtarefas se
 | P10 | World Events | P03, P05, P07–08 | 4 eventos + 4 cartas, 51 total, bloqueio pré-chefe |
 | P11 | Relics | P02, P08–10 | 20 efeitos, descoberta, pity, loadout e 1–4 slots |
 | P12 | Bestiary completo | P01, P02, P09 | 30 passivas, 39 contadores, UI, commit único e ausência de progresso Lab |
-| P13 | UX/UI integrada e localização | P04–12 | fluxo Santuário→run→resultados, todos os estados e 12 idiomas |
+| P13 | UX/UI integrada e localização-base (EN) | P04–12 | fluxo Santuário→run→resultados, estados e Settings em EN |
 | P14 | Demon Lord, balanceamento, estabilização e aceite | P03–13 + design final | jornada completa, regressão e desempenho; sem expansão de conteúdo |
 
 P03 usa vertical slice e integra o chefe existente como referência provisória, sem inventar Demon Lord ou alterar chefes sem especificação; P08 completa as cinco profundidades regulares até a entrada final, P14 fecha vitória real. Captura de Bestiary inicia em P01 e persiste antes de P12, se o contrato de encerramento real estiver ativo; passivas e UI somente P12. P09 precede a implementação das relíquias, mas os nós de slot devem permanecer desabilitados/ocultos até existir efeito real em P11 (não vender nó inerte). Etapas podem ter UI funcional mínima; P13 integra acabamento, não posterga testes de UX. Gates de migração dependem de aprovação do mapeamento antes de tocar saves reais. P08 pode exigir subetapas por chefe. O fluxo completo deve ser testável a cada incremento sem liberar features incompletas em produção.
@@ -142,7 +142,7 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P13 | EM ANDAMENTO | P13.1–P13.2 aprovadas; P13.3 em conclusão com foco EN e Settings; P13.4 planejada |
 | P13.1 | APROVADO | Design system, Santuário, loja e metaprogressão; aceite explícito, assets oficiais pendentes |
 | P13.2 | APROVADO | Interface da jornada, mira, 47+4 ícones de cartas; aceite explícito, quatro folhas de eventos pendentes |
-| P13.3 | EM ANDAMENTO — ESCOPO REVISADO | Settings e EN; demais traduções adiadas para esforço dedicado pré-lançamento |
+| P13.3 | EM ANDAMENTO — ESCOPO REVISADO | Settings e EN; demais traduções pendentes fora do roadmap P00–P14 |
 | P13.4 | PLANEJADO | Validação integrada e acabamento |
 | P14 | PLANEJADO | Demon Lord, balanceamento e desempenho |
 
@@ -628,3 +628,8 @@ Parecer: Settings parcialmente validado no escopo relatado, sem necessidade de r
 Para reduzir consumo de tokens e retrabalho enquanto conteúdo e interfaces ainda evoluem, o desenvolvedor determinou foco exclusivo em inglês no desenvolvimento e validação corrente, com esforço posterior dedicado aos demais idiomas. Esta decisão substitui o gate de tradução integral e o prompt corretivo de 5.240 entradas anteriormente registrados. EN é fonte canônica e fallback; preservar arquitetura, chaves, catálogos EN/PT-BR completos na baseline 719 e traduções parciais dos dez demais locales, sem apagar, sobrescrever ou preencher artificialmente. Não traduzir novos textos para outros locales durante as etapas correntes; manter chaves estáveis e registrar lacunas para o esforço posterior. Não remover idiomas ou alterar seletor/Settings por esta decisão; manter indicação honesta de cobertura parcial. Os 12 idiomas continuam no escopo final, com localização dedicada após estabilização do conteúdo e antes do lançamento, cuja organização e autorização serão decididas separadamente. Nenhuma alegação de conclusão multilíngue.
 
 Gate revisado P13.3: concluir somente lacunas materiais de EN e Settings, reutilizando cobertura EN 719/719 e testes de Settings já relatados, sem repetir auditoria geral, testes de todos os idiomas ou traduzir outros catálogos. Verificar apenas mudanças/lacunas pertinentes, declarar limitações de hardware e aguardar aceite explícito. P13.3 ainda não aprovada; P13.4/P14 não autorizadas; 13/15 etapas principais aprovadas (86,7%). Migração real e produção bloqueadas.
+
+
+### Localização multilíngue fora do roadmap atual — decisão do desenvolvedor (13/12/2026)
+
+O Codex já está executando a P13.3: não interromper nem enviar prompt corretivo agora. Avaliar a entrega quando recebida e incluir a política EN-only no próximo prompt, após aceite explícito. Preservar também quaisquer traduções adicionais produzidas na execução corrente. A conclusão dos demais idiomas fica como pendência final externa ao roadmap P00–P14, a cargo do desenvolvedor em outro momento, sem etapa adicional, prazo ou obrigação de execução pelo Codex no plano atual. Não constitui critério de aceite da P13/P14 nem impede atingir 100% das 15 etapas operacionais. Esta decisão substitui a referência anterior a esforço obrigatório pré-lançamento; lançamento comercial continua sujeito a decisão específica. Preservar arquitetura/chaves, traduções existentes e fallback EN; próximos prompts devem exigir novos textos apenas em EN e testes de localização apenas em EN, sem remover idiomas ou opções existentes. Não alterar o estado de aceite atual da P13.3 nem autorizar P13.4 antecipadamente. Migração real bloqueada.
