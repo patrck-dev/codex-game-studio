@@ -95,3 +95,8 @@ Conforme resumo do Codex, os quatro ícones oficiais foram integrados ao HUD e �
 ## Aceite funcional da P10 — pendência visual mantida (13/12/2026)
 
 O desenvolvedor aprovou funcionalmente P10.2/P10, mantendo explícita a pendência das quatro folhas de animação indisponíveis. A integração posterior deve ser intervenção visual separada mediante disponibilidade dos arquivos oficiais, preservando mecânicas, geometrias e pixels. Não bloquear P11 nem registrar conclusão visual. Quatro ícones já integrados conforme resumo.
+
+
+## P13.2 — Estado dos assets de eventos (13/12/2026)
+
+Conforme resumo do Codex, quatro ícones de eventos reutilizados na interface da jornada consolidada; os quatro spritesheets definitivos permanecem pendentes. A [biblioteca visual](visual-assets/index.html) apresenta prévias dos eventos, não comprova disponibilidade dos originais para produção. Marcadores funcionais mantidos em arena. Recomendar integração e validação visual na P13.4 se os arquivos oficiais estiverem disponíveis; sem modificar regras, gerar arte ou declarar integração concluída. P13.2 aguarda aceite.
