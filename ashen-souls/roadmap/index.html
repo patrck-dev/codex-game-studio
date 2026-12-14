@@ -29,7 +29,7 @@
 <script>
 // Atualizar somente os dados abaixo a cada mudança de estado. Indicadores e fases são calculados automaticamente.
 const roadmap = {
-  "updated": "13/12/2026",
+  "updated": "14/12/2026",
   "phases": [
     {
       "letter": "A",
@@ -336,8 +336,8 @@ const roadmap = {
         {
           "id": "P14",
           "title": "Demon Lord e finalização",
-          "state": "active",
-          "desc": "P14.1–P14.4 aprovadas; P14.5 entregue, F5 abre nova versão conforme Codex. Aguarda aceite; cleanup sem confirmação explícita e produção bloqueada.",
+          "state": "approved",
+          "desc": "P14.1–P14.5 aprovadas; Plano Operacional encerrado em 100% (15/15) em 14/12/2026. F5 abre a nova versão principal com perfil separado. Ressalvas registradas; produção bloqueada.",
           "sub": [
             {
               "id": "P14.1",
@@ -366,8 +366,8 @@ const roadmap = {
             {
               "id": "P14.5",
               "title": "Validação final e preparação de produção",
-              "state": "active",
-              "note": "Entrega relatada: fronteiras operacionais em perfil descartável e checklist. F5 abre novo Santuário EN com perfil separado user://ashen-souls-journey/profile.json; contratos, terminal, crédito único, recarga, backup e Lab validados conforme Codex. Cleanup 300+10 sem confirmação explícita. Aguarda aceite P14.5 e ativação local; migração real, produção, exportação e lançamento bloqueados."
+              "state": "approved",
+              "note": "Entrega relatada: fronteiras operacionais em perfil descartável e checklist. F5 abre novo Santuário EN com perfil separado user://ashen-souls-journey/profile.json; contratos, terminal, crédito único, recarga, backup e Lab validados conforme Codex. Cleanup 300+10 sem confirmação explícita. Aceite P14.5 e ativação local concedido em 14/12/2026 com ressalvas. Migração real, produção, exportação e lançamento bloqueados."
             }
           ]
         }
@@ -427,7 +427,7 @@ const roadmap = {
   "pending": [
     [
       "Persistência v4",
-      "Novo fluxo padrão local F5 com perfil persistente separado conforme Codex; aceite pendente. Ativação em produção e migração real exigem autorização e ensaios específicos."
+      "Novo fluxo padrão local F5 aprovado em 14/12/2026, perfil persistente separado. Saves antigos preservados; produção e migração real exigem autorização e ensaios específicos."
     ],
     [
       "Composição de atributos",
@@ -435,11 +435,11 @@ const roadmap = {
     ],
     [
       "Migração de progresso",
-      "Preservar direitos e reservas; restituições auditadas na P09."
+      "Migração real bloqueada; preservar direitos, saldos, reservas pagas e recibos. Ensaiar backup verificável, migração e rollback em cópias antes de autorização de produção."
     ],
     [
       "Desempenho E11",
-      "Meta média medida: 300 comuns + 10 heróis a 59,93 FPS em 60 s, i7-8700/RX 580, 1280×720 Compatibility debug. Aceite P14.4 com ressalvas P95/picos; cleanup transferido à P14.5. Sem cap de produção."
+      "Meta média medida: 300 comuns + 10 heróis a 59,93 FPS em 60 s, i7-8700/RX 580, 1280×720 Compatibility debug. Aceite P14.4/P14.5 com ressalvas P95/picos; cleanup 300+10 sem confirmação explícita, pendência focal pós-plano. Sem cap de produção."
     ],
     [
       "Localização multilíngue (fora do roadmap)",
@@ -452,6 +452,10 @@ const roadmap = {
     [
       "Demon Lord",
       "P14.2/P14.3 aprovadas; duração natural e dificuldade de outras composições permanecem limitações amostrais, sem recalibrar fichas."
+    ],
+    [
+      "Produção e lançamento",
+      "Fora do aceite operacional de 100%: jornada natural completa, build exportada, rollback e migração exigem gates próprios. Exportação, ativação de produção, migração real, lançamento e remoção definitiva do legado bloqueados."
     ]
   ]
 };
@@ -475,8 +479,8 @@ $('count').innerHTML='<strong>'+done+' de '+steps.length+' etapas</strong><br><s
 $('segments').innerHTML=steps.map(s=>'<span class="segment '+esc(s.state)+'" title="'+esc(s.id+' — '+labels[s.state])+'"></span>').join('');
 $('segments').setAttribute('aria-label',done+' de '+steps.length+' etapas aprovadas');
 $('current-title').textContent=currentItem?currentItem.id+' — '+currentItem.title:done===steps.length?'Plano concluído':'Nenhuma etapa ativa';
-$('current-desc').textContent=currentItem?(currentItem.note||currentItem.desc||labels[currentItem.state]):'Consulte o Plano Operacional.';
-$('next').textContent=next?next.id+' — '+next.title:'Nenhuma etapa principal posterior.';
+$('current-desc').textContent=currentItem?(currentItem.note||currentItem.desc||labels[currentItem.state]):done===steps.length?'15/15 etapas aprovadas em 14/12/2026. Nova versão principal pelo F5, perfil separado. 100% operacional, não prontidão comercial; produção, migração, exportação e lançamento bloqueados.':'Consulte o Plano Operacional.';
+$('next').textContent=next?next.id+' — '+next.title:done===steps.length?'Refinamentos na nova versão mediante solicitação; gates de produção separados, sem avanço automático.':'Nenhuma etapa principal posterior.';
 $('phase-overview').innerHTML=roadmap.phases.map(p=>{const n=p.steps.filter(s=>s.state==='approved').length;return '<a class="phase-mini" href="#phase-'+p.letter+'"><div class="label">Fase '+p.letter+'</div><div class="name">'+esc(p.name)+'</div><div class="meter" role="progressbar" aria-label="Fase '+p.letter+'" aria-valuenow="'+Math.round(pct(n,p.steps.length))+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct(n,p.steps.length)+'%"></span></div><small>'+n+'/'+p.steps.length+' aprovadas · '+num(pct(n,p.steps.length))+'%</small></a>'}).join('');
 function render(filter='all'){ $('phases').innerHTML=roadmap.phases.map(p=>{const shown=p.steps.filter(s=>filter==='all'||(s.state===filter||(filter==='active'&&s.state==='validated')));if(!shown.length)return '';const n=p.steps.filter(s=>s.state==='approved').length;return '<section class="phase" id="phase-'+p.letter+'"><div class="phase-header"><h2><span class="phase-letter">'+p.letter+'</span>'+esc(p.name)+'</h2><span class="phase-count">'+n+'/'+p.steps.length+' aprovadas</span></div><div class="steps">'+shown.map(s=>'<article id="'+esc(s.id)+'" class="step '+esc(s.state)+'"><div class="step-code">'+esc(s.id)+'</div><div><div class="row"><h3>'+esc(s.title)+'</h3>'+status(s.state)+'</div><p class="desc">'+esc(s.desc)+'</p>'+report(s)+(s.sub?.length?'<div class="substeps">'+s.sub.map(t=>'<div class="sub '+esc(t.state)+'"><span class="sub-id">'+esc(t.id)+'</span><div>'+esc(t.title)+(t.note?'<span class="sub-note">'+esc(t.note)+'</span>':'')+' '+report(t)+'</div>'+status(t.state)+'</div>').join('')+'</div>':'')+'</div></article>').join('')+'</div></section>'}).join('')||'<p class="muted">Nenhuma etapa neste estado.</p>'; }
 render();
