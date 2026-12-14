@@ -139,10 +139,10 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P11.2 | APROVADO TECNICAMENTE | 20/20 efeitos, 4/4 combinações e regressões; aceite explícito; visual manual pendente |
 | P11.3 | APROVADO FUNCIONALMENTE | Greater, terminal, equipamento, slots e UI; aceite explícito, ícones individuais pendentes |
 | P12 | APROVADO FUNCIONALMENTE | 39 entradas, 30 recompensas, seis famílias; selo oficial pendente; ensaio focal sem custo adicional consistente |
-| P13 | EM ANDAMENTO | P13.1–P13.2 aprovadas; P13.3 em conclusão com foco EN e Settings; P13.4 planejada |
+| P13 | EM ANDAMENTO | P13.1–P13.2 aprovadas; P13.3 validada, aguarda aceite; P13.4 planejada |
 | P13.1 | APROVADO | Design system, Santuário, loja e metaprogressão; aceite explícito, assets oficiais pendentes |
 | P13.2 | APROVADO | Interface da jornada, mira, 47+4 ícones de cartas; aceite explícito, quatro folhas de eventos pendentes |
-| P13.3 | EM ANDAMENTO — ESCOPO REVISADO | Settings e EN; demais traduções pendentes fora do roadmap P00–P14 |
+| P13.3 | VALIDADA — AGUARDA ACEITE | Settings e EN; execução corrente concluiu 724/724 chaves nos 12 idiomas; futuras traduções fora do roadmap |
 | P13.4 | PLANEJADO | Validação integrada e acabamento |
 | P14 | PLANEJADO | Demon Lord, balanceamento e desempenho |
 
@@ -633,3 +633,10 @@ Gate revisado P13.3: concluir somente lacunas materiais de EN e Settings, reutil
 ### Localização multilíngue fora do roadmap atual — decisão do desenvolvedor (13/12/2026)
 
 O Codex já está executando a P13.3: não interromper nem enviar prompt corretivo agora. Avaliar a entrega quando recebida e incluir a política EN-only no próximo prompt, após aceite explícito. Preservar também quaisquer traduções adicionais produzidas na execução corrente. A conclusão dos demais idiomas fica como pendência final externa ao roadmap P00–P14, a cargo do desenvolvedor em outro momento, sem etapa adicional, prazo ou obrigação de execução pelo Codex no plano atual. Não constitui critério de aceite da P13/P14 nem impede atingir 100% das 15 etapas operacionais. Esta decisão substitui a referência anterior a esforço obrigatório pré-lançamento; lançamento comercial continua sujeito a decisão específica. Preservar arquitetura/chaves, traduções existentes e fallback EN; próximos prompts devem exigir novos textos apenas em EN e testes de localização apenas em EN, sem remover idiomas ou opções existentes. Não alterar o estado de aceite atual da P13.3 nem autorizar P13.4 antecipadamente. Migração real bloqueada.
+
+
+### P13.3 — Validação final da localização (13/12/2026)
+
+Conforme resumo do Codex, a execução já iniciada concluiu 5.240 traduções anteriormente pendentes, externalizou cinco textos adicionais e corrigiu nomes de maestrias em PT-BR. Os 12 locales têm 724/724 chaves (8.688 entradas no total). Auditoria relatada sem entradas ausentes, placeholders incompatíveis ou erros de pluralização; Godot resolveu todas as chaves sem fallback inesperado e fontes disponíveis cobriram todos os glifos do catálogo. Heróis, cartas e baús inspecionados em 1280×720 nos 12 idiomas, sem cortes nas amostras. Sem revisão linguística nativa ou verificação independente do runtime. Playtest: `tools/playtest_p04.gd -- --stock-fixture`, `ASHEN_FIXTURE_ROOT` em pasta temporária vazia, seleção de idioma em Settings.
+
+Reutilizar validações anteriores de Settings, incluindo confirmação/reversão/timeout em pausa, padrões, Back, recuperação e recarga; dois monitores FHD, sete presets filtrados automaticamente, sem validação física nativa em 4K/ultrawide. Parecer favorável ao aceite da P13.3 no escopo revisado, sem novos testes redundantes. Preservar catálogos completos na baseline 724 e a decisão do desenvolvedor: novos textos e validações de localização somente EN a partir do próximo prompt; manutenção/tradução futura e revisão nativa dos demais idiomas como pendência externa ao roadmap P00–P14, sem bloqueio de 100% operacional. Não confundir cobertura atual com qualidade linguística nativa ou cobertura de conteúdo futuro. P13.3 validada, aguarda aceite explícito; P13.4/P14 não autorizadas. 13/15 etapas principais aprovadas (86,7%). Migração real e produção bloqueadas.
