@@ -181,3 +181,8 @@ O desenvolvedor aprovou integralmente a direção revisada, os atributos, os doi
 ## P14.2 — Validação funcional do Demon Lord (14/12/2026)
 
 Conforme resumo do Codex, Demon Lord implementado na Depth V com fase única, sprites oficiais e Abyssal Meteor/Abyssal Burst; Hero Lab compartilha executor. Troca de alvo, básicos, geometria, dano, cooldowns, pausa e cancelamento passaram. Vitória com torre viva, recompensa única e derrota simultânea nas duas ordens validadas; HUD, aviso de ataque e resultado inspecionados em EN. Fixture acelerada, sem calibração da duração. Sem inspeção independente ou comprovação de todos os casos específicos não discriminados no resumo. Parecer favorável; P14.2 aguarda aceite explícito, P14.3–P14.5 não autorizadas. Sem migração real.
+
+
+## Aceite P14.2 e balanceamento P14.3 (14/12/2026)
+
+O desenvolvedor aprovou integralmente P14.2 com base no relato de testes e inspeção. A ficha do Demon Lord permanece baseline configurável; nenhuma alteração numérica foi aprovada nesta atualização documental. P14.3 autorizada em perfil isolado para medir duração, dano, sobrevivência e sustentabilidade dos confrontos em composições e níveis de metaprogressão representativos, com ajustes seletivos fundamentados e comparação antes/depois. Durações da seção 1 são referências, não metas rígidas; não exigir esquiva manual, escala dinâmica, fases, reforços ou novos especiais. Preservar recompensa terminal aprovada e prioridade de derrota simultânea. [Plano Operacional](operational-development-plan.md). EN-only; P14.4/P14.5, migração real e produção não autorizadas.
