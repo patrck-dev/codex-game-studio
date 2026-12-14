@@ -5,7 +5,7 @@
 ## Soul Bar
 Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
 - Cada inimigo comum concede 1 Ashes. Cada Ashes alimenta igualmente a recompensa permanente e o progresso temporário da barra, sem gasto permanente ao escolher carta.
-- Aumento inicial aprovado: +10 Ashes na capacidade por escolha concluída. Capacidade inicial de 10 Ashes adotada como hipótese de playtest (a confirmar em jogo); ambas configuráveis e não visíveis na UI. Para escolha n, limiar individual = capacidade inicial + (n−1) × incremento. Com 10/+10: 10, 20, 30, 40...; total cumulativo = 5 × n × (n+1).
+- P14.3 aprovada em 14/12/2026: capacidade inicial de 10 Ashes e incremento de +5 Ashes por escolha concluída (substitui +10). Ambos configuráveis e não visíveis na UI. Para escolha n, limiar individual sem modificadores = 10 + (n−1) × 5; sequência 10, 15, 20, 25...; total cumulativo = 10n + 5n(n−1)/2. Preservar modificadores e arredondamento vigentes.
 - Excedente preservado; múltiplos limiares processados sequencialmente enquanto a simulação permanece pausada. Não desperdiçar Ashes nem debitar novamente ao resolver cartas. A capacidade cresce uma vez por escolha, não por carta oferecida.
 - Meta anterior de 15–25 escolhas por jornada completa permanece referência provisória de pacing, não obrigação de spawn ou limite. Aferir em jogo com recompensas de 1 Ashes e ajustar curva/densidade das hordas em conjunto; não inflar atributos ou introduzir hordas durante chefes para atingir a meta.
 - Ashes do baú intermediário (10 no baseline) alimentam a barra; confirmar recompensa pausada primeiro, resolver escolhas acumuladas (incluindo mira) antes da transição. Reconciliação final apenas para recompensa permanente; não abrir cartas após vitória ou derrota.
@@ -168,3 +168,8 @@ Conforme relato do Codex, playtest isolado usa capacidade inicial 10 e increment
 ## P14.3 — Confirmação dos modificadores e parecer final (14/12/2026)
 
 Conforme dados existentes confirmados pelo Codex, Mid teve redução efetiva de −15% (Soul Attunement I + Ashen Lantern), 165 Ashes e 5→7 escolhas; 8ª escolha no incremento +5 requer 187 Ashes acumuladas. Late teve −20% (Soul Attunement I–II + Ashen Lantern), 96 Ashes e 4→5 escolhas; 6ª requer 108. Valores coerentes com a curva cumulativa e reduções previstas. Primeiro limiar 10, incremento experimental +5 mantido; não alterar fórmula de composição, cap de 30%, excedente, pausa ou fila. Parecer favorável ao ajuste e aceite P14.3, sem extrapolar para 15–25 escolhas em jornada completa. A especificação principal permanece +10 até decisão explícita do desenvolvedor; ajuste +5 validado em playtest, aguarda aceite. [Plano Operacional](operational-development-plan.md).
+
+
+## P14.3 — Aceite e oficialização da Soul Bar (14/12/2026)
+
+O desenvolvedor aprovou integralmente P14.3 e oficializou capacidade inicial 10 Ashes e incremento +5 por escolha concluída. Substitui a curva +10 anterior; manter histórico para reprodução de baseline, sem modificar outras regras ou parâmetros. Evidência amostral não comprova pacing de jornada completa. P14.4 autorizada exclusivamente para desempenho e estabilidade, sem novo balanceamento. [Plano Operacional](operational-development-plan.md). Sem migração real.
