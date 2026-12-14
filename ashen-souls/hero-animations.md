@@ -1,6 +1,6 @@
-# Ashen Souls — Hero Animation System 1.1
+# Ashen Souls — Hero Animation System 1.2
 
-**Data:** 10/12/2026 · **Status:** especificação para implementação; não validada no jogo. Revisão 1.1: caminho real dos assets, migração das subpastas legadas e Stagger Protection.
+**Data:** 14/12/2026 · **Status:** especificação para implementação; não validada no jogo. Revisão 1.2: eventos dos ataques básicos atualizados conforme Hero Basic Attacks 1.1; preserva decisões anteriores de assets e Stagger Protection.
 **Escopo:** 14 classes, todas as raridades, run real e Hero Lab. Substitui o uso de sprites estáticos e a regra de congelar o frame anterior à morte dos heróis. Não modifica inimigos, economia, atributos, geometria de combate ou habilidades.
 
 ## 1. Assets e convenção de arquivos
@@ -26,9 +26,9 @@ Ignorar as duas células restantes. Cada região tem 64 × 64.
 
 ### Sheet de skill: 256 × 256, células 128 × 128
 
-Nome legado `-attack.png`. Ordem de leitura: esquerda → direita, cima → baixo. Frames 1/2/3/4 correspondem a (0,0)/(128,0)/(0,128)/(128,128). Cada região tem 128 × 128. Skill usa todos os quatro frames, básico usa exclusivamente o frame indicado, sem recortar a arma ou redimensionar o personagem.
+Nome legado `-attack.png`. Ordem de leitura: esquerda → direita, cima → baixo. Frames 1/2/3/4 correspondem a (0,0)/(128,0)/(0,128)/(128,128). Cada região tem 128 × 128. A tabela abaixo registra a pose única legada; para os básicos com eventos explicitamente redefinidos, prevalece o contrato de 14/12/2026 na seção 3. Não recortar a arma ou redimensionar o personagem. Para skills, prevalece Hero Skills 1.3 quanto às sequências contínuas.
 
-| ID | Frame do básico (base 1) | Índice base 0 |
+| ID | Pose legada do básico (base 1) | Índice base 0 |
 | --- | ---: | ---: |
 | alchemist | 3 | 2 |
 | archer | 2 | 1 |
@@ -53,7 +53,7 @@ Preferir controlador visual único, AnimatedSprite2D/SpriteFrames com AtlasTextu
 | --- | ---: | --- | --- |
 | idle | 4 | 4 FPS | sim |
 | run | 4 | 8 FPS | sim |
-| basic_attack | 1 | 0,15 s | não |
+| basic_attack | conforme sequência e eventos da classe | duração a validar conforme cadência vigente | não |
 | skill | 4 | 8 FPS (~0,5 s) | não |
 | hit | 1 | 0,5 s | não |
 | faint | 1 | 0,10 s antes do efeito, manter até fim | não |
@@ -62,8 +62,24 @@ Prioridade visual: faint/morte > hit > ação em execução (skill ou básico, m
 
 ## 3. Contrato com combate
 
-Referências normativas: [Master GDD](index.html), [Hero Basic Attacks 1.0](hero-basic-attacks.html), [Hero Skills 1.1](hero-skills.html).
-O combate é a autoridade de eventos. Não aplicar dano em todo frame, nem transformar animation_finished em segundo evento de dano/cast. Básico: pose única na janela de aplicação existente; skill: 1→2→3→4, uma vez por cast válido. Configurar o frame visual de aplicação por classe conforme a arte e ação existente, ajustando a apresentação à janela lógica (inclusive velocidade visual se necessário). Não criar wind-up, dano ou atraso extra só por causa do sprite; não disparar duas vezes projétil, buff, cura, invocação ou efeito. Se outra ação válida precisa substituir o visual, não atrasar a lógica para terminar a animação. Não esperar impacto remoto, duração de VFX, buffs, DoT ou invocações para concluir a execução.
+Referências normativas: [Master GDD](index.html), [Hero Basic Attacks 1.1](hero-basic-attacks.html), [Hero Skills 1.3](hero-skills.html).
+O combate é a autoridade de eventos. Não aplicar dano em todo frame, nem transformar animation_finished em segundo evento de dano/cast. Básico: sequência de ataque com os eventos de dano ou emissão explicitamente definidos abaixo; para classes sem novo frame indicado, preservar o evento vigente até validação. Para skills, seguir o catálogo Hero Skills 1.3, inclusive execuções contínuas. Configurar o frame visual de aplicação por classe conforme a arte e ação existente, ajustando a apresentação à janela lógica (inclusive velocidade visual se necessário). Não criar wind-up, dano ou atraso extra só por causa do sprite; não disparar duas vezes projétil, buff, cura, invocação ou efeito. Se outra ação válida precisa substituir o visual, não atrasar a lógica para terminar a animação. Não esperar impacto remoto, duração de efeitos autônomos, buffs, DoT ou invocações para concluir a execução; ações especiais contínuas encerram ao concluir sua sequência ativa, conforme Hero Skills 1.3.
+
+### Eventos do ataque básico — 14/12/2026
+
+Índices abaixo são frames da animação em base 1, não índices de atlas em base zero. Substituem a regra de pose única nos casos explicitamente definidos. Cada evento ocorre uma vez por execução válida; o Assassin possui dois eventos distintos no mesmo ataque e não reinicia sua cadência entre eles.
+
+| Classe | Evento | Frame (base 1) | Índice (base 0) |
+| --- | --- | --- | --- |
+| Assassin | Primeiro e segundo hits melee | 2 e 4 | 1 e 3 |
+| Barbarian | Hit melee | 2 | 1 |
+| Bard | Emissão do ataque em cone | 1 | 0 |
+| Guardian | Hit melee | 1 | 0 |
+| Knight | Hit melee | 4 | 3 |
+| Lancer | Hit melee | 3 | 2 |
+| Paladin | Hit melee | 2 | 1 |
+
+Nos demais ataques, a aplicação segue o tipo definido no catálogo: projéteis causam dano no impacto; magia direta é aplicada na posição do alvo. O frame de emissão não foi redefinido para essas classes. Não definir novos FPS, multiplicadores ou intervalos de ataque a partir desta tabela. A divisão do dano entre os dois hits do Assassin permanece pendente de balanceamento. Validar os eventos com os spritesheets atuais antes da integração.
 
 Preservar ATK SPD e Skill CDR independentes, carga inicial, prioridade e regras de alvo. Preservar recuperação de locomoção autônoma de 0,5 s após último hit melee ou lançamento/aplicação da ação. Não somar duração visual à recuperação, nem acrescentar recuperação aos cooldowns. Nova ação válida durante recuperação renova a janela conforme regra vigente. Retomar IA sem âncora territorial; manter reposicionamento manual válido e cooldown vigente. Zerar intenção/velocidade durante bloqueio, inclusive steering/avoidance; timers usam tempo de simulação.
 
@@ -88,7 +104,7 @@ HP zero: executar morte lógica imediatamente, uma única vez; invalidar alvo, s
 - Confirmar migração de referências e remoção segura das subpastas legadas; validar UI, retratos, loja e Hero Lab após a limpeza.
 - Carregar os 28 PNGs; validar recortes, contagem e ordem para as 14 classes, incluindo barbarian e guardian. Verificar ambos os sentidos e todas as raridades.
 - Idle/run em patrulha, perseguição, parada e movimento vertical; transições sem saltos de escala/pivô, corte de armas ou quadros vazios.
-- Básico usa exclusivamente o frame da tabela; skill usa os quatro quadros em ordem quando não preemptada por hit/morte ou ação válida; checar aplicação visual e lógica única, inclusive multi-hit previsto no catálogo.
+- Básico respeita os eventos da seção 3, incluindo os dois hits do Assassin e a emissão do cone do Bard; skills respeitam suas sequências no catálogo vigente. Verificar sincronização e ausência de eventos duplicados.
 - Conferir cadência, cooldown, recuperação de 0,5 s, skill pronta, buffs, projéteis e invocações; nenhum dano adicional ou atraso imposto por animação.
 - Testar hit isolado, dano repetido em t=0,1/0,49/0,5/1,49 s sem reiniciar reação, próximo dano em t>=1,5 s iniciando nova reação, ausência de hit automático após proteção, dano absorvido, hit durante básico/skill/recuperação, reposicionamento e pausa/velocidade de jogo; medir stunlock/DPS. Verificar dano normal durante ambas as janelas no baseline A, redução de 25% somente durante proteção no experimento B, morte fatal durante ambas, timers por herói e isolamento do Hero Lab.
 - Testar golpe fatal em todos os estados, faint antes do efeito, dissolução correta na região, mortes simultâneas, ausência de ataques póstumos não emitidos, limpeza e troca de cena.
