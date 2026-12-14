@@ -304,7 +304,7 @@ const roadmap = {
         {
           "id": "P13",
           "title": "Interface e localização-base (EN)",
-          "state": "validated",
+          "state": "approved",
           "desc": "Santuário, loja, heróis, Mastery Tree, relíquias, Bestiário, HUD, cartas, eventos, resultados e Settings; acabamento visual em EN. Atualização futura dos demais idiomas: pendência externa ao roadmap.",
           "sub": [
             {
@@ -328,16 +328,48 @@ const roadmap = {
             {
               "id": "P13.4",
               "title": "Validação integrada e acabamento",
-              "state": "validated",
-              "note": "Fluxo acelerado EN validado conforme Codex; transição III–IV, derrota e retorno, 720p/900p, resize durante mira, teclado/mouse. Foco dos resultados e layout Bestiary corrigidos. 20 ícones de Relics e selo Bestiary integrados; quatro folhas de eventos pendentes, marcadores mantidos. P13.4/P13 aguardam aceite; P14 não autorizada."
+              "state": "approved",
+              "note": "Fluxo acelerado EN validado conforme Codex; transição III–IV, derrota e retorno, 720p/900p, resize durante mira, teclado/mouse. Foco dos resultados e layout Bestiary corrigidos. 20 ícones de Relics e selo Bestiary integrados; quatro folhas de eventos pendentes, marcadores mantidos. P13.4/P13 aprovadas explicitamente em 13/12/2026; implementação P14 não autorizada."
             }
           ]
         },
         {
           "id": "P14",
           "title": "Demon Lord e finalização",
-          "state": "planned",
-          "desc": "Fechar a especificação do chefe final, implementar vitória, balancear economia e combate, estabilizar, medir desempenho e validar lançamento."
+          "state": "active",
+          "desc": "Em planejamento de design, sem implementação autorizada. Divisão proposta, sujeita a aceite; EN-only e gates separados de produção.",
+          "sub": [
+            {
+              "id": "P14.1",
+              "title": "Especificação do Demon Lord",
+              "state": "active",
+              "note": "Discussão de design apenas: ficha, fases, ataques, apresentação, recompensa e terminal. Sem código."
+            },
+            {
+              "id": "P14.2",
+              "title": "Chefe final e vitória",
+              "state": "planned",
+              "note": "Implementação isolada somente após aceite da especificação, vitória e recompensa terminal; Hero Lab compartilhado."
+            },
+            {
+              "id": "P14.3",
+              "title": "Balanceamento integrado",
+              "state": "planned",
+              "note": "Combate e economia, jornadas representativas, parâmetros fixos/configuráveis; sem escala dinâmica."
+            },
+            {
+              "id": "P14.4",
+              "title": "Desempenho e estabilidade",
+              "state": "planned",
+              "note": "Medir combate completo, meta 500 comuns/60 FPS; investigar gargalos sem descaracterizar gameplay."
+            },
+            {
+              "id": "P14.5",
+              "title": "Validação final e preparação de produção",
+              "state": "planned",
+              "note": "Regressão integrada e aceite; migração, build/export e lançamento sujeitos a autorização separada."
+            }
+          ]
         }
       ]
     }
@@ -414,8 +446,12 @@ const roadmap = {
       "Baseline 724/724 nos 12 idiomas conforme Codex; atualização futura e revisão linguística nativa fora do roadmap. Não bloqueiam P00–P14 nem 100% operacional."
     ],
     [
+      "World Events — spritesheets",
+      "Quatro folhas definitivas indisponíveis conforme P13.4; marcadores funcionais mantidos. Integração quando disponíveis e autorizados."
+    ],
+    [
       "Demon Lord",
-      "Especificação de habilidades, fases e pós-vitória antes de P14."
+      "P14.1 em discussão; implementação depende de especificação aprovada."
     ]
   ]
 };
