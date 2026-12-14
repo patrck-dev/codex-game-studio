@@ -139,12 +139,12 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P11.2 | APROVADO TECNICAMENTE | 20/20 efeitos, 4/4 combinações e regressões; aceite explícito; visual manual pendente |
 | P11.3 | APROVADO FUNCIONALMENTE | Greater, terminal, equipamento, slots e UI; aceite explícito, ícones individuais pendentes |
 | P12 | APROVADO FUNCIONALMENTE | 39 entradas, 30 recompensas, seis famílias; selo oficial pendente; ensaio focal sem custo adicional consistente |
-| P13 | VALIDADO — AGUARDA ACEITE | P13.1–P13.3 aprovadas; P13.4 validada; quatro folhas de eventos pendentes |
+| P13 | APROVADO | Aceite integral explícito; quatro folhas de World Events pendentes |
 | P13.1 | APROVADO | Design system, Santuário, loja e metaprogressão; aceite explícito, assets oficiais pendentes |
 | P13.2 | APROVADO | Interface da jornada, mira, 47+4 ícones de cartas; aceite explícito, quatro folhas de eventos pendentes |
 | P13.3 | APROVADO | Aceite explícito; Settings e baseline 724/724 nos 12 idiomas; futuras traduções fora do roadmap |
-| P13.4 | VALIDADO — AGUARDA ACEITE | Gate integrado EN, 20 ícones de Relics e selo Bestiary integrados; quatro folhas de eventos pendentes |
-| P14 | PLANEJADO | Demon Lord, balanceamento e desempenho |
+| P13.4 | APROVADO | Gate integrado EN, 20 ícones de Relics e selo Bestiary integrados; quatro folhas de eventos pendentes |
+| P14 | EM PLANEJAMENTO — SEM IMPLEMENTAÇÃO AUTORIZADA | P14.1 discussão de design; P14.2–P14.5 propostas, aguardam gates |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -658,3 +658,10 @@ Validação focal em EN: fluxo integrado, interface renderizada em 1280×720 e 1
 Conforme resumo do Codex, playtest isolado em EN validou fluxo acelerado Santuário → preparação → batalha → cartas/mira → evento → baú → transição III–IV → derrota → Santuário. Inspeção em 1280×720 e 1600×900, resize durante mira, teclado e mouse. Corrigidas perda de foco no botão de retorno dos resultados e disposição do selo Bestiary. Integrados 20 ícones oficiais de Relics e selo oficial de maestria Bestiary, resolvendo pendências P13.1; quatro spritesheets definitivos de Cursed Altar, Forgotten Treasure, Treasure Goblin e Abyssal Portal não localizados nos caminhos oficiais conforme Codex, marcadores provisórios preservados. Não repetir busca sem novos arquivos; manter pendência visual explícita até disponibilização e autorização de integração. Playtest: apontar APPDATA e ASHEN_FIXTURE_ROOT para a mesma pasta temporária vazia e executar `tools/playtest_p04.gd -- --relic-fixture --locale=en`.
 
 Parecer favorável ao aceite P13.4/P13, sem novo gate redundante. Evidência relatada, não verificação independente do runtime, arquivos ou telas. Fluxo acelerado não comprova jornada natural completa, vitória definitiva, desempenho ou persistência de produção. P13.4/P13 validadas, aguardam aceite explícito; 13/15 etapas principais aprovadas (86,7%), 14/15 (93,3%) somente após aceite integral. P14 permanece planejada e não autorizada; definir Demon Lord e subdivisão antes de implementar, sem inventar habilidades/recompensas. Preservar EN-only, traduções existentes e manutenção multilíngue fora do roadmap. Migração real, produção e lançamento não autorizados.
+
+
+### Aceite integral P13 e planejamento P14 — 13/12/2026
+
+O desenvolvedor aprovou expressamente P13.4 e P13 integralmente. Gate acelerado EN, correções de foco/layout e integração de 20 ícones de Relics e selo Bestiary conforme resumo do Codex. Quatro folhas definitivas de World Events continuam pendentes, com marcadores funcionais; integrar apenas quando disponíveis e autorizado. 14/15 etapas principais aprovadas (93,3%). Não inferir jornada natural, vitória final, 500 comuns/60 FPS ou prontidão comercial. Migração real e produção continuam bloqueadas.
+
+P14 inicia somente em planejamento/discussão, sem autorização de implementação pelo Codex. Organização proposta, sujeita ao aceite do desenvolvedor: P14.1 especificação definitiva do Demon Lord (ficha, fases, ataques, alvos, avisos, recompensas, terminal e apresentação); P14.2 implementação do chefe, vitória e recompensa terminal em perfil isolado, com Lab compartilhado; P14.3 balanceamento integrado com parâmetros configuráveis, jornadas representativas e evidências, sem escala dinâmica ou expansão de conteúdo; P14.4 desempenho e estabilidade, meta 500 comuns simultâneos a 60 FPS em combate completo medida em hardware identificado, sem tratar meta como cap ou garantia; P14.5 validação final, regressões de integração e preparação de produção, com gates separados de migração, build/export e lançamento. Executar uma etapa por vez mediante aceite explícito. P14.1 é design, não código; P14.2–P14.5 não autorizadas. Preservar política EN-only e economia de processamento. Traduções futuras fora do roadmap. Reutilizar evidências; benchmarks e jornadas completas apenas quando pertinentes ao gate respectivo.
