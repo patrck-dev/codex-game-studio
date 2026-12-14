@@ -62,3 +62,8 @@ Validar 5 profundidades, 240 s de hordas por etapa, relógios congelados durante
 
 ## Referência visual da torre central
 [Central Tower — Visual Assets 1.0](tower-visual-assets.md): estados de conservação, Idle, Attack, plataforma e chamas ambientais; apresentação visual e integração pendente, sem alterar regras de derrota ou continuidade da arena.
+
+
+## P14.1 — Direção de combate revisada (14/12/2026)
+
+O desenvolvedor definiu que confrontos de chefes não dependem de esquiva manual. Demon Lord, garantido na Depth V, será poderoso e lento, perseguirá o herói recrutado vivo mais próximo e, na ausência de heróis vivos, a torre. Terá somente dois especiais em área: meteoro em posição aleatória da arena e explosão circular ao redor do chefe. Reposicionamento existente permanece disponível, com ênfase nas hordas; não exigir reação defensiva para balancear o confronto. Preservar regras de encerramento e prioridade de derrota simultânea. Ficha, cadências, fase única e recompensa final propostas em [Boss System — P14.1](boss-system.md), pendentes de aceite. P14.2 não autorizada; nenhum retrabalho dos chefes regulares nesta decisão.
