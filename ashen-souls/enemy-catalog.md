@@ -82,7 +82,7 @@ Testar elegibilidade de cada profundidade, progressão gradual, composição mis
 
 ## Chefes — classificação aprovada e atributos provisórios
 
-Os oito chefes regulares têm classificação por caveiras aprovada e atributos numéricos provisórios de ataque básico melee. Depth I/II: Lesser (1); III: Greater (2); IV: Supreme (3); V: Demon Lord garantido, ainda não especificado. Consultar [Boss System 1.0](boss-system.md) para seleção, habilidades, HUD e recompensas. Boss mantém runtime próprio; números abaixo não substituem mecânicas atuais. Level histórico de ameaça é referência editorial, não multiplicador nem regra de seleção.
+Os oito chefes regulares têm classificação por caveiras aprovada e atributos numéricos provisórios de ataque básico melee. Depth I/II: Lesser (1); III: Greater (2); IV: Supreme (3); V: Demon Lord garantido, com baseline aprovada em P14.1 (ver ficha abaixo). Consultar [Boss System 1.0](boss-system.md) para seleção, habilidades, HUD e recompensas. Boss mantém runtime próprio; números abaixo não substituem mecânicas atuais. Level histórico de ameaça é referência editorial, não multiplicador nem regra de seleção.
 
 | Level | Boss | Caveiras | Attack Type (básico) | HP Max | ATK | MOVE SPD | ATK Interval | ATK Range | Perfil |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---|
@@ -98,3 +98,8 @@ Os oito chefes regulares têm classificação por caveiras aprovada e atributos 
 ## Validação futura
 
 Testar no Hero Lab com T1, T2 e T3, alvos únicos e hordas mistas; medir tempo para matar, perdas de heróis, pressão na torre, contribuição dos Ranged e desempenho com 100/300/500 comuns. Comparar alcance com Archer real, revisar ataque de múltiplos inimigos sobre um herói e manter o alvo de 60 FPS. Ajustar individualmente só após evidências. Não alterar economia, saves ou progressão durante testes.
+
+
+## Demon Lord — ficha aprovada P14.1 (14/12/2026)
+
+Chefe final especial, sem atribuir nível de ameaça ou caveiras regulares. Melee: HP 200, ATK 3,5, MOVE SPD 35 px/s, intervalo básico 1,50 s, alcance 56 px. Fase única, dois especiais (Abyssal Meteor e Abyssal Burst), prioridade ao herói recrutado vivo mais próximo; torre somente sem heróis vivos. Atributos fixos/configuráveis de playtest, não balanceamento definitivo. [Boss System — P14.1](boss-system.md) contém geometrias, cadências e regras. P14.2 autorizada exclusivamente em perfil isolado; P14.3–P14.5 não autorizadas.
