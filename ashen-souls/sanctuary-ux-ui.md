@@ -105,3 +105,8 @@ P13.3 aprovada pelo desenvolvedor conforme resultados relatados de Settings e 72
 ## P13.4 — Validação integrada de interfaces (13/12/2026)
 
 Conforme resumo do Codex, fluxo acelerado EN Santuário → preparação → batalha → cartas/mira → evento → baú → transição III–IV → derrota → Santuário validado em perfil isolado. Inspeção 1280×720/1600×900, resize durante mira, teclado e mouse. Corrigidos foco do botão de retorno dos resultados e layout do selo Bestiary. Integrados os 20 ícones oficiais de Relics e selo de maestria Bestiary. Quatro spritesheets definitivos dos eventos não encontrados nos caminhos oficiais conforme relato; marcadores mantidos, pendência visual explícita. Sem inspeção independente ou comprovação de jornada natural completa. Parecer favorável P13.4/P13, aguardando aceite explícito; P14 não autorizada. [Plano Operacional](operational-development-plan.md). EN-only e migração real bloqueada.
+
+
+## Aceite integral P13 e P13.4 (13/12/2026)
+
+O desenvolvedor aprovou P13.4 e P13 integralmente conforme evidências relatadas. Ícones de Relics e selo Bestiary integrados; quatro folhas definitivas de World Events pendentes com marcadores funcionais. P14 em planejamento de design, sem implementação autorizada. EN-only; 14/15 etapas principais aprovadas. Sem migração real ou produção.
