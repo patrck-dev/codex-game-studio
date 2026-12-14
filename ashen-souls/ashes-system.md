@@ -38,3 +38,8 @@ Morte lógica, coleta, baú, contrato e crédito final devem ser idempotentes; n
 ## P14.1 — Recompensa terminal do Demon Lord (14/12/2026)
 
 Baseline aprovada: 20 Ashes e 25 Hero Souls, contabilizadas no terminal transacional uma única vez apenas na vitória com torre viva; derrota simultânea prevalece. Sem contrato, relíquia ou cartas adicionais. Reconciliar drops pendentes para saldo permanente conforme regra vigente, sem alimentar escolhas pós-terminal. Recompensas intermediárias preservadas. P14.2 autorizada no playtest isolado, sem migração real.
+
+
+## P14.2 — Validação do crédito terminal do Demon Lord (14/12/2026)
+
+Conforme relato do Codex, vitória com torre viva concede 20 Ashes e 25 Hero Souls uma única vez, sem contrato, relíquia ou nova escolha. Derrota simultânea prevaleceu nas duas ordens testadas. Falha de gravação, nova tentativa e recarga preservaram crédito único em perfil isolado. Evidência relatada, não inspeção independente nem validação de saves reais. P14.2 aguarda aceite explícito; migração real bloqueada.
