@@ -45,3 +45,8 @@ Centralizar o gerenciamento em SettingsManager ou serviço equivalente existente
 - Auditar a configuração e scripts locais antes de alterar; remover apenas conflitos com o novo padrão. Registrar resultados e limitações reais. Compilação não comprova funcionamento.
 
 Referências técnicas: [Godot — Multiple resolutions](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html) · [Window](https://docs.godotengine.org/en/stable/classes/class_window.html).
+
+
+## P13.3 — Autorização de consolidação de Settings (13/12/2026)
+
+P13.2 aprovada expressamente pelo desenvolvedor. P13.3 autorizada exclusivamente no playtest isolado: reutilizar Theme e SettingsManager/serviço existente; completar somente as opções das §§1–2 e seleção persistente de idioma conforme [Localization](localization.md). Preservar Smooth fixo, renderização, zoom e regras de mundo. Verificar sete resoluções e modos efetivamente suportados, configuração real de monitor, primeira execução, Apply/confirmar em 15 s/Revert/timeout inclusive com gameplay pausado, Restore Defaults aguarda Apply, Back descarta edições, persistência e fallback de preferências inválidas. Preferências independentes de save de progressão, sem alteração de resolução do desktop por conta própria. Declarar limitações de hardware/monitor/modo exclusivo; não simular suporte. Reutilizar evidências anteriores e testar consumidores alterados em jornada/Lab; regressão integrada P13.4 e benchmark quantitativo P14 conforme [Plano Operacional](operational-development-plan.md). Não introduzir VSync, limite de FPS, seletor de filtragem ou qualidade gráfica. P13.4/P14 e migração real não autorizadas.
