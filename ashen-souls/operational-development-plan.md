@@ -144,7 +144,12 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P13.2 | APROVADO | Interface da jornada, mira, 47+4 ícones de cartas; aceite explícito, quatro folhas de eventos pendentes |
 | P13.3 | APROVADO | Aceite explícito; Settings e baseline 724/724 nos 12 idiomas; futuras traduções fora do roadmap |
 | P13.4 | APROVADO | Gate integrado EN, 20 ícones de Relics e selo Bestiary integrados; quatro folhas de eventos pendentes |
-| P14 | EM PLANEJAMENTO — SEM IMPLEMENTAÇÃO AUTORIZADA | P14.1 discussão de design; P14.2–P14.5 propostas, aguardam gates |
+| P14 | EM ANDAMENTO | P14.1 aprovada; P14.2 autorizada; P14.3–P14.5 planejadas |
+| P14.1 | APROVADO | Design revisado, ficha, dois especiais, fase única e recompensa final |
+| P14.2 | PLANEJADO — AUTORIZADO | Demon Lord, vitória e recompensa terminal no playtest isolado |
+| P14.3 | PLANEJADO | Balanceamento integrado |
+| P14.4 | PLANEJADO | Desempenho e estabilidade |
+| P14.5 | PLANEJADO | Validação final e preparação de produção |
 
 A referência quebrada em enemy.tscn foi corrigida conforme confirmação do desenvolvedor e importação/abertura direta relatadas na P01.2. Teste de duração de efeito de morte passou com FPS fixo, após falha sem FPS fixo; fragilidade temporal permanece registrada. Crescimento do mapa de deduplicação em sessões longas e meta quantitativa de 500 comuns a 60 FPS ainda não medidos.
 
@@ -670,3 +675,12 @@ P14 inicia somente em planejamento/discussão, sem autorização de implementaç
 ### P14.1 — Revisão da direção do Demon Lord (14/12/2026)
 
 Direção definida pelo desenvolvedor: chefes devem testar decisões, formação e sustentabilidade, não habilidade de esquiva. Demon Lord poderoso e lento, prioridade ao herói recrutado vivo mais próximo, torre somente sem heróis vivos, exatamente dois especiais em área (meteoro em posição aleatória da arena e explosão circular em torno do chefe). Manter reposicionamento existente e demais sistemas. Substituir conceito anterior de três especiais e zonas seguras. Fase única, atributos e parâmetros numéricos de playtest e recompensa final são propostas de [Boss System — P14.1](boss-system.md), ainda pendentes de aceite; não implementar nem reabrir oito chefes regulares. P14.1 em discussão, P14.2–P14.5 não autorizadas; 14/15 etapas principais aprovadas. EN-only, economia de tokens e migração real bloqueada.
+
+
+### Aceite P14.1 e autorização exclusiva P14.2 — 14/12/2026
+
+O desenvolvedor aprovou integralmente o design revisado do Demon Lord como baseline de playtest: fase única, HP 200, ATK 3,5, MOVE 35 px/s, intervalo básico 1,5 s, alcance 56 px. Priorizar herói recrutado vivo mais próximo, torre somente na ausência de heróis vivos, retomar prioridade se novo herói surgir. Dois especiais de área, Abyssal Meteor (dano 3,5, raio 128 px, centro aleatório na área jogável, cooldown 10 s) e Abyssal Burst (dano 3,0, raio 112 px, centro no chefe, cooldown 12 s), ambos com aviso 1,5 s, impacto único e recovery 0,75 s; cooldown após recovery. Seguir regras completas em [Boss System — P14.1](boss-system.md). Não exigir esquiva, sem especiais contra torre, sem reforços, fase adicional, status ou invulnerabilidade. Recompensa terminal 20 Ashes e 25 Hero Souls, sem contrato/relíquia, somente vitória elegível. [Run Progression](run-progression.md), [Enemy Catalog](enemy-catalog.md) e [Ashes](ashes-system.md) sincronizados.
+
+Somente P14.2 autorizada: substituir o encerramento diagnóstico da Depth V pelo chefe garantido após 240 s de hordas, reutilizando executor P08, catálogo, resolver, arena e terminal transacional existentes. Preservar sobreviventes, cessar spawns ordinários, pausa/choice/aim, cancelamento de efeitos na morte/terminal, prioridade de derrota simultânea, XP e efeitos vigentes, reconciliação única, resultado e retorno ao Santuário. Não abrir cartas, contratos ou nova profundidade após vitória. Hero Lab compartilha a mesma lógica sem progresso permanente. Usar arte oficial disponível, fallback documentado se ausente, sem criar arte. Não reabrir os oito chefes regulares ou alterar economia, persistência, E11/E08.1 ou parâmetros de outros sistemas. Duração 120–180 s é referência futura de balanceamento, não gate, timer ou escala dinâmica.
+
+Gate focal: fixtures isoladas de Depth V e Hero Lab, alvos (incluindo morte e recrutamento posterior), básicos, os dois especiais (centro, raio, dano único, meteoro vazio sem reroll, torre imune a especiais), cooldowns independentes, execução exclusiva, pausa, cancelamento e vitória/derrota/simultaneidade, reconciliação e crédito único com retry/recarga e isolamento Lab. Inspeção renderizada EN, HUD e resultado. Reutilizar evidências P08/P13, testar consumidores alterados e fronteiras terminais, até 30 s por execução automatizada quando aplicável. Sem jornada longa, calibração definitiva, benchmark amplo, build/export, relatório formal ou publicação pelo Codex. EN-only: novos textos via chaves estáveis, preservar catálogos e fallback, não traduzir ou auditar demais idiomas. Sol Médio Standard; escalar apenas conflito material de arquitetura/persistência. Resumo até 150 palavras com resultados, limitações e playtest. P14.2 aguarda aceite posterior; P14.3–P14.5 não autorizadas. 14/15 etapas principais aprovadas (93,3%). Migração real e produção bloqueadas.
