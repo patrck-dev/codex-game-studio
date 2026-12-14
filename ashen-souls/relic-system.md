@@ -169,3 +169,8 @@ P11.3/P11 aprovadas funcionalmente pelo desenvolvedor conforme resumos: 20 efeit
 ## 16. P13.2 — Inspeção visual representativa em combate (13/12/2026)
 
 Conforme resumo do Codex, Heart of the Phoenix, Astral Prism e Echo of Eternity foram inspecionados visualmente em combate no playtest isolado. Gate amostral atendido, sem comprovar inspeção individual de todas as 20 relíquias; testes matemáticos P11.2 continuam como evidência funcional anterior. Ícones individuais da coleção ainda pendentes de integração confirmada. Lacunas visuais remanescentes devem ser tratadas seletivamente na P13.4, quando aplicável. P13.2 aguarda aceite explícito; sem migração real.
+
+
+## 17. P13.4 — Integração dos ícones oficiais (13/12/2026)
+
+Conforme resumo do Codex, os 20 ícones individuais oficiais de relíquias foram integrados no playtest isolado, resolvendo a pendência de P11/P13.1. Referência: [manifesto](icons/manifest.json). Sem conferência independente por ID ou inspeção do runtime. Reutilizar evidências funcionais P11 e inspeções representativas P13.2; não inferir validação individual de todos os VFX. P13.4/P13 aguardam aceite explícito; sem migração real.
