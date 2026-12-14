@@ -139,8 +139,8 @@ Para cada subtarefa Codex: ID/objetivo, documentos lidos (versão/SHA), arquivos
 | P11.2 | APROVADO TECNICAMENTE | 20/20 efeitos, 4/4 combinações e regressões; aceite explícito; visual manual pendente |
 | P11.3 | APROVADO FUNCIONALMENTE | Greater, terminal, equipamento, slots e UI; aceite explícito, ícones individuais pendentes |
 | P12 | APROVADO FUNCIONALMENTE | 39 entradas, 30 recompensas, seis famílias; selo oficial pendente; ensaio focal sem custo adicional consistente |
-| P13 | EM ANDAMENTO | P13.1 autorizada; P13.2–P13.4 planejadas |
-| P13.1 | PLANEJADO — AUTORIZADO | Design system, Santuário, loja e metaprogressão |
+| P13 | EM ANDAMENTO | P13.1 validada, aguarda aceite; P13.2–P13.4 planejadas |
+| P13.1 | VALIDADA — AGUARDA ACEITE | Design system, Santuário, loja e metaprogressão; assets oficiais pendentes |
 | P13.2 | PLANEJADO | Preparação, HUD, cartas, eventos, chefes, pausa e resultados |
 | P13.3 | PLANEJADO | 12 idiomas e Settings |
 | P13.4 | PLANEJADO | Validação integrada e acabamento |
@@ -578,3 +578,12 @@ Parecer favorável ao aceite funcional da P12, mantendo pendência visual e vali
 P12 aprovada funcionalmente pelo desenvolvedor (39 entradas, 30 recompensas, seis famílias, terminal/snapshot, composição e UI conforme resumo). Selo oficial de maestria pendente; ensaio focal E11 com 100 comuns inconclusivo quanto a custo adicional consistente, sem comprovar 500 comuns/60 FPS. Pendências anteriores preservadas: quatro folhas de World Events, 20 ícones individuais de Relics e inspeção visual manual dos efeitos de relíquias em combate. Migração real e produção bloqueadas.
 
 P13 subdividida: P13.1 tema/componentes, Santuário/loja/metaprogressão; P13.2 interface de batalha e feedback; P13.3 localização dos 12 idiomas e Settings; P13.4 validação integrada/acabamento. Somente P13.1 autorizada ao enviar prompt, no playtest isolado, conforme [Sanctuary UX/UI — P13](sanctuary-ux-ui.md), [UI demo](ui-demo/index.html), [UI Kit](ui-kit-visual-assets.md), [Display](display-rendering.md), [Localization](localization.md) e [Permanent Progression](permanent-progression-visual-assets.md). Consolidar Theme/componentes existentes e estados de Santuário, loja, Mastery Tree, Heroes, Relics, Bestiary e navegação, não reconstruir telas ou alterar lógica, dados, topologia e compras. EN/PT-BR com fallback EN; preservar Smooth, 16:9 e referência de tokens/painéis neutros/laranja. Integrar ícones individuais e selo oficial se efetivamente disponíveis; fallback e indicação de ausências, sem gerar arte/publicar binários. Verificar fluxos, estados e resolução/resize em execução, reaproveitar verificador geométrico se layout afetado; headless não comprova visual. Reusar evidências P04/P09/P11/P12 e testar apenas consumidores alterados, até 30 s por execução quando aplicável. Sem auditoria repetida, build/export, benchmark amplo, redesign geral ou mudança matemática. Sol Médio Standard, escalar somente conflito material. Resumo até 150 palavras sem relatório formal/publicação, instruções de playtest e pendências. P13.2–P13.4/P14 aguardam autorização posterior. 13/15 etapas principais aprovadas.
+
+
+### P13.1 — Validação do Design System, Santuário e metaprogressão (13/12/2026)
+
+Conforme resumo do Codex fornecido pelo desenvolvedor, Santuário/loja, Mastery Tree, Heroes, Relics e Bestiary usam tema Godot compartilhado, com estilos de botões, painéis, slots, filtros, barras e tooltips. Cinco telas inspecionadas em PT-BR 1280×720 e EN 1600×900; verificações relatadas de resize, teclado/mouse, foco, confirmação, estados bloqueados e restauração de seleções passaram. Corrigida busca vazia de Heroes que ocultava classes. Playtest: `tools/playtest_p04.gd -- --stock-fixture --locale=pt_BR` em perfil descartável.
+
+Pendências não bloqueantes: 20 ícones individuais de relíquias e selo oficial do Bestiary; mantidos ícones por especialidade e indicador textual. Uma execução de fixture antiga do Bestiary acionou medição embutida incidentalmente; não constitui evidência da meta de desempenho, nem justifica novo benchmark. O resumo não discrimina todas as regressões de operações existentes ou matriz completa de idiomas/resoluções; não presumir cobertura independente, nem repetir gates sem motivo material. Runtime e inspeção visual não verificados independentemente.
+
+Parecer favorável ao aceite da P13.1, com pendências visuais registradas. Estado: validada, aguardando aceite explícito do desenvolvedor. P13.2–P13.4 e P14 permanecem não autorizadas; migração real e ativação de produção bloqueadas. 13/15 etapas principais aprovadas (86,7%).
