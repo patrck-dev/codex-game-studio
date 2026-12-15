@@ -1,6 +1,6 @@
-# Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.2
+# Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.3
 
-**12/12/2026 — Catálogo inicial de 51 cartas, regras e pesos aprovados pelo desenvolvedor.** Valores, limites e probabilidades configuráveis para playtest; implementação e validação pendentes. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
+**14/12/2026 — Catálogo vigente de 47 cartas; World Events removidos do sistema de cartas por decisão de design.** Refatoração do runtime e aceite pendentes. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
 
 ## Soul Bar
 Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
@@ -20,10 +20,9 @@ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não 
 | Passive Tower | 6 | 10 |
 | Hero Recruitment | 14 | 10 |
 | Soul Contract | 3 | 15 |
-| World Event | 4 | 5 |
-| Total | 51 | 100 |
+| Total | 47 | 95 |
 
-Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 30 cartas de efeitos ativos/passivos, 17 de recrutamento/contrato e 4 de eventos; eventos dependem da próxima especificação. IDs estáveis, dados e textos localizáveis.
+Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 30 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base permanecem relativos e normalizados dinamicamente sobre a soma 95 (antes de ajustes contextuais). IDs estáveis, dados e textos localizáveis.
 
 ## 2. Active Offensive (6)
 | Carta | PT-BR | Efeito | Raio |
@@ -97,15 +96,8 @@ Cada carta identifica a classe e reencarna exatamente um herói de nível 1, XP 
 
 Resolver automaticamente, sem moedas, oferta de loja ou abertura manual. Contratos de cartas independem dos desbloqueios permanentes. Peso de categoria maior que recrutamento específico (15 vs 10). Classe elegível sorteada uniformemente dentro do tier como baseline de cartas; não mudar preços/pesos da loja por consequência. Tiers de contrato exatos.
 
-## 8. World Event (4)
-| Carta | PT-BR | Evento |
-|---|---|---|
-| Cursed Altar | Altar Amaldiçoado | Cria altar que invoca inimigos |
-| Forgotten Treasure | Tesouro Esquecido | Cria baú especial (Sealed Chest) |
-| Treasure Goblin | Goblin do Tesouro | Cria criatura que carrega recompensas |
-| Abyssal Portal | Portal Abissal | Cria portal com ameaças especiais |
-
-Quatro cartas e eventos aprovados em [World Events 1.0](world-events.md); manter desabilitadas até implementação validada. Usar elegibilidade compartilhada: apenas Horde Phase antes de 180 s, nenhum evento ativo, intervalo mínimo de 30 s, posição válida e demais pré-condições; não oferecer durante chefes/transições. Seleção inicia evento sem mira, timer só avança com simulação ativa. Sem invasões/chefes secretos ou hordas durante chefes.
+## 8. World Events — fora do catálogo de cartas
+World Events não são cartas nem opções da Soul Bar. Os quatro eventos ocorrem exclusivamente de forma natural, segundo [World Events 1.1](world-events.md). Seus ícones permanecem disponíveis para o HUD de eventos.
 
 ## 9. Sorteio e pesos contextuais
 Cada oferta contém exatamente três IDs distintos, amostrados sem reposição dentro da oferta; uma única escolha, gratuita, sem cronômetro ou reroll. Sorteio em duas etapas: categoria proporcional ao peso-base ajustado, depois carta elegível dentro da categoria (recrutamento/contrato: tier intermediário). Renormalizar após retirar opções já sorteadas e categorias vazias. Não garantir diversidade de categorias ou categoria por circunstância. Cartas podem repetir em ofertas futuras quando elegíveis.
@@ -138,7 +130,7 @@ Sem condição ativa, multiplicador 1. HP médio é média das frações HP atua
 Aplicar após a categoria sorteada; renormalizar tiers sem opções elegíveis restantes, escolher classe uniformemente no tier para recrutamento específico. Para contrato, cada tier corresponde a um único ID; a classe só é sorteada quando o contrato é consumido. T3 possível desde Depth I, independente da loja.
 
 ### Elegibilidade
-- Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido); remover eventos não implementados, conflitantes ou bloqueados pelo World Event Director (incluindo últimos 60 s de hordas, chefes e transições).
+- Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido).
 - Sem heróis vivos, suporte que exige heróis fica inelegível; passivas de heróis continuam elegíveis por afetarem futuros recrutamentos. Torre com HP cheio não torna Tower Restoration inelegível, apenas reduz seu peso. Heróis com HP cheio reduzem peso de cura, sem exclusão obrigatória.
 - Não confundir baixa utilidade circunstancial com impossibilidade estrutural. Sem garantia de recrutamento, recuperação ou qualquer categoria. Validar que o catálogo habilitado sempre permite três opções distintas em estados legais (efeitos ofensivos de área disponíveis mesmo para uso preventivo). Se houver menos de três, tratar como erro de configuração a corrigir; não gerar duplicatas, reroll infinito ou descartar progresso silenciosamente.
 - Fim de run encerra ofertas e efeitos, sem novas cartas. Peso/cap/frequência configuráveis.
@@ -146,7 +138,7 @@ Aplicar após a categoria sorteada; renormalizar tiers sem opções elegíveis r
 ## 10. Fluxo de interface, mira e pausa
 Soul Bar completa → simulação pausada → três cartas estáveis → escolher uma → resolver uma vez. Exibir nome, categoria, ícone, efeito, área/duração se aplicável e aquisições atuais/limite em passivas. Priorizar benefício e botão de escolha; direção visual neutra, ação principal laranja, cores auxiliares sem depender só de cor. Sem valores numéricos na Soul Bar.
 - Carta ativa com mira: ocultar cartas mantendo pausa; área acompanha cursor, geometria real e feedback de alvo/posição válida. Clique esquerdo válido confirma e consome escolha; clique inválido não consome. Clique direito ou ESC retorna às mesmas três cartas, sem novo sorteio, gasto ou incremento de limiar. Bloquear drag/reposicionamento e menu de pausa conflitante durante mira.
-- Tower Restoration, passiva, recrutamento, contrato ou evento: resolução automática ao confirmar seleção, sem mira. Recrutamento aplica passivas imediatamente. Não guardar habilidades ativas, criar inventário ou atalhos para elas. Não reabrir escolha confirmada.
+- Tower Restoration, passiva, recrutamento ou contrato: resolução automática ao confirmar seleção, sem mira. Recrutamento aplica passivas imediatamente. Não guardar habilidades ativas, criar inventário ou atalhos para elas. Não reabrir escolha confirmada.
 - Relógios, movimento, ataques, cooldowns, buffs, eventos, spawns e deslocamento de Ashes permanecem congelados durante escolha/mira. UI e resolução operantes. Efeitos instantâneos resolvidos uma vez; áreas e buffs temporários não avançam durante pausa. Se houver múltiplas escolhas, resolver em ordem mantendo pausa, reavaliando elegibilidade da próxima oferta. Se a run terminar durante resolução, cancelar escolhas pendentes sem perder recompensa permanente legítima. Baú de chefe mantém fluxo aprovado.
 - Atualizar progresso da Soul Bar uma vez por escolha concluída; preservar excedentes, sem custo de saldo permanente. Não aplicar passivas após fim de run.
 
@@ -157,7 +149,7 @@ Soul Bar completa → simulação pausada → três cartas estáveis → escolhe
 [Mastery Tree 3.0](mastery-tree.md): Soul Attunement I/II −5% limiar por etapa, Spell Power I/II +10% dano de carta ofensiva por etapa, Blessed Recovery +10% cura de carta de suporte, Expanded Magic +10% raio de carta direcionada. Somar percentuais de mesmo atributo com relíquias, sem gasto de Ashes ou alteração do número de cartas. Redução total do limiar limitada a 30%. Soul Wisdom +15% XP coletiva. Ver resolver e caps.
  
 ## 11. Validação e balanceamento
-51 IDs distintos; confirmar contagem por categoria, efeito real, alvo/geometria, limite e acumulação por carta; testar classes melee/ranged, recrutamento posterior, XP fracionária, HP perdido, regeneração, cooldown independente, buffs idênticos, sobreposição de áreas e ausência de status nos comuns. Simular distribuição de pesos por profundidade e estado de combate, exclusão de cap/duplicatas/eventos, três opções elegíveis, inexistência de garantia contextual e contratos exatos. Verificar cancelamento de mira sem reroll, clique duplo, pausa real, excedente, fila e derrota/vitória. Hero Lab usa lógica real e não concede progresso permanente. Medir recrutamento vs passivas (risco de recrutamento dominar cedo), dano/tempo de chefes, capacidade de recuperação e desempenho de áreas. Valores de dano, cura, alcance, duração, cap e pesos são aprovados como baseline para playtest, não balanceamento final. Eventos, limites globais e composição de atributos continuam pendentes de especificação.
+47 IDs distintos em seis categorias; confirmar contagem por categoria, efeito real, alvo/geometria, limite e acumulação por carta; testar classes melee/ranged, recrutamento posterior, XP fracionária, HP perdido, regeneração, cooldown independente, buffs idênticos, sobreposição de áreas e ausência de status nos comuns. Simular distribuição de pesos por profundidade e estado de combate, exclusão de cap/duplicatas e ausência dos quatro IDs de evento, três opções elegíveis, inexistência de garantia contextual e contratos exatos. Verificar cancelamento de mira sem reroll, clique duplo, pausa real, excedente, fila e derrota/vitória. Hero Lab usa lógica real e não concede progresso permanente. Medir recrutamento vs passivas (risco de recrutamento dominar cedo), dano/tempo de chefes, capacidade de recuperação e desempenho de áreas. Valores de dano, cura, alcance, duração, cap e pesos são aprovados como baseline para playtest, não balanceamento final. Limites globais e composição de atributos seguem sujeitos à especificação; eventos têm documentação independente.
 
 
 ## P14.3 — Ajuste experimental da capacidade da Soul Bar (14/12/2026)
