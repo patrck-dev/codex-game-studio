@@ -335,22 +335,22 @@
     "path": "cards/soul-contract/epic-soul-contract.png"
   },
   {
-    "category": "cards/world-event",
+    "category": "world-events",
     "name": "Cursed Altar",
     "path": "cards/world-event/cursed-altar.png"
   },
   {
-    "category": "cards/world-event",
+    "category": "world-events",
     "name": "Forgotten Treasure",
     "path": "cards/world-event/forgotten-treasure.png"
   },
   {
-    "category": "cards/world-event",
+    "category": "world-events",
     "name": "Treasure Goblin",
     "path": "cards/world-event/treasure-goblin.png"
   },
   {
-    "category": "cards/world-event",
+    "category": "world-events",
     "name": "Abyssal Portal",
     "path": "cards/world-event/abyssal-portal.png"
   },
@@ -570,7 +570,7 @@
     "path": "ui/card-types/soul-contract.png"
   },
   {
-    "category": "ui/card-types",
+    "category": "world-events",
     "name": "World Event",
     "path": "ui/card-types/world-event.png"
   },
