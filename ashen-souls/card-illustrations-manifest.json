@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "source_filename": "cards-illustrations.png",
+  "source_sha256": "933619d920a50b66bed7b6a0d78767da39d0d23ed2de45e3286235b47621b00f",
+  "sheet_size": [
+    256,
+    512
+  ],
+  "cell_size": [
+    64,
+    64
+  ],
+  "columns": 4,
+  "rows": 8,
+  "index_base": 0,
+  "order": "row-major",
+  "region_format": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "empty_frames": [
+    30,
+    31
+  ],
+  "cards": [
+    {
+      "name": "Meteor Shower",
+      "category": "active-offensive",
+      "asset_key": "meteor-shower",
+      "frame": 0,
+      "column": 0,
+      "row": 0,
+      "region": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Thunderstrike",
+      "category": "active-offensive",
+      "asset_key": "thunderstrike",
+      "frame": 1,
+      "column": 1,
+      "row": 0,
+      "region": [
+        64,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Inferno",
+      "category": "active-offensive",
+      "asset_key": "inferno",
+      "frame": 2,
+      "column": 2,
+      "row": 0,
+      "region": [
+        128,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Divine Judgment",
+      "category": "active-offensive",
+      "asset_key": "divine-judgment",
+      "frame": 3,
+      "column": 3,
+      "row": 0,
+      "region": [
+        192,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Abyssal Rift",
+      "category": "active-offensive",
+      "asset_key": "abyssal-rift",
+      "frame": 4,
+      "column": 0,
+      "row": 1,
+      "region": [
+        0,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Arrow Rain",
+      "category": "active-offensive",
+      "asset_key": "arrow-rain",
+      "frame": 5,
+      "column": 1,
+      "row": 1,
+      "region": [
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Divine Healing",
+      "category": "active-support",
+      "asset_key": "divine-healing",
+      "frame": 6,
+      "column": 2,
+      "row": 1,
+      "region": [
+        128,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Sacred Ground",
+      "category": "active-support",
+      "asset_key": "sacred-ground",
+      "frame": 7,
+      "column": 3,
+      "row": 1,
+      "region": [
+        192,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Battle Fury",
+      "category": "active-support",
+      "asset_key": "battle-fury",
+      "frame": 8,
+      "column": 0,
+      "row": 2,
+      "region": [
+        0,
+        128,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Guardian's Blessing",
+      "category": "active-support",
+      "asset_key": "guardians-blessing",
+      "frame": 9,
+      "column": 1,
+      "row": 2,
+      "region": [
+        64,
+        128,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Tower Restoration",
+      "category": "active-support",
+      "asset_key": "tower-restoration",
+      "frame": 10,
+      "column": 2,
+      "row": 2,
+      "region": [
+        128,
+        128,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Arcane Renewal",
+      "category": "active-support",
+      "asset_key": "arcane-renewal",
+      "frame": 11,
+      "column": 3,
+      "row": 2,
+      "region": [
+        192,
+        128,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Vitality",
+      "category": "passive-hero",
+      "asset_key": "vitality",
+      "frame": 12,
+      "column": 0,
+      "row": 3,
+      "region": [
+        0,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Warrior's Might",
+      "category": "passive-hero",
+      "asset_key": "warriors-might",
+      "frame": 13,
+      "column": 1,
+      "row": 3,
+      "region": [
+        64,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Battle Tempo",
+      "category": "passive-hero",
+      "asset_key": "battle-tempo",
+      "frame": 14,
+      "column": 2,
+      "row": 3,
+      "region": [
+        128,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Swift Souls",
+      "category": "passive-hero",
+      "asset_key": "swift-souls",
+      "frame": 15,
+      "column": 3,
+      "row": 3,
+      "region": [
+        192,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Extended Reach",
+      "category": "passive-hero",
+      "asset_key": "extended-reach",
+      "frame": 16,
+      "column": 0,
+      "row": 4,
+      "region": [
+        0,
+        256,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Arcane Mastery",
+      "category": "passive-hero",
+      "asset_key": "arcane-mastery",
+      "frame": 17,
+      "column": 1,
+      "row": 4,
+      "region": [
+        64,
+        256,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Soul Growth",
+      "category": "passive-hero",
+      "asset_key": "soul-growth",
+      "frame": 18,
+      "column": 2,
+      "row": 4,
+      "region": [
+        128,
+        256,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Iron Will",
+      "category": "passive-hero",
+      "asset_key": "iron-will",
+      "frame": 19,
+      "column": 3,
+      "row": 4,
+      "region": [
+        192,
+        256,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Vanguard",
+      "category": "passive-hero",
+      "asset_key": "vanguard",
+      "frame": 20,
+      "column": 0,
+      "row": 5,
+      "region": [
+        0,
+        320,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Marksman's Focus",
+      "category": "passive-hero",
+      "asset_key": "marksmans-focus",
+      "frame": 21,
+      "column": 1,
+      "row": 5,
+      "region": [
+        64,
+        320,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Sacred Devotion",
+      "category": "passive-hero",
+      "asset_key": "sacred-devotion",
+      "frame": 22,
+      "column": 2,
+      "row": 5,
+      "region": [
+        128,
+        320,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Giant Slayer",
+      "category": "passive-hero",
+      "asset_key": "giant-slayer",
+      "frame": 23,
+      "column": 3,
+      "row": 5,
+      "region": [
+        192,
+        320,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Fortification",
+      "category": "passive-tower",
+      "asset_key": "fortification",
+      "frame": 24,
+      "column": 0,
+      "row": 6,
+      "region": [
+        0,
+        384,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Tower Might",
+      "category": "passive-tower",
+      "asset_key": "tower-might",
+      "frame": 25,
+      "column": 1,
+      "row": 6,
+      "region": [
+        64,
+        384,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Rapid Fire",
+      "category": "passive-tower",
+      "asset_key": "rapid-fire",
+      "frame": 26,
+      "column": 2,
+      "row": 6,
+      "region": [
+        128,
+        384,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Watchtower",
+      "category": "passive-tower",
+      "asset_key": "watchtower",
+      "frame": 27,
+      "column": 3,
+      "row": 6,
+      "region": [
+        192,
+        384,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Reinforced Walls",
+      "category": "passive-tower",
+      "asset_key": "reinforced-walls",
+      "frame": 28,
+      "column": 0,
+      "row": 7,
+      "region": [
+        0,
+        448,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Sacred Repairs",
+      "category": "passive-tower",
+      "asset_key": "sacred-repairs",
+      "frame": 29,
+      "column": 1,
+      "row": 7,
+      "region": [
+        64,
+        448,
+        64,
+        64
+      ]
+    }
+  ]
+}
