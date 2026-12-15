@@ -5,24 +5,31 @@
 ## Princípio
 Uma área persistente é um efeito no mundo, não um status no inimigo. A própria área guarda posição fixa, geometria/raio, origem/atribuição, dano configurado (snapshot de ATK no cast como baseline), duração, intervalo, próximo hit e limite de alvos. Usar relógio central de simulação, não Timer por alvo. Dano instantâneo e dano periódico passam pelo mesmo contrato de hit normal. Não aplicar vulnerabilidade, slow, root, stun, veneno, burn ou DoT no inimigo. Efeitos visuais independentes, sem varredura visual de todos os inimigos.
 
-## Baseline
-| Skill | Impacto | Hits periódicos | Duração | Raio | Limite |
-|---|---|---|---|---|---|
-| Alchemist — Corrosive Flask | 0,75 × ATK | 0,35 × ATK a cada 1 s | 5 s | 1,75 M (70 px) | 8 por impacto/pulso |
-| Druid — Nature's Grasp | 0,50 × ATK | 0,50 × ATK a cada 1 s | 2 s | 2 M (80 px) | 8 por impacto/pulso |
-| Área de fogo futura | a definir | hit comum a cada 1 s | a definir | a definir | a definir |
+## Áreas de herói em uso
 
-Preservar cooldowns 7 s e 6 s respectivamente. Impacto em t=0; pulso em t=1,2,... até e incluindo a duração (5 ou 2 pulsos); não duplicar impacto em t=0. Druid seleciona concentração e cria área fixa. Alvos reavaliados a cada pulso: entra e pode receber próximo hit, sai e não recebe; não transportar dano. Firemage mantém Fireball explosiva sem burn; não criar nova área de fogo nesta etapa. Modificadores aprovados na E10: Grasp of Nature eleva o raio a 92 px; Ancient Roots eleva cada pulso a 0,60 × ATK; Concentrated Acid eleva cada pulso a 0,40 × ATK; Advanced Corrosion estende a poça a 6 s, com seis pulsos. Ver [Hero Masteries](hero-masteries.md).
+Valores base, antes de maestrias. Os tempos abaixo contam da criação da área ou do foco.
+
+| Skill | Geometria | Impacto e pulsos | Duração |
+|---|---|---|---|
+| Arrow Rain | Retângulo 140 × 52 u, +8 u em Y no alvo, até cinco inimigos por pulso | Quatro pulsos de 50% do ATK a cada 0,5 s, começando em 0,5 s | 2,42 s |
+| Shadow Combo | Círculo de raio 45 u, −21 u em Y no Assassin, até três por pulso | Três pulsos de cerca de 66,7% do ATK a cada 0,3 s, começando em 0,3 s | 0,92 s |
+| Whirlwind | Círculo de raio 90 u, −18 u em Y no Barbarian, todos os inimigos na área | Impacto e cinco pulsos a cada 0,5 s, dividindo 100% do ATK em seis aplicações | 3 s |
+| Fire Nova | Círculo de raio 70 u nos pés do alvo, até cinco por aplicação | Impacto e dois pulsos de 40% do ATK a cada 0,5 s | 1,5 s |
+| Fury Attack | Faixa de 100 × 55 u, −28 u em Y, até seis por aplicação | Impacto e cinco pulsos a cada 0,2 s, dividindo 125% do ATK em seis aplicações | 1,1 s |
+| Nature’s Grasp | Quatro círculos de raio 25,6 u, até oito por aplicação em cada foco | Cada foco aplica impacto e dois pulsos de 50% do ATK a cada 0,25 s | Focos iniciam em 0, 0,5, 1 e 1,5 s e duram 0,75 s cada |
+| Poison Flask | Círculo de raio 50 u, até oito por aplicação. O frasco pousa 26 u abaixo da mira e a área fica centrada 30 u acima do pouso | Impacto de 75% do ATK e cinco pulsos de 35% a cada 1 s | 5 s |
+
+F6 mostra a geometria real das áreas ativas em depuração. O visual e o ponto usado para detectar o inimigo podem ter origens distintas. Os identificadores legados de ações continuam nos dados de maestria. [Catálogo de skills](hero-skills.html) · [VFX](vfx-2.0/README.md)
 
 ## Execução
 - Processar somente áreas vivas. Sem áreas nem limpeza pendente, custo próximo de zero. Consultar candidatos somente no impacto/pulso; validar vivo e geometria, escolher até o limite por critério determinístico de proximidade ao centro, desempate estável; um hit por alvo por pulso.
 - Para volumes iniciais, reutilizar consultas existentes; não introduzir Spatial Hash Grid antes de evidência. Se houver muitas áreas, avaliar consultas compartilhadas na etapa apropriada.
 - Regra implementada e aprovada: áreas de casts distintos causam hits independentes, inclusive sobreposição, sem multiplicadores ou status. É uma mudança de balanceamento em relação ao não acúmulo antigo; verificar composições com duplicatas e ajustar dano/limites se necessário. Não implementar deduplicação por alvo persistente nem efeitos amplificadores. Preservar sem fogo amigo.
-- Preservar política existente para efeitos já lançados após morte do invocador. Respeitar pausa, passo lógico, reset, fim da run e atribuição de dano. Não executar pulsos após fim da área/partida; não perder pulsos válidos por frame lento.
+- Ao morrer o herói, remover as áreas persistentes atribuídas a ele que usam geometria de ação. Respeitar pausa, passo lógico, reset, fim da run e atribuição de dano. Não executar pulsos após fim da área/partida; não perder pulsos válidos por frame lento.
 - Habilidades de heróis mantêm seus efeitos de suporte em aliados; este sistema não altera cura, buffs, escudos ou invocação.
 
 ## Integração futura — cartas do jogador
 [Roguelike Cards 1.2](roguelike-cards.md) aprova Inferno (2 de dano/pulso, 6 s, 85 px), Abyssal Rift (1,5/pulso, 8 s, 120 px) e Arrow Rain (3/pulso, 3 s, 75 px); pulsos a cada 1 s ativo, sem impacto extra em t=0. Dano fixo de carta, sem ATK de herói por padrão. Reutilizar contrato de áreas persistentes, hits independentes em sobreposição, geometria real e pausa; limites de alvos/áreas de cartas serão calibrados por stress test, não importar automaticamente cap 8 dos heróis. Não alterar efeitos implementados de Druid/Alchemist, nem criar status negativos nos comuns. Sacred Ground usa pulsos de cura em aliados e não aplica dano/status em inimigos. Integração planejada, não implementada.
 
 ## Aceite
-Verificar impacto, exatos 5/2 pulsos, entrada/saída, limite e seleção, sobreposição, alvo morto, pausa, expiração, remoção/reset, atribuição e nenhuma alteração de status/vulnerabilidade. Teste manual em Hero Lab e partidas usando a mesma lógica; sem progresso permanente no Lab. Sem build/exportação ou testes automatizados longos; até 30 s por execução técnica.
+Verificar impacto, contagens e intervalos da tabela, entrada/saída, limite e seleção, sobreposição, alvo morto, pausa, expiração, remoção/reset, atribuição e nenhuma alteração de status/vulnerabilidade. Teste manual em Hero Lab e partidas usando a mesma lógica; sem progresso permanente no Lab. Sem build/exportação ou testes automatizados longos; até 30 s por execução técnica.

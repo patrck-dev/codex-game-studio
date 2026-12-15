@@ -1,5 +1,7 @@
 # Ashen Souls — Hero Animation System 1.2
 
+> **Referência vigente** — Os parâmetros de execução dos ataques e skills estão na seção ao final. Os valores anteriores são referências de design.
+
 **Data:** 14/12/2026 · **Status:** especificação para implementação; não validada no jogo. Revisão 1.2: eventos dos ataques básicos atualizados conforme Hero Basic Attacks 1.1; preserva decisões anteriores de assets e Stagger Protection.
 **Escopo:** 14 classes, todas as raridades, run real e Hero Lab. Substitui o uso de sprites estáticos e a regra de congelar o frame anterior à morte dos heróis. Não modifica inimigos, economia, atributos, geometria de combate ou habilidades.
 
@@ -113,3 +115,9 @@ HP zero: executar morte lógica imediatamente, uma única vez; invalidar alvo, s
 - Registrar arquivos modificados, parâmetros/offsets/frame de aplicação por classe, testes executados, limitações e pendências. Compilação não é teste funcional. Estado final somente implementado/testado conforme evidências reais.
 
 **Decisões iniciais de integração sujeitas a playtest:** FPS/duração visual, 0,10 s de pré-efeito, hit sem renovação e sem início de novas ações enquanto ativo, proteção de 1 s contada após a reação e redução experimental de 25% isolada no Hero Lab. O caminho de assets foi confirmado pelo responsável. Não alterar as regras explícitas de 0,5 s de hit e recuperação ou ativar redução de dano na run sem nova aprovação.
+
+## Implementação vigente — ações e VFX
+
+Knight básico usa os frames 3 e 4 a 10 FPS, com aplicação no frame 4. Guardian básico usa 12 FPS. Assassin, Barbarian, Bard, Paladin e Lancer básicos usam 16 FPS. Barbarian especial usa 12 FPS em loop. Lancer especial usa 11 FPS no herói, mantém o último frame durante a execução de 1,1 s e exibe o VFX a 34 FPS. Os demais valores são resolvidos pelos perfis de animação e pelos Resources.
+
+A geometria é calculada em coordenadas de mundo. O VFX pode ter escala e pivô próprios. F6 mostra a geometria usada para dano. Consulte [básicos](hero-basic-attacks.html), [skills](hero-skills.html) e [VFX](vfx-2.0/README.md).
