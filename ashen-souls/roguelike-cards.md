@@ -1,6 +1,6 @@
 # Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.3
 
-**14/12/2026 — Catálogo vigente de 47 cartas; World Events removidos do sistema de cartas por decisão de design.** Refatoração do runtime e aceite pendentes. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
+**15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion autorizada para implementação experimental, pendente de validação e aceite. As definições anteriores de mira e das cartas substituídas ainda requerem reconciliação documental com o runtime relatado pelo desenvolvedor. [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
 
 ## Soul Bar
 Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
@@ -14,17 +14,17 @@ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não 
 ## 1. Catálogo inicial e pesos de categoria
 | Categoria | Quantidade | Peso-base |
 |---|---:|---:|
-| Active Offensive | 6 | 20 |
+| Active Offensive | 7 | 20 |
 | Active Support | 6 | 15 |
 | Passive Hero | 12 | 25 |
 | Passive Tower | 6 | 10 |
 | Hero Recruitment | 14 | 10 |
 | Soul Contract | 3 | 15 |
-| Total | 47 | 95 |
+| Total | 48 | 95 |
 
-Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 30 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base permanecem relativos e normalizados dinamicamente sobre a soma 95 (antes de ajustes contextuais). IDs estáveis, dados e textos localizáveis.
+Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 31 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base permanecem relativos e normalizados dinamicamente sobre a soma 95 (antes de ajustes contextuais). IDs estáveis, dados e textos localizáveis.
 
-## 2. Active Offensive (6)
+## 2. Active Offensive (7)
 | Carta | PT-BR | Efeito | Raio |
 |---|---|---|---|
 | Meteor Shower | Chuva de Meteoros | 5 de dano por inimigo; impacto único | 100 px |
@@ -33,6 +33,7 @@ Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe
 | Divine Judgment | Julgamento Divino | 6 de dano; 12 contra chefes; impacto único | 70 px |
 | Abyssal Rift | Fenda Abissal | 1,5 de dano por pulso de 1 s; 8 s, 8 pulsos | 120 px |
 | Arrow Rain | Chuva de Flechas | 3 de dano por pulso de 1 s; 3 s, 3 pulsos | 75 px |
+| Time Distortion | Distorção Temporal | Controle global de movimentação por 8 s; ver especificação abaixo | Arena inteira |
 
 Dano fixo de carta, não multiplicado automaticamente pelo ATK de um herói. Círculo direcionado pelo mouse, sem fogo amigo. Impactos únicos atingem inimigos vivos dentro da geometria; danos distintos de Divine Judgment para comum/chefe não se somam. Áreas persistentes fixas, pulsos após 1 s de simulação ativa até e incluindo duração, sem impacto adicional em t=0. Reavaliar candidatos a cada pulso. Reutilizar resolver compartilhado, sem status negativos, DoT vinculado à entidade, slow, root, corrosão ou vulnerabilidade nos comuns. Áreas distintas coexistem e aplicam hits independentes, conforme contrato Persistent Damage Area. Limites técnicos de alvos/áreas ainda sujeitos a stress test, sem importar automaticamente o cap de skills dos heróis; intenção aprovada é atingir todos os alvos abrangidos. Nenhuma nova invocação de herói por habilidade ofensiva.
 
@@ -149,7 +150,7 @@ Soul Bar completa → simulação pausada → três cartas estáveis → escolhe
 [Mastery Tree 3.0](mastery-tree.md): Soul Attunement I/II −5% limiar por etapa, Spell Power I/II +10% dano de carta ofensiva por etapa, Blessed Recovery +10% cura de carta de suporte, Expanded Magic +10% raio de carta direcionada. Somar percentuais de mesmo atributo com relíquias, sem gasto de Ashes ou alteração do número de cartas. Redução total do limiar limitada a 30%. Soul Wisdom +15% XP coletiva. Ver resolver e caps.
  
 ## 11. Validação e balanceamento
-47 IDs distintos em seis categorias; confirmar contagem por categoria, efeito real, alvo/geometria, limite e acumulação por carta; testar classes melee/ranged, recrutamento posterior, XP fracionária, HP perdido, regeneração, cooldown independente, buffs idênticos, sobreposição de áreas e ausência de status nos comuns. Simular distribuição de pesos por profundidade e estado de combate, exclusão de cap/duplicatas e ausência dos quatro IDs de evento, três opções elegíveis, inexistência de garantia contextual e contratos exatos. Verificar cancelamento de mira sem reroll, clique duplo, pausa real, excedente, fila e derrota/vitória. Hero Lab usa lógica real e não concede progresso permanente. Medir recrutamento vs passivas (risco de recrutamento dominar cedo), dano/tempo de chefes, capacidade de recuperação e desempenho de áreas. Valores de dano, cura, alcance, duração, cap e pesos são aprovados como baseline para playtest, não balanceamento final. Limites globais e composição de atributos seguem sujeitos à especificação; eventos têm documentação independente.
+48 IDs previstos no catálogo de design em seis categorias; confirmar contagem por categoria, efeito real, alvo/geometria, limite e acumulação por carta; testar classes melee/ranged, recrutamento posterior, XP fracionária, HP perdido, regeneração, cooldown independente, buffs idênticos, sobreposição de áreas e ausência de status nos comuns. Simular distribuição de pesos por profundidade e estado de combate, exclusão de cap/duplicatas e ausência dos quatro IDs de evento, três opções elegíveis, inexistência de garantia contextual e contratos exatos. Verificar cancelamento de mira sem reroll, clique duplo, pausa real, excedente, fila e derrota/vitória. Hero Lab usa lógica real e não concede progresso permanente. Medir recrutamento vs passivas (risco de recrutamento dominar cedo), dano/tempo de chefes, capacidade de recuperação e desempenho de áreas. Valores de dano, cura, alcance, duração, cap e pesos são aprovados como baseline para playtest, não balanceamento final. Limites globais e composição de atributos seguem sujeitos à especificação; eventos têm documentação independente.
 
 
 ## P14.3 — Ajuste experimental da capacidade da Soul Bar (14/12/2026)
@@ -169,3 +170,30 @@ O desenvolvedor aprovou integralmente P14.3 e oficializou capacidade inicial 10 
 ## Atlas de ilustrações das cartas (15/12/2026)
 
 As 30 cartas de efeitos ativos/passivos têm mapeamento visual em [Card illustrations atlas](card-illustrations.md) e [manifesto JSON](card-illustrations-manifest.json): 4 × 8 células de 64 × 64, índices 0–29 ocupados e 30–31 vazios. Heróis e contratos usam assets separados. Esta referência não altera o catálogo, os efeitos ou o estado de implementação.
+
+
+## Time Distortion — nova carta experimental (15/12/2026)
+
+Estado: design autorizado para implementação pelo desenvolvedor; runtime e aceite pendentes. Esta seção prevalece sobre regras anteriores de mira, dano obrigatório ou ausência de controle nos inimigos comuns exclusivamente para Time Distortion. Não autoriza a reintrodução de um framework de status. Black Hole e Freeze foram relatados pelo desenvolvedor como implementados e com bom desempenho, sem queda de FPS percebida; não há benchmark independente nesta revisão. As descrições antigas de Abyssal Rift/Divine Judgment e mira no restante deste arquivo são anteriores às mudanças relatadas; a reconciliação completa fica pendente, sem alterar outras cartas nesta etapa.
+
+| Propriedade | Baseline experimental configurável |
+|---|---|
+| ID novo | time_distortion (adaptar à convenção vigente, sem alterar IDs existentes) |
+| Categoria | Active Offensive |
+| Alcance | Arena inteira; sem raio ou mira |
+| Duração | 8 s de simulação ativa |
+| Velocidade de locomoção dos comuns | Valor absoluto de 20 px/s, independentemente da velocidade original |
+| Chefes | 50% da velocidade normal de locomoção, sem mudar sua IA |
+| Dano | Nenhum |
+| Reaplicação | Renovar duração efetiva, sem multiplicar lentidão |
+| Visual | Overlay roxo semitransparente; vinheta/pulso sutis opcionais; aberração cromática opcional desligada por padrão |
+
+**EN:** Slows all regular enemies to a crawl and halves boss movement speed for 8 seconds. Heroes are unaffected.
+
+**PT-BR:** Reduz a movimentação de todos os inimigos comuns a uma velocidade muito baixa e diminui pela metade a velocidade de movimento dos chefes durante 8 segundos. Heróis não são afetados.
+
+- Ativação automática ao retomar a simulação após seleção/consumo da carta, preservando a fila de escolhas existente. Afeta inimigos presentes e futuros durante a duração. Sem dano, alteração de frequência de ataques, cooldowns, tempo global, spawn ou atributos permanentes. Heróis, aliados e torre mantêm comportamento normal.
+- Um único estado/tempo de expiração por arena, consultado no loop de movimentação existente E11. Nenhum node, timer, status, busca espacial ou material novo por inimigo. Restaurar velocidade original automaticamente quando inativo. Freeze (imobilização) tem prioridade; Black Hole mantém deslocamento forçado aprovado e não recebe multiplicador adicional. Preservar E08.1, colisões, congestionamento e limites de movimento.
+- Filtro visual sobre cenário, torre e inimigos; heróis, invocações aliadas e HUD mantêm cores normais. Reutilizar camadas existentes quando possível; preservar ordenação/oclusão entre personagens, hit flash e Freeze. Evitar SubViewport adicional ou múltiplas passagens; alternativa barata de modulação compartilhada quando necessária. Não alterar gameplay para resolver a apresentação. Aberração cromática leve apenas como opção, desligada por padrão; sem blur, distorção pesada ou luzes extras. Limpar filtro no fim do efeito/run e respeitar pausa.
+- Echo of Eternity modifica duração conforme resolver vigente. Sem raio ou dano, não recebe modificadores desses atributos. Preservar pesos de categoria (20 para Active Offensive, soma geral 95), adicionar uma carta ao sorteio interno existente, sem remover cartas ou criar categoria. Catálogo alvo 48 IDs, 7 ofensivas e 31 efeitos ativos/passivos; não confundir com atlas histórico de 30 ilustrações. Arte provisória até asset definitivo, sem sobrescrever artes existentes.
+- Hero Lab e partida real usam a mesma implementação. Expor duração, velocidade absoluta dos comuns, fator de movimento dos chefes, cor, opacidade e opções de filtro na Godot. Validação manual F5: inimigos de velocidades distintas, novos spawns, chefes, interação com Freeze/Black Hole, pausa, reaplicação, cleanup, heróis/HUD sem filtro e desempenho em cenários existentes de centenas de comuns. Meta de 500 a 60 FPS permanece sujeita a validação quantitativa; não afirmar desempenho sem medição. Sem migração de saves, sem avanço de etapa sem aceite.
