@@ -1,0 +1,1298 @@
+{
+  "version": "2026-12-15",
+  "note": "Design/showroom, not runtime IDs or verified implementation. Update catalog.json and cards/catalog.md together; balance rules in ../roguelike-cards.md.",
+  "categories": [
+    {
+      "id": "offensive",
+      "en": "Offensive",
+      "pt": "Ofensiva",
+      "count": 7,
+      "color": "#e89b86",
+      "symbol": "⚔"
+    },
+    {
+      "id": "support",
+      "en": "Support",
+      "pt": "Suporte",
+      "count": 6,
+      "color": "#8ed8b0",
+      "symbol": "✦"
+    },
+    {
+      "id": "hero",
+      "en": "Hero Upgrade",
+      "pt": "Melhoria de Herói",
+      "count": 12,
+      "color": "#a4bedb",
+      "symbol": "♟"
+    },
+    {
+      "id": "tower",
+      "en": "Tower Upgrade",
+      "pt": "Melhoria da Torre",
+      "count": 6,
+      "color": "#e0bd78",
+      "symbol": "♜"
+    },
+    {
+      "id": "recruitment",
+      "en": "Recruitment",
+      "pt": "Recrutamento",
+      "count": 14,
+      "color": "#c9a3e5",
+      "symbol": "♟"
+    },
+    {
+      "id": "contract",
+      "en": "Soul Contract",
+      "pt": "Contrato de Alma",
+      "count": 3,
+      "color": "#c8a7e9",
+      "symbol": "✧"
+    }
+  ],
+  "cards": [
+    {
+      "id": "meteor-shower",
+      "category": "offensive",
+      "title": {
+        "en": "Meteor Shower",
+        "pt": "Chuva de Meteoros"
+      },
+      "description": {
+        "en": "Calls down 5 meteors at random locations across the battlefield.",
+        "pt": "Invoca 5 meteoros em locais aleatórios do campo de batalha."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 0,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "5 impacts / 3 s; 5 damage each; radius 100 px; overlapping hits allowed.",
+      "demo": {
+        "sprite": {
+          "file": "vfx/meteor-shower.png",
+          "cell": [
+            96,
+            96
+          ],
+          "columns": 8,
+          "frames": 25,
+          "fps": 24,
+          "scale": 2
+        },
+        "mode": "meteor",
+        "count": 5,
+        "duration": 3,
+        "tower": false
+      }
+    },
+    {
+      "id": "thunderstrike",
+      "category": "offensive",
+      "title": {
+        "en": "Thunderstrike",
+        "pt": "Golpe Trovejante"
+      },
+      "description": {
+        "en": "Strikes the largest group of enemies with a powerful lightning bolt.",
+        "pt": "Atinge a maior concentração de inimigos com um poderoso raio."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 1,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "12 damage; radius 40 px; single impact.",
+      "demo": {
+        "sprite": {
+          "file": "vfx/thunderstrike.png",
+          "cell": [
+            96,
+            128
+          ],
+          "columns": 8,
+          "frames": 16,
+          "fps": 24,
+          "scale": 2
+        },
+        "mode": "single",
+        "tower": false
+      }
+    },
+    {
+      "id": "inferno",
+      "category": "offensive",
+      "title": {
+        "en": "Inferno",
+        "pt": "Inferno"
+      },
+      "description": {
+        "en": "Engulfs the largest group of enemies in flames for 6 seconds.",
+        "pt": "Envolve a maior concentração de inimigos em chamas durante 6 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 2,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "2 damage every 1 s; 6 s; radius 85 px.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "freeze",
+      "category": "offensive",
+      "title": {
+        "en": "Freeze",
+        "pt": "Congelamento"
+      },
+      "description": {
+        "en": "Freezes enemies around the tower for 5 seconds. Frozen enemies take 20% increased damage.",
+        "pt": "Congela os inimigos ao redor da torre por 5 segundos. Inimigos congelados recebem 20% a mais de dano."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 3,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Radius 200 px; common enemies present on activation; no bosses; movement blocked, attacks unchanged; refresh, no stacking.",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "black-hole",
+      "category": "offensive",
+      "title": {
+        "en": "Black Hole",
+        "pt": "Buraco Negro"
+      },
+      "description": {
+        "en": "Creates a black hole that pulls nearby enemies toward its center, damaging them every 0.5 seconds for 8 seconds.",
+        "pt": "Cria um buraco negro que atrai inimigos próximos para seu centro, causando dano a cada 0,5 segundo durante 8 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 4,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Radius 160 px; 0.75 damage every 0.5 s; 16 pulses; pull 80 px/s; minimum radius 12 px; bosses take damage but are not pulled.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "arrow-rain",
+      "category": "offensive",
+      "title": {
+        "en": "Arrow Rain",
+        "pt": "Chuva de Flechas"
+      },
+      "description": {
+        "en": "Showers the largest group of enemies with arrows for 3 seconds.",
+        "pt": "Dispara uma chuva de flechas sobre a maior concentração de inimigos durante 3 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 5,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "3 damage every 1 s; 3 s; radius 75 px.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "time-distortion",
+      "category": "offensive",
+      "title": {
+        "en": "Time Distortion",
+        "pt": "Distorção Temporal"
+      },
+      "description": {
+        "en": "Slows all regular enemies to a crawl and halves boss movement speed for 8 seconds. Heroes are unaffected.",
+        "pt": "Reduz a movimentação de todos os inimigos comuns a uma velocidade muito baixa e diminui pela metade a velocidade de movimento dos chefes durante 8 segundos. Heróis não são afetados."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 30,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Global; 8 s; commons 20 px/s; bosses 50%; no damage; pending runtime validation.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "divine-healing",
+      "category": "support",
+      "title": {
+        "en": "Divine Healing",
+        "pt": "Cura Divina"
+      },
+      "description": {
+        "en": "All living heroes recover 10% of their Max HP every second for 10 seconds.",
+        "pt": "Todos os heróis vivos recuperam 10% do HP máximo por segundo durante 10 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 6,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Global; 10 pulses; no resurrection.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "sacred-ground",
+      "category": "support",
+      "title": {
+        "en": "Sacred Ground",
+        "pt": "Solo Sagrado"
+      },
+      "description": {
+        "en": "Fully heals all heroes within an area centered on the largest group of wounded heroes.",
+        "pt": "Restaura completamente o HP dos heróis em uma área centrada na maior concentração de heróis feridos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 7,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Instant; radius 100 px; tie: largest total proportional HP deficit.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "battle-fury",
+      "category": "support",
+      "title": {
+        "en": "Battle Fury",
+        "pt": "Fúria de Batalha"
+      },
+      "description": {
+        "en": "All living heroes gain +30% ATK and +20% ATK SPD for 10 seconds.",
+        "pt": "Todos os heróis vivos recebem +30% ATK e +20% ATK SPD durante 10 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 8,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Global; refresh duration; no Skill CDR change.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "guardians-blessing",
+      "category": "support",
+      "title": {
+        "en": "Guardian's Blessing",
+        "pt": "Bênção do Guardião"
+      },
+      "description": {
+        "en": "Grants all living heroes 40% damage reduction for 8 seconds.",
+        "pt": "Concede 40% de redução de dano a todos os heróis vivos durante 8 segundos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 9,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Global; 40 percentage points subject to existing 60% total cap; refresh.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "tower-restoration",
+      "category": "support",
+      "title": {
+        "en": "Tower Restoration",
+        "pt": "Restauração da Torre"
+      },
+      "description": {
+        "en": "Instantly restores 30% of the tower's Max HP.",
+        "pt": "Restaura instantaneamente 30% do HP máximo da torre."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 10,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Instant; capped at max HP; no revival.",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "arcane-renewal",
+      "category": "support",
+      "title": {
+        "en": "Arcane Renewal",
+        "pt": "Renovação Arcana"
+      },
+      "description": {
+        "en": "Instantly recharges all living heroes' special abilities.",
+        "pt": "Recarrega instantaneamente as habilidades especiais de todos os heróis vivos."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 11,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Global; normal activation requirements remain.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "vitality",
+      "category": "hero",
+      "title": {
+        "en": "Vitality",
+        "pt": "Vitalidade"
+      },
+      "description": {
+        "en": "Increases heroes' Max HP by 10%.",
+        "pt": "Aumenta o HP máximo dos heróis em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 12,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "Preserve missing absolute HP.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "warriors-might",
+      "category": "hero",
+      "title": {
+        "en": "Warrior's Might",
+        "pt": "Poder do Guerreiro"
+      },
+      "description": {
+        "en": "Increases heroes' ATK by 10%.",
+        "pt": "Aumenta o ATK dos heróis em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 13,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "battle-tempo",
+      "category": "hero",
+      "title": {
+        "en": "Battle Tempo",
+        "pt": "Ritmo de Batalha"
+      },
+      "description": {
+        "en": "Increases heroes' basic attack speed by 10%.",
+        "pt": "Aumenta a velocidade de ataque básico dos heróis em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 14,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "ATK SPD only.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "swift-souls",
+      "category": "hero",
+      "title": {
+        "en": "Swift Souls",
+        "pt": "Almas Velozes"
+      },
+      "description": {
+        "en": "Increases heroes' movement speed by 10%.",
+        "pt": "Aumenta a velocidade de movimento dos heróis em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 15,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "extended-reach",
+      "category": "hero",
+      "title": {
+        "en": "Extended Reach",
+        "pt": "Alcance Ampliado"
+      },
+      "description": {
+        "en": "Increases heroes' attack reach by 10%.",
+        "pt": "Aumenta o alcance de ataque dos heróis em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 16,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "arcane-mastery",
+      "category": "hero",
+      "title": {
+        "en": "Arcane Mastery",
+        "pt": "Maestria Arcana"
+      },
+      "description": {
+        "en": "Reduces heroes' special ability cooldowns by an additional 5 percentage points.",
+        "pt": "Aumenta a redução de recarga das habilidades especiais em 5 pontos percentuais."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 17,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "Skill CDR cap 50%.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "soul-growth",
+      "category": "hero",
+      "title": {
+        "en": "Soul Growth",
+        "pt": "Crescimento da Alma"
+      },
+      "description": {
+        "en": "Increases shared XP received by heroes by 20%.",
+        "pt": "Aumenta a XP coletiva recebida pelos heróis em 20%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 18,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "iron-will",
+      "category": "hero",
+      "title": {
+        "en": "Iron Will",
+        "pt": "Vontade de Ferro"
+      },
+      "description": {
+        "en": "Grants heroes an additional 5 percentage points of damage reduction.",
+        "pt": "Concede aos heróis 5 pontos percentuais adicionais de redução de dano."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 19,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "Global cap 60%.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "vanguard",
+      "category": "hero",
+      "title": {
+        "en": "Vanguard",
+        "pt": "Vanguarda"
+      },
+      "description": {
+        "en": "Increases melee heroes' Max HP by 20%.",
+        "pt": "Aumenta o HP máximo dos heróis corpo a corpo em 20%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 20,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 2,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "marksmans-focus",
+      "category": "hero",
+      "title": {
+        "en": "Marksman's Focus",
+        "pt": "Foco do Atirador"
+      },
+      "description": {
+        "en": "Increases ranged heroes' basic attack damage by 20%.",
+        "pt": "Aumenta o dano dos ataques básicos dos heróis à distância em 20%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 21,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 2,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "sacred-devotion",
+      "category": "hero",
+      "title": {
+        "en": "Sacred Devotion",
+        "pt": "Devoção Sagrada"
+      },
+      "description": {
+        "en": "Increases healing provided by heroes' abilities by 20%.",
+        "pt": "Aumenta a cura proporcionada pelas habilidades dos heróis em 20%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 22,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 2,
+      "technical": "Hero abilities only.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "giant-slayer",
+      "category": "hero",
+      "title": {
+        "en": "Giant Slayer",
+        "pt": "Matador de Gigantes"
+      },
+      "description": {
+        "en": "Increases damage dealt by heroes to bosses by 15%.",
+        "pt": "Aumenta o dano causado pelos heróis contra chefes em 15%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 23,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "fortification",
+      "category": "tower",
+      "title": {
+        "en": "Fortification",
+        "pt": "Fortificação"
+      },
+      "description": {
+        "en": "Increases the tower's Max HP by 15%.",
+        "pt": "Aumenta o HP máximo da torre em 15%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 24,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "Preserve missing absolute HP.",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "tower-might",
+      "category": "tower",
+      "title": {
+        "en": "Tower Might",
+        "pt": "Poder da Torre"
+      },
+      "description": {
+        "en": "Increases the tower's damage by 15%.",
+        "pt": "Aumenta o dano da torre em 15%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 25,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "rapid-fire",
+      "category": "tower",
+      "title": {
+        "en": "Rapid Fire",
+        "pt": "Disparo Rápido"
+      },
+      "description": {
+        "en": "Increases the tower's attack speed by 10%.",
+        "pt": "Aumenta a velocidade de ataque da torre em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 26,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 5,
+      "technical": "",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "watchtower",
+      "category": "tower",
+      "title": {
+        "en": "Watchtower",
+        "pt": "Torre de Vigia"
+      },
+      "description": {
+        "en": "Increases the tower's attack range by 10%.",
+        "pt": "Aumenta o alcance de ataque da torre em 10%."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 27,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "reinforced-walls",
+      "category": "tower",
+      "title": {
+        "en": "Reinforced Walls",
+        "pt": "Muralhas Reforçadas"
+      },
+      "description": {
+        "en": "Grants the tower an additional 5 percentage points of damage reduction.",
+        "pt": "Concede à torre 5 pontos percentuais adicionais de redução de dano."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 28,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 3,
+      "technical": "Global cap 60%.",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "sacred-repairs",
+      "category": "tower",
+      "title": {
+        "en": "Sacred Repairs",
+        "pt": "Reparos Sagrados"
+      },
+      "description": {
+        "en": "Regenerates 0.5% of the tower's Max HP every second.",
+        "pt": "Regenera 0,5% do HP máximo da torre por segundo."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "images/cards-illustrations.png",
+        "frame": 29,
+        "columns": 4,
+        "rows": 8,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "cap": 2,
+      "technical": "Active simulation time.",
+      "demo": {
+        "tower": true
+      }
+    },
+    {
+      "id": "reincarnate-knight",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Knight",
+        "pt": "Reencarnar Cavaleiro"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Knight to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Cavaleiro para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/knight.png"
+      },
+      "technical": "Tier 1; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-archer",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Archer",
+        "pt": "Reencarnar Arqueiro"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Archer to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Arqueiro para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/archer.png"
+      },
+      "technical": "Tier 1; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-mage",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Mage",
+        "pt": "Reencarnar Mago"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Mage to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Mago para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/mage.png"
+      },
+      "technical": "Tier 1; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-assassin",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Assassin",
+        "pt": "Reencarnar Assassino"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Assassin to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Assassino para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/assassin.png"
+      },
+      "technical": "Tier 1; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-guardian",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Guardian",
+        "pt": "Reencarnar Guardião"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Guardian to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Guardião para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/guardian.png"
+      },
+      "technical": "Tier 2; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-barbarian",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Barbarian",
+        "pt": "Reencarnar Bárbaro"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Barbarian to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Bárbaro para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/barbarian.png"
+      },
+      "technical": "Tier 2; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-cleric",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Cleric",
+        "pt": "Reencarnar Clérigo"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Cleric to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Clérigo para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/cleric.png"
+      },
+      "technical": "Tier 2; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-firemage",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Firemage",
+        "pt": "Reencarnar Mago de Fogo"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Firemage to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Mago de Fogo para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/firemage.png"
+      },
+      "technical": "Tier 2; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-bard",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Bard",
+        "pt": "Reencarnar Bardo"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Bard to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Bardo para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/bard.png"
+      },
+      "technical": "Tier 2; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-paladin",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Paladin",
+        "pt": "Reencarnar Paladino"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Paladin to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Paladino para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/paladin.png"
+      },
+      "technical": "Tier 3; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-lancer",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Lancer",
+        "pt": "Reencarnar Lanceiro"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Lancer to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Lanceiro para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/lancer.png"
+      },
+      "technical": "Tier 3; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-druid",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Druid",
+        "pt": "Reencarnar Druida"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Druid to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Druida para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/druid.png"
+      },
+      "technical": "Tier 3; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-necromancer",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Necromancer",
+        "pt": "Reencarnar Necromante"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Necromancer to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Necromante para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/necromancer.png"
+      },
+      "technical": "Tier 3; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "reincarnate-alchemist",
+      "category": "recruitment",
+      "title": {
+        "en": "Reincarnate Alchemist",
+        "pt": "Reencarnar Alquimista"
+      },
+      "description": {
+        "en": "Reincarnates a Level 1 Alchemist to fight alongside your heroes.",
+        "pt": "Reencarna um herói de nível 1 da classe Alquimista para lutar ao lado dos seus heróis."
+      },
+      "art": {
+        "type": "image",
+        "file": "../heroes/individual/alchemist.png"
+      },
+      "technical": "Tier 3; XP 0; existing modifiers apply.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "common-soul-contract",
+      "category": "contract",
+      "title": {
+        "en": "Common Soul Contract",
+        "pt": "Contrato de Alma Comum"
+      },
+      "description": {
+        "en": "Reincarnates a random Tier 1 hero at Level 1.",
+        "pt": "Reencarna um herói aleatório de Tier 1 no nível 1."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "../visual-assets/png/resources/ashes-souls-gold-contracts.png",
+        "frame": 3,
+        "columns": 3,
+        "rows": 2,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Exact tier; free; resolves automatically.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "rare-soul-contract",
+      "category": "contract",
+      "title": {
+        "en": "Rare Soul Contract",
+        "pt": "Contrato de Alma Raro"
+      },
+      "description": {
+        "en": "Reincarnates a random Tier 2 hero at Level 1.",
+        "pt": "Reencarna um herói aleatório de Tier 2 no nível 1."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "../visual-assets/png/resources/ashes-souls-gold-contracts.png",
+        "frame": 4,
+        "columns": 3,
+        "rows": 2,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Exact tier; free; resolves automatically.",
+      "demo": {
+        "tower": false
+      }
+    },
+    {
+      "id": "epic-soul-contract",
+      "category": "contract",
+      "title": {
+        "en": "Epic Soul Contract",
+        "pt": "Contrato de Alma Épico"
+      },
+      "description": {
+        "en": "Reincarnates a random Tier 3 hero at Level 1.",
+        "pt": "Reencarna um herói aleatório de Tier 3 no nível 1."
+      },
+      "art": {
+        "type": "atlas",
+        "file": "../visual-assets/png/resources/ashes-souls-gold-contracts.png",
+        "frame": 5,
+        "columns": 3,
+        "rows": 2,
+        "cell": [
+          64,
+          64
+        ]
+      },
+      "technical": "Exact tier; free; resolves automatically.",
+      "demo": {
+        "tower": false
+      }
+    }
+  ]
+}
