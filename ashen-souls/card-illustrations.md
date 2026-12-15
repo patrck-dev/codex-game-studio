@@ -5,11 +5,11 @@
 ## Arquivo e geometria
 
 - Arquivo original: `cards-illustrations.png` (PNG indexado com transparência binária; 256 × 512 px).
-- SHA-256 do original: `933619d920a50b66bed7b6a0d78767da39d0d23ed2de45e3286235b47621b00f`.
+- SHA-256 do original: `42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5`.
 - Grade: 4 colunas × 8 linhas; célula 64 × 64 px; sem espaçamento entre células ou offset externo.
-- Origem superior esquerda; frame, linha e coluna começam em zero. Ordem por linha, da esquerda para a direita. 30 células ocupadas; frames 30 e 31 totalmente transparentes.
+- Origem superior esquerda; frame, linha e coluna começam em zero. Ordem por linha, da esquerda para a direita. 31 células ocupadas; frame 31 reservado/vazio.
 - Manifesto de máquina: [card-illustrations-manifest.json](card-illustrations-manifest.json). `asset_key` é a chave do asset, não uma afirmação sobre os IDs internos existentes no runtime.
-- O PNG original foi verificado no arquivo anexado pelo desenvolvedor. Caso ainda não esteja disponível no checkout local, importar esse arquivo sem recorte ou reordenação e conferir o hash acima antes da integração.
+- PNG atualizado no repositório: [cards/images/cards-illustrations.png](cards/images/cards-illustrations.png). Importar sem recorte ou reordenação e conferir o hash acima.
 
 ## Mapeamento exato
 
@@ -18,8 +18,8 @@
 | 0 | 0 | 0 | Meteor Shower | active-offensive | `Rect2i(0, 0, 64, 64)` |
 | 1 | 0 | 1 | Thunderstrike | active-offensive | `Rect2i(64, 0, 64, 64)` |
 | 2 | 0 | 2 | Inferno | active-offensive | `Rect2i(128, 0, 64, 64)` |
-| 3 | 0 | 3 | Divine Judgment | active-offensive | `Rect2i(192, 0, 64, 64)` |
-| 4 | 1 | 0 | Abyssal Rift | active-offensive | `Rect2i(0, 64, 64, 64)` |
+| 3 | 0 | 3 | Freeze | active-offensive | `Rect2i(192, 0, 64, 64)` |
+| 4 | 1 | 0 | Black Hole | active-offensive | `Rect2i(0, 64, 64, 64)` |
 | 5 | 1 | 1 | Arrow Rain | active-offensive | `Rect2i(64, 64, 64, 64)` |
 | 6 | 1 | 2 | Divine Healing | active-support | `Rect2i(128, 64, 64, 64)` |
 | 7 | 1 | 3 | Sacred Ground | active-support | `Rect2i(192, 64, 64, 64)` |
@@ -45,11 +45,14 @@
 | 27 | 6 | 3 | Watchtower | passive-tower | `Rect2i(192, 384, 64, 64)` |
 | 28 | 7 | 0 | Reinforced Walls | passive-tower | `Rect2i(0, 448, 64, 64)` |
 | 29 | 7 | 1 | Sacred Repairs | passive-tower | `Rect2i(64, 448, 64, 64)` |
-| 30 | 7 | 2 | Vazio | — | `Rect2i(128, 448, 64, 64)` |
+| 30 | 7 | 2 | Time Distortion | active-offensive | `Rect2i(128, 448, 64, 64)` |
 | 31 | 7 | 3 | Vazio | — | `Rect2i(192, 448, 64, 64)` |
 
 ## Integração Godot
 
-Usar uma única textura compartilhada e uma `AtlasTexture` por ilustração, com região exata de 64 × 64. Fórmula: `x = (frame % 4) * 64`, `y = floor(frame / 4) * 64`. Ativar `filter_clip` na AtlasTexture e manter filtro nearest no controle que desenha a imagem. Não usar recorte automático da área opaca, margem adicional, rotação, reordenação ou duplicação do PNG. Vincular as chaves de asset aos IDs reais do catálogo de cartas (não inferir IDs internos a partir dos nomes traduzidos). Não confundir Divine Judgment de carta com skill de herói. Resolver o caminho real do asset no projeto Godot antes de integrar; este documento não presume que o PNG foi importado no runtime.
+Usar uma única textura compartilhada e uma `AtlasTexture` por ilustração, com região exata de 64 × 64. Fórmula: `x = (frame % 4) * 64`, `y = floor(frame / 4) * 64`. Ativar `filter_clip` na AtlasTexture e manter filtro nearest no controle que desenha a imagem. Não usar recorte automático da área opaca, margem adicional, rotação, reordenação ou duplicação do PNG. Vincular as chaves de asset aos IDs reais do catálogo de cartas (não inferir IDs internos a partir dos nomes traduzidos). Freeze e Black Hole substituem as cartas anteriores; mapear chaves aos IDs efetivamente usados no runtime. Resolver o caminho real do asset no projeto Godot antes de integrar; este documento não presume que o PNG foi importado no runtime.
 
-As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; preservar seus assets próprios. World Events não são cartas. Nunca usar frames vazios como cartas. Validar visualmente os 30 mapeamentos na UI, especialmente transições de linha (3/4, 15/16, 23/24, 27/28). Não alterar catálogo de ícones legados nem regras de combate por consequência.
+As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; preservar seus assets próprios. World Events não são cartas. Nunca usar frames vazios como cartas. Validar visualmente os 31 mapeamentos na UI, especialmente transições de linha (3/4, 15/16, 23/24, 27/28). Não alterar catálogo de ícones legados nem regras de combate por consequência.
+
+
+[Card Showroom](cards/index.html) · [Catálogo bilíngue](cards/catalog.md) · [Dados do showroom](cards/catalog.json).
