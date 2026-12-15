@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_filename": "cards-illustrations.png",
-  "source_sha256": "933619d920a50b66bed7b6a0d78767da39d0d23ed2de45e3286235b47621b00f",
+  "source_sha256": "42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5",
   "sheet_size": [
     256,
     512
@@ -21,7 +21,6 @@
     "height"
   ],
   "empty_frames": [
-    30,
     31
   ],
   "cards": [
@@ -68,9 +67,9 @@
       ]
     },
     {
-      "name": "Divine Judgment",
+      "name": "Freeze",
       "category": "active-offensive",
-      "asset_key": "divine-judgment",
+      "asset_key": "freeze",
       "frame": 3,
       "column": 3,
       "row": 0,
@@ -82,9 +81,9 @@
       ]
     },
     {
-      "name": "Abyssal Rift",
+      "name": "Black Hole",
       "category": "active-offensive",
-      "asset_key": "abyssal-rift",
+      "asset_key": "black-hole",
       "frame": 4,
       "column": 0,
       "row": 1,
@@ -444,6 +443,21 @@
         64,
         64
       ]
+    },
+    {
+      "name": "Time Distortion",
+      "category": "active-offensive",
+      "asset_key": "time-distortion",
+      "frame": 30,
+      "column": 2,
+      "row": 7,
+      "region": [
+        128,
+        448,
+        64,
+        64
+      ]
     }
-  ]
+  ],
+  "source_path": "cards/images/cards-illustrations.png"
 }
