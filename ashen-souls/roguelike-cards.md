@@ -165,3 +165,7 @@ Conforme dados existentes confirmados pelo Codex, Mid teve redução efetiva de 
 ## P14.3 — Aceite e oficialização da Soul Bar (14/12/2026)
 
 O desenvolvedor aprovou integralmente P14.3 e oficializou capacidade inicial 10 Ashes e incremento +5 por escolha concluída. Substitui a curva +10 anterior; manter histórico para reprodução de baseline, sem modificar outras regras ou parâmetros. Evidência amostral não comprova pacing de jornada completa. P14.4 autorizada exclusivamente para desempenho e estabilidade, sem novo balanceamento. [Plano Operacional](operational-development-plan.md). Sem migração real.
+
+## Atlas de ilustrações das cartas (15/12/2026)
+
+As 30 cartas de efeitos ativos/passivos têm mapeamento visual em [Card illustrations atlas](card-illustrations.md) e [manifesto JSON](card-illustrations-manifest.json): 4 × 8 células de 64 × 64, índices 0–29 ocupados e 30–31 vazios. Heróis e contratos usam assets separados. Esta referência não altera o catálogo, os efeitos ou o estado de implementação.
