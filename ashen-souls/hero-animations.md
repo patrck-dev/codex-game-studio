@@ -121,3 +121,26 @@ HP zero: executar morte lógica imediatamente, uma única vez; invalidar alvo, s
 Knight básico usa os frames 3 e 4 a 10 FPS, com aplicação no frame 4. Guardian básico usa 12 FPS. Assassin, Barbarian, Bard, Paladin e Lancer básicos usam 16 FPS. Barbarian especial usa 12 FPS em loop. Lancer especial usa 11 FPS no herói, mantém o último frame durante a execução de 1,1 s e exibe o VFX a 34 FPS. Os demais valores são resolvidos pelos perfis de animação e pelos Resources.
 
 A geometria é calculada em coordenadas de mundo. O VFX pode ter escala e pivô próprios. F6 mostra a geometria usada para dano. Consulte [básicos](hero-basic-attacks.html), [skills](hero-skills.html) e [VFX](vfx-2.0/README.md).
+
+## Summon necro_skeleton — 15/12/2026
+
+**Design aprovado; integração Godot pendente.** Unidade aliada compartilhada por Raise the Dead (Necromancer) e Skeleton Army (carta). Não é herói recrutável, não possui classe, XP, nível, despertar, slot de herói nem progressão própria. Preservar lógica e parâmetros de combate existentes; perseguir autonomamente inimigos próximos e atacar em melee quando em alcance. Reutilizar o mesmo controlador, recurso e factory; origem da invocação é dado, não implementação separada.
+
+Assets entregues e conferidos visualmente e por dimensões (já presentes no checkout local segundo o desenvolvedor):
+- `res://assets/runtime/heroes/necro_skeleton.png` — 256 × 192, grade 4 × 3, células 64 × 64.
+- `res://assets/runtime/heroes/necro_skeleton-attack.png` — 256 × 256, grade 2 × 2, células 128 × 128.
+
+| Estado | Frames base zero, row-major | Observação |
+|---|---|---|
+| idle | 0, 1, 2, 3 | Loop |
+| run | 4, 5, 6, 7 | Loop |
+| hit | 8 | Pose de impacto; preservar hit flash e regras vigentes |
+| death | 9, 10 | Uma execução, dois frames, sem incluir o hit |
+| ignorar | 11 | Transparente |
+| attack | 0, 1, 2, 3 (sheet -attack) | Uma sequência completa por ataque; manter os quatro frames mesmo que poses se repitam |
+
+Usar filtro nearest, pivot nos pés e espelhamento horizontal; alinhar o pivot entre células 64 e 128 sem ampliar o tamanho aparente do esqueleto. Vincular dano a um único evento de ataque (sugerido frame 2 base zero, primeira pose de golpe, sujeito a validação da cadência existente). Não multiplicar dano por quatro nem alterar ATK SPD. FPS e evento de hit configuráveis; preservar a cadência atual. Ao morrer/expirar, desabilitar gameplay imediatamente e reproduzir os dois frames de morte conforme fluxo de cleanup vigente, sem repetir dano, invocação ou recompensa; cleanup terminal remove visuais. Reutilizar lógica de renderização/depth sorting por pés, inclusive torre e portais.
+
+Necromancer mantém as regras de Raise the Dead: um esqueleto por uso, até dois ativos por invocador conforme contrato vigente, 12s de vida, 40% do HP máximo e 50% do ATK do invocador como referência documentada (verificar runtime e modificadores). Skeleton Army invoca seis simultaneamente, uma unidade por portal, sem exigir Necromancer vivo. Não contabilizar as seis unidades contra o limite de dois da skill. Usar a mesma unidade, comportamento, atributos derivados e duração; para a carta sem invocador, proposta técnica inicial: usar snapshot configurável da classe Necromancer nível 1 pelo resolver existente, sem instanciar um herói, preservando modificadores aplicáveis. Não usar um herói aleatório nem alterar atributos do Necromancer; explicitar a resolução efetiva e validar no aceite. Preservar limites técnicos existentes, não consumir slots de herói. A carta deve gerar os seis em estado legal da partida; não elevar globalmente o limite da skill para seis.
+
+[Catálogo da carta](cards/catalog.md) · [Roguelike Cards](roguelike-cards.md) · [Hero Skills](hero-skills.html#necromancer).
