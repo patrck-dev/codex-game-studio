@@ -1,6 +1,6 @@
 # Ashen Souls — Soul Bar, Roguelike Cards & Active Spells 1.3
 
-**15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion autorizada para implementação experimental, pendente de validação e aceite. Ativação automática e substituições Freeze/Black Hole incorporadas à especificação de design; implementação e parâmetros exatos dependem dos relatórios do Codex. [Card Showroom](cards/index.html) · [Catálogo bilíngue](cards/catalog.md). [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
+**15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion implementada em caráter experimental, com aceite pendente. Ativação automática e substituições Freeze/Black Hole incorporadas à especificação de design; implementação e parâmetros exatos dependem dos relatórios do Codex. [Card Showroom](cards/index.html) · [Catálogo bilíngue](cards/catalog.md). [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
 
 ## Soul Bar
 Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
@@ -23,6 +23,8 @@ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não 
 | Total | 48 | 95 |
 
 Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 31 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base permanecem relativos e normalizados dinamicamente sobre a soma 95 (antes de ajustes contextuais). IDs estáveis, dados e textos localizáveis.
+
+As áreas de chão usam o raio como semieixo horizontal. O semieixo vertical usa 50% desse valor por padrão. Seleção automática, aplicação e representação visual usam a mesma geometria.
 
 ## 2. Active Offensive (7)
 | Carta | PT-BR | Efeito | Raio |
@@ -170,7 +172,7 @@ As 31 cartas de efeitos ativos/passivos têm mapeamento visual em [Card illustra
 
 ## Time Distortion — nova carta experimental (15/12/2026)
 
-Estado: design autorizado para implementação pelo desenvolvedor; runtime e aceite pendentes. Esta seção especifica a exceção de controle global Time Distortion. Não autoriza a reintrodução de um framework de status. Black Hole e Freeze foram relatados pelo desenvolvedor como implementados e com bom desempenho, sem queda de FPS percebida; não há benchmark independente nesta revisão. Freeze e Black Hole substituem as cartas anteriores conforme a seção 2.
+Estado: implementação experimental disponível pelo F5, com aceite pendente. Esta seção especifica a exceção de controle global Time Distortion. Não autoriza a reintrodução de um framework de status. Black Hole e Freeze foram relatados pelo desenvolvedor como implementados e com bom desempenho, sem queda de FPS percebida; não há benchmark independente nesta revisão. Freeze e Black Hole substituem as cartas anteriores conforme a seção 2.
 
 | Propriedade | Baseline experimental configurável |
 |---|---|
@@ -178,8 +180,8 @@ Estado: design autorizado para implementação pelo desenvolvedor; runtime e ace
 | Categoria | Active Offensive |
 | Alcance | Arena inteira; sem raio ou mira |
 | Duração | 8 s de simulação ativa |
-| Velocidade de locomoção dos comuns | Valor absoluto de 20 px/s, independentemente da velocidade original |
-| Chefes | 50% da velocidade normal de locomoção, sem mudar sua IA |
+| Velocidade de locomoção dos comuns | Valor absoluto de 5 px/s, independentemente da velocidade original |
+| Chefes | 15% da velocidade normal de locomoção, sem mudar sua IA |
 | Dano | Nenhum |
 | Reaplicação | Renovar duração efetiva, sem multiplicar lentidão |
 | Visual | Overlay roxo semitransparente; vinheta/pulso sutis opcionais; aberração cromática opcional desligada por padrão |
@@ -188,7 +190,7 @@ Estado: design autorizado para implementação pelo desenvolvedor; runtime e ace
 
 **PT-BR:** Reduz a movimentação de todos os inimigos comuns a uma velocidade muito baixa e diminui pela metade a velocidade de movimento dos chefes durante 8 segundos. Heróis não são afetados.
 
-- Ativação automática ao retomar a simulação após seleção/consumo da carta, preservando a fila de escolhas existente. Afeta inimigos presentes e futuros durante a duração. Sem dano, alteração de frequência de ataques, cooldowns, tempo global, spawn ou atributos permanentes. Heróis, aliados e torre mantêm comportamento normal.
+- Ativação automática ao retomar a simulação após seleção/consumo da carta, preservando a fila de escolhas existente. Afeta inimigos presentes e futuros durante a duração. Durante o efeito, comuns e chefes não iniciam ataques. Habilidades já iniciadas pelos chefes ficam suspensas até o efeito acabar. Projéteis em voo seguem seu trajeto. A caminhada dos comuns acompanha a velocidade reduzida. Heróis, aliados e torre mantêm comportamento normal.
 - Um único estado/tempo de expiração por arena, consultado no loop de movimentação existente E11. Nenhum node, timer, status, busca espacial ou material novo por inimigo. Restaurar velocidade original automaticamente quando inativo. Freeze (imobilização) tem prioridade; Black Hole mantém deslocamento forçado aprovado e não recebe multiplicador adicional. Preservar E08.1, colisões, congestionamento e limites de movimento.
 - Filtro visual sobre cenário, torre e inimigos; heróis, invocações aliadas e HUD mantêm cores normais. Reutilizar camadas existentes quando possível; preservar ordenação/oclusão entre personagens, hit flash e Freeze. Evitar SubViewport adicional ou múltiplas passagens; alternativa barata de modulação compartilhada quando necessária. Não alterar gameplay para resolver a apresentação. Aberração cromática leve apenas como opção, desligada por padrão; sem blur, distorção pesada ou luzes extras. Limpar filtro no fim do efeito/run e respeitar pausa.
 - Echo of Eternity modifica duração conforme resolver vigente. Sem raio ou dano, não recebe modificadores desses atributos. Preservar pesos de categoria (20 para Active Offensive, soma geral 95), adicionar uma carta ao sorteio interno existente, sem remover cartas ou criar categoria. Catálogo alvo 48 IDs, 7 ofensivas e 31 efeitos ativos/passivos; Atlas atualizado com 31 ilustrações; Time Distortion usa frame 30.
