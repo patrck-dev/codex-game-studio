@@ -794,3 +794,8 @@ Textos EN/PT-BR aprovados pelo desenvolvedor. Design atualizado no [catálogo](c
 ## Refinamento pós-P14 — summon compartilhado e VFX finais das cartas (15/12/2026)
 
 Implementar em etapa única as sete cartas ofensivas revisadas, os VFX de arena e a unidade compartilhada necro_skeleton de Skeleton Army e Necromancer. Seis portais e seis esqueletos por carta, dois pontos superiores atrás da torre; profundidade pelo ponto de chão. Novo sheet principal: idle 0–3, run 4–7, hit 8, death 9–10; attack 0–3 do sheet de 128px. [Contrato de animação](hero-animations.md#summon-necro_skeleton--15122026), [catálogo](cards/catalog.md), [regras](roguelike-cards.md). Showroom e atlas atualizados; runtime pendente. Preservar limites do Necromancer e parâmetros existentes; baseline sem invocador explícita e validada. F5, testes focais, sem migração, sem rebalanceamento adicional e sem avanço automático.
+
+
+## Refinamento pós-P14 — Horde & Army Rebalance 1.0 (15/12/2026)
+
+Direção aprovada pelo desenvolvedor: aumentar ação, resistência dos heróis/torre, densidade e recrutamento, com teto inicial configurável de **150 inimigos comuns vivos simultaneamente** nas partidas (não confundir com meta técnica ou benchmark histórico de 300 comuns + 10 heróis). [Plano dedicado e prompt inicial](horde-army-rebalance.md): HAR-01 a HAR-07, todos PLANEJADOS; iniciar somente HAR-01, demais etapas sujeitas a aceite explícito. Valores numéricos adicionais são baselines experimentais. Preservar E11/E08.1, cadências independentes, regras de Depth/chefes, saves e economia permanente; sem migração, build/exportação ou produção. Aceite histórico de P00–P14 permanece intacto.
