@@ -87,8 +87,8 @@ Total 630. Cadeia I–IV; 5 s base, 3,8 s final. Forgotten Hourglass aplica −2
 | Spell Power I | +10% dano de cartas Active Offensive | 100 |
 | Spell Power II | +10% dano de cartas Active Offensive | 240 |
 | Blessed Recovery | +10% cura produzida por cartas Active Support | 140 |
-| Expanded Magic | +10% raio de cartas ativas direcionadas | 180 |
-Total 1.000. Soul Attunement e Spell Power são cadeias I → II; Blessed Recovery e Expanded Magic independentes. Redução da Soul Bar modifica cada limiar base, preserva excedente e saldo permanente; não exibir números. Cura de cartas de suporte inclui Tower Restoration (convenção de escopo do efeito aprovado), não cura de skill de herói ou level up. Raio apenas em cartas direcionadas; texto e mira refletem geometria efetiva. Sempre três cartas, uma escolha, sem reroll, sem estoque de ativas.
+| Expanded Magic | +10% raio de cartas ativas com área | 180 |
+Total 1.000. Soul Attunement e Spell Power são cadeias I → II; Blessed Recovery e Expanded Magic independentes. Redução da Soul Bar modifica cada limiar base, preserva excedente e saldo permanente; não exibir números. Cura de cartas de suporte inclui Tower Restoration (convenção de escopo do efeito aprovado), não cura de skill de herói ou level up. O bônus de raio vale para cartas ativas com área e escala os dois semieixos usados na seleção automática, nos acertos e nos VFX. Sempre três cartas, uma escolha, sem reroll, sem estoque de ativas.
 
 ## 7. Relics
 | Slot desbloqueado | Ashes |
