@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-offensive-revision",
+  "version": "2026-12-15-offensive-skeleton-revision",
   "note": "Design/showroom, not runtime IDs or verified implementation. Update catalog.json and cards/catalog.md together; balance rules in ../roguelike-cards.md.",
   "categories": [
     {
@@ -173,7 +173,6 @@
         "duration": 5,
         "tower": false
       },
-      "artStatus": "placeholder",
       "legacyShowroomKey": "inferno"
     },
     {
@@ -278,7 +277,7 @@
           64
         ]
       },
-      "technical": "Six evenly spaced valid spawn points around tower; reuse Necromancer skeleton runtime, attributes, AI, lifetime; specific authorized summoning exception; capacity interaction to validate.",
+      "technical": "Six evenly spaced valid spawn points around tower; one shared Necromancer skeleton per summon VFX; rear two portals and units behind tower, other four in front according to ground position. Autonomous nearest-enemy pursuit and melee attack. Same unit, attributes and lifetime as Necromancer; not a hero. Shared animation specification in hero-animations.md.",
       "demo": {
         "sprite": {
           "file": "vfx/summon.png",
@@ -293,9 +292,20 @@
         },
         "mode": "summon",
         "count": 6,
-        "tower": true
+        "tower": true,
+        "unit": {
+          "file": "images/cards-illustrations.png",
+          "cell": [
+            64,
+            64
+          ],
+          "columns": 4,
+          "frame": 5,
+          "scale": 1.1,
+          "spawnFrame": 8
+        },
+        "hold": 3
       },
-      "artStatus": "placeholder",
       "legacyShowroomKey": "arrow-rain"
     },
     {
