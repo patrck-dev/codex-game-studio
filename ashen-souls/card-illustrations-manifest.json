@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_filename": "cards-illustrations.png",
-  "source_sha256": "42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5",
+  "source_sha256": "95cbc6e54204fce1efffff8f9a17640f817119a2370f24d79ef556ec880c4576",
   "sheet_size": [
     256,
     512
@@ -64,9 +64,7 @@
         0,
         64,
         64
-      ],
-      "art_status": "placeholder",
-      "current_art": "Inferno"
+      ]
     },
     {
       "name": "Freeze",
@@ -108,9 +106,7 @@
         64,
         64,
         64
-      ],
-      "art_status": "placeholder",
-      "current_art": "Arrow Rain"
+      ]
     },
     {
       "name": "Divine Healing",
