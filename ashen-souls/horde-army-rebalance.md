@@ -1,0 +1,91 @@
+# Ashen Souls — Horde & Army Rebalance 1.0
+
+**15/12/2026 · Refinamento pós-P14 · PLANEJADO.** Direção aprovada: mais ação, grandes hordas, exército gradual, heróis e torre mais resistentes; teto inicial de **150 inimigos comuns vivos simultaneamente**. Os demais números deste plano são hipóteses experimentais para playtest e aceite por etapa, não valores finais nem evidência de runtime. Não reabrir P00–P14. A capacidade técnica anteriormente medida (300 comuns + 10 heróis) é referência histórica, não meta de ocupação desta atualização.
+
+## 1. Objetivo e restrições
+
+Aumentar a frequência de ataques, mortes, recrutamentos e momentos de poder sem tornar o combate ilegível ou transformar inimigos em esponjas de dano. A dificuldade cresce por quantidade, composição e frequência de spawn; preservar atributos fixos por espécie, seleção elegível por Depth, cinco fases contínuas de 240 s, progressão e transições existentes. Não usar escalonamento automático por poder do jogador, ondas tradicionais ou reforços ordinários durante chefes. Preservar E11/E08.1, resolver central de atributos, cadências independentes, recovery de movimento de 0,5 s, ataques e skills de cada classe, invocações autorizadas, eventos, cartas, relíquias, localização, saves e fluxos UI. Sem novos sistemas, alterações de persistência, migração, build/exportação ou produção.
+
+## 2. Curva experimental
+
+| Depth | Comuns vivos (faixa observacional) | Heróis vivos (referência) |
+|---|---:|---:|
+| I | 10–30 | 1–5 |
+| II | 25–55 | 4–8 |
+| III | 40–85 | 7–12 |
+| IV | 65–115 | 10–16 |
+| V | 90–150 | 14–20 |
+
+Faixas não são mínimos garantidos, nem caps rígidos por Depth. Uma equipe eficiente pode limpar a arena abaixo delas. Heróis não recebem recrutamento gratuito, garantido ou limite novo para atingir a tabela. Usar parâmetros de spawn existentes (intervalo, quantidade, orçamento de ameaça, composição e distribuição espacial), com pulsos suaves de pressão e alívio sem interromper hordas. O teto global é configurável e inicialmente 150; considerar toda entidade comum viva, inclusive reforços comuns de eventos e chefes, não apenas o director. Chefe principal e aliados não contam. Se o teto for atingido, não criar comuns adicionais, não apagar sobreviventes e não acumular dívida para rajadas futuras. Verificar capacidade/reservas no momento da criação para evitar overshoot por emissores simultâneos; respeitar a política existente de evento/chefe quando não houver vaga, sem alterar recompensas ou inventar retries. Não usar objetos mortos em Ashen Fade como contagem de vivos. Medir spawns, mortes/min, ocupação e taxa de reposição, não somente pico de ocupação.
+
+## 3. HAR-01 — Survivability & Tower Power
+
+Auditar valores-base efetivos e consumidores no Godot local (o repositório de documentação não é prova do runtime). Aplicar os valores abaixo como HP-base de nível 1 antes dos modificadores, pelos recursos de dados e resolver existentes; preservar precisão fracionária, buffs, cura e regras de level up, sem multiplicação duplicada. Os demais atributos de heróis e inimigos ficam intactos nesta etapa. Se o teto vigente de partida puder ultrapassar 150, aplicar a guarda global mínima já nesta etapa, sem aumentar o ritmo de spawn; completar a calibração em HAR-03.
+
+| Tier | Classe | Max HP base experimental |
+|---|---|---:|
+| 1 | Knight | 25 |
+| 1 | Archer | 12 |
+| 1 | Mage | 12 |
+| 1 | Assassin | 16 |
+| 2 | Guardian | 40 |
+| 2 | Barbarian | 30 |
+| 2 | Cleric | 22 |
+| 2 | Firemage | 20 |
+| 2 | Bard | 22 |
+| 3 | Paladin | 50 |
+| 3 | Lancer | 35 |
+| 3 | Druid | 32 |
+| 3 | Necromancer | 25 |
+| 3 | Alchemist | 25 |
+
+Torre inicial: Max HP 120, ATK 3, intervalo básico 0,6 s (DPS teórico 5), alcance 220 px nas unidades do mundo vigentes. Preservar alvo, projétil, VFX, tiers ofensivos existentes e modificadores; não introduzir regeneração natural, novos ataques ou novas evoluções. Se cura/dano fixo existente perder relevância, registrar para revisão posterior, não alterar silenciosamente. Se configuração proposta conflitar com uma regra de runtime, expor diferença antes de expandir escopo. Aceite: valores e HUD corretos, dano/cadência/alcance reais e identidade de classes preservada, cura e level up coerentes, combate e derrota funcionais, perfil descartável, F5 disponível.
+
+## 4. HAR-02 — Combat Intensity
+
+Baseline: frequência de básicos +25% (intervalo-base ×0,80, não ×0,75); cooldown-base especial ×0,85. Preservar independência ATK SPD/Skill CDR e modificadores de nível. Auditar gargalos de animação e limites de cadência; não alterar recovery para contorná-los. Para modalidades existentes, experimentar cleave e perfuração em 3–5 alvos, pequena AoE em 4–8 alvos como referência observacional; não impor caps novos nem converter single-target em AoE. Preservar parâmetros e formatos originais quando já adequados. Buscar comuns frágeis eliminados em 1–2 ataques quando compatível com o perfil; não rebalancear catálogo indiscriminadamente. Não aumentar ATK global ou enfraquecer inimigos antes de medir. Aceite: hits únicos, alcance/área reais coerentes, sem duplicação de dano, skills e básicos independentes, reposicionamento funcional; observar DPS e mortes/min.
+
+## 5. HAR-03 — Horde Director
+
+Ajustar o director existente às faixas da seção 2, mantendo início acessível e crescendo até Depth V. Configurar os parâmetros de quantidade/frequência/composição por Depth e subperíodo com os dados já existentes. Validar cap global 150 com múltiplos emissores, morte e nova vaga, saturação e entrada em Boss Phase. Spawns válidos sem sobreposição inválida; reforços próprios somente conforme especificação. Não usar IA adicional nem alterar HP/ATK de comuns por Depth. Evitar rajada de spawns após pausa/chefe. Aceite: contagem máxima ≤150, distribuição legível, progressão de pressão e respiro, sem overflow ou travamento. Registrar medidas com heróis, torre, VFX e invocações reais.
+
+## 6. HAR-04 — Army Building
+
+Baseline de pesos relativos de categorias (ordem: Active Offensive, Active Support, Passive Hero, Passive Tower, Hero Recruitment, Soul Contract): 25 / 15 / 20 / 10 / 15 / 15. Soma 100; não são chances de obter uma carta em oferta. Preservar três IDs distintos e normalização por slot, elegibilidade, tiers condicionais existentes, bônus contextuais de cura e contratos de chefes. Manter duplicatas, nível 1/XP 0 no recrutamento, sem XP retroativa. Multiplicadores experimentais comuns a Hero Recruitment e Soul Contract:
+
+| Heróis vivos recrutados (sem summons) | Multiplicador |
+|---|---:|
+| 0 | 5× |
+| 1 | 4× |
+| 2 | 3× |
+| 3–5 | 2× |
+| 6–10 | 1,5× |
+| 11–15 | 1× |
+| 16+ | 0,75× |
+
+Os pesos iguais de Recruitment e Contract são proposta experimental que modifica a preferência-base anterior pelo contrato; se o teste mostrar perda de variedade ou excesso de recrutamento, ajustar antes do aceite. Não mudar preços/estoque da loja nem garantir recrutamento em oferta. Testar distribuição e fronteiras, contagem de vivos, ausência de duplicação de recompensas e recuperação após perdas. Acompanhar crescimento real do exército por Depth e escolhas por categoria; a faixa de 14–20 no final é ambição, não garantia (pode conflitar com 15–25 escolhas totais e escolhas passivas/ofensivas). Revisar HAR-04/HAR-05 em conjunto se evidências indicarem incompatibilidade.
+
+## 7. HAR-05 — Progression & Economy
+
+Manter 1 Ashes por comum e 1 XP coletiva base por comum/10 por chefe. Medir antes de mudar. Soul Bar atual 10/+5; baseline experimental 15/+8 somente se frequência de cartas ficar excessiva. XP acumulada atual 0/15/40/75/120; experimentar 0/40/100/200/350 se nível 5 chegar cedo demais. Preservar excedentes, fila, pausa, recompensas únicas, modificadores, cura de level up, despertar e créditos coletivos. Meta inicial 15–25 escolhas por run; avaliar também distribuição temporal, pausas/min e possibilidade real de recrutar e melhorar heróis. Não forçar spawns para obter escolhas. Revisar cura fixa de cartas/heróis e danos fixos contra novo HP somente com evidência e aceite. Medir Ashes/run e velocidade de aquisição da Mastery Tree/Bestiary; nenhum custo permanente alterado neste update sem autorização separada. Aceite: progressão não instantânea, recompensa frequente sem fragmentar combate, heróis recém-recrutados continuam úteis, sem perda/duplicação de recursos ou alteração de saves.
+
+## 8. HAR-06 — Boss Rebalance
+
+Somente após o poder médio da equipe ser observado. Comparar duração dos confrontos e capacidade de reação com as referências do Boss System, perdas, HP da torre e DPS real. Ajustar parâmetros fixos por chefe se necessário, sem escala dinâmica por quantidade de heróis, sem novas skills ou hordas ordinárias. Preservar regras de chegada, reforços autorizados, recompensas e encerramento. Não estipular HP novo antes dos dados. Aceite: chefes não evaporam no início do confronto, tampouco viram esponjas; builds fortes podem vencê-los rapidamente.
+
+## 9. HAR-07 — Validação e gates
+
+Em F5, observar início com poucos heróis, desenvolvimento intermediário, final com exército, perda de equipe e recuperação, transição/chefe, derrota/vitória. Usar perfis descartáveis isolados e diagnósticos existentes; registrar hardware/resolução, FPS médio e P95/frame time, ocupação máxima, tamanho máximo do exército e summons, mortes/min e total, cartas e XP/níveis por Depth, HP/dano/perdas e duração de chefes, travamentos/cleanup. Meta de fluidez 60 FPS em combate completo com até 150 comuns; não declarar aprovação apenas por média de FPS ou compilação. Não repetir benchmarks extensos anteriores; testes técnicos focais ≤30 s por execução quando aplicável, partida manual do desenvolvedor como gate. Reutilizar evidências e validar a carga aliada ampliada, não presumir que benchmark 300+10 comprova 150+20+summons. Documentar alterações, resultados, pendências e rollback de parâmetros. Aguardar aprovação explícita a cada etapa. Estado inicial de HAR-01 a HAR-07: PLANEJADO. Sem avanço automático.
+
+## Referências
+
+- [Plano Operacional](operational-development-plan.md)
+- [Master GDD](index.html)
+- [Run Progression](run-progression.md), [Enemy Catalog](enemy-catalog.md), [Lightweight Enemy System](enemy-system-2.md)
+- [Hero Progression](hero-progression.md), [Basic Attacks](hero-basic-attacks.html), [Hero Skills](hero-skills.html)
+- [Soul Bar e cartas](roguelike-cards.md), [Boss System](boss-system.md), [Mastery Tree](mastery-tree.md)
+- [Relatórios do Codex](relatorios/)
+
+## Prompt inicial para Codex
+
+Implementar somente HAR-01 do Horde & Army Rebalance 1.0 conforme este documento. Consultar o Plano Operacional e os arquivos de runtime relevantes; conferir o baseline real dos 14 heróis e torre e usar as tabelas experimentais de HAR-01. Alterar dados-base/configuração no resolver existente; expor parâmetros editáveis na Godot conforme arquitetura atual. Preservar fórmulas, bônus, cura, skills, VFX, UI, saves e trabalho local. Se o teto de comuns vigente superar 150, aplicar apenas a guarda mínima descrita na seção 3, sem alterar ritmo de hordas. Disponibilizar diretamente pelo F5 (partida e Hero Lab com lógica compartilhada). Fazer testes focais curtos com perfil descartável; não executar playtest longo, benchmark extenso, migração, build/export ou alterações de economia. Reportar valores antes/depois, arquivos, evidências e pendências, instruções de verificação manual e rollback. Aguardar aceite explícito antes de HAR-02.
