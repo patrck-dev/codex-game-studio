@@ -28,8 +28,11 @@ F6 mostra a geometria real das áreas ativas em depuração. O visual e o ponto 
 - Ao morrer o herói, remover as áreas persistentes atribuídas a ele que usam geometria de ação. Respeitar pausa, passo lógico, reset, fim da run e atribuição de dano. Não executar pulsos após fim da área/partida; não perder pulsos válidos por frame lento.
 - Habilidades de heróis mantêm seus efeitos de suporte em aliados; este sistema não altera cura, buffs, escudos ou invocação.
 
-## Integração futura — cartas do jogador
-[Roguelike Cards 1.2](roguelike-cards.md) aprova Inferno (2 de dano/pulso, 6 s, 85 px), Abyssal Rift (1,5/pulso, 8 s, 120 px) e Arrow Rain (3/pulso, 3 s, 75 px); pulsos a cada 1 s ativo, sem impacto extra em t=0. Dano fixo de carta, sem ATK de herói por padrão. Reutilizar contrato de áreas persistentes, hits independentes em sobreposição, geometria real e pausa; limites de alvos/áreas de cartas serão calibrados por stress test, não importar automaticamente cap 8 dos heróis. Não alterar efeitos implementados de Druid/Alchemist, nem criar status negativos nos comuns. Sacred Ground usa pulsos de cura em aliados e não aplica dano/status em inimigos. Integração planejada, não implementada.
+## Integração com cartas do jogador
+
+Inferno aplica 2 de dano a cada 1 s durante 6 s, com semieixo horizontal de 85 px. Black Hole aplica 0,75 a cada 0,5 s durante 8 s, com 160 px. Arrow Rain aplica 3 a cada 1 s durante 3 s, com 75 px. O primeiro pulso acontece após o primeiro intervalo. As áreas têm centros fixos, reavaliam alvos por pulso e aplicam dano independentemente quando se sobrepõem.
+
+O semieixo vertical usa 50% do raio efetivo por padrão. Seleção automática, acertos, pulsos, Freeze, atração do Black Hole e VFX usam a mesma projeção. Astral Prism e Expanded Magic escalam os dois eixos. Black Hole atrai comuns e seus pulsos podem atingir chefes. Freeze é aplicado aos comuns presentes na área da torre no instante da ativação. Sacred Ground cura instantaneamente na área. Time Distortion e os suportes globais não usam raio. [Catálogo e fluxo de ativação](roguelike-cards.md)
 
 ## Aceite
 Verificar impacto, contagens e intervalos da tabela, entrada/saída, limite e seleção, sobreposição, alvo morto, pausa, expiração, remoção/reset, atribuição e nenhuma alteração de status/vulnerabilidade. Teste manual em Hero Lab e partidas usando a mesma lógica; sem progresso permanente no Lab. Sem build/exportação ou testes automatizados longos; até 30 s por execução técnica.
