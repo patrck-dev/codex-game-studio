@@ -801,3 +801,8 @@ Implementar em etapa única as sete cartas ofensivas revisadas, os VFX de arena 
 ## Refinamento pós-P14 — Horde & Army Rebalance 1.0 (15/12/2026)
 
 Direção aprovada pelo desenvolvedor: aumentar ação, resistência dos heróis/torre, densidade e recrutamento, com teto inicial configurável de **150 inimigos comuns vivos simultaneamente** nas partidas (não confundir com meta técnica ou benchmark histórico de 300 comuns + 10 heróis). [Plano dedicado e prompt inicial](horde-army-rebalance.md): HAR-01 a HAR-07, todos PLANEJADOS; iniciar somente HAR-01, demais etapas sujeitas a aceite explícito. Valores numéricos adicionais são baselines experimentais. Preservar E11/E08.1, cadências independentes, regras de Depth/chefes, saves e economia permanente; sem migração, build/exportação ou produção. Aceite histórico de P00–P14 permanece intacto.
+
+
+## Refinamento pós-P14 — posicionamento e controle das cartas (16/12/2026)
+
+Design aprovado: Black Hole por 6s, centros restritos a anel elíptico 180–320 px em torno da torre, VFX levitando e elipse de influência no chão; Meteor Shower e Thunderstrike com centros aleatórios até 250 px da torre, sem exclusão central; Time Distortion por 6s, relógio de entrada 25% mais lento, ativação nos últimos 25% da animação e fade de saída sem relógio; Freeze bloqueia ataques e locomoção, raio adicional +15% sobre o atual e offset do gelo +12 px em Y. Baselines configuráveis, implementação e aceite a confirmar. Ver [especificação vigente](roguelike-cards.md#refinamento-das-cinco-cartas-ofensivas--16122026) e [catálogo](cards/catalog.md). Preservar os demais parâmetros do runtime, E11/E08.1 e o aceite histórico; nenhuma migração ou nova autorização de produção.
