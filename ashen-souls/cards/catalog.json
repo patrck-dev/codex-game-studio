@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-control-previews",
+  "version": "2026-12-16-tower-proximity-control",
   "note": "Design/showroom, not runtime IDs or verified implementation. Update catalog.json and cards/catalog.md together; balance rules in ../roguelike-cards.md.",
   "categories": [
     {
@@ -74,7 +74,7 @@
           64
         ]
       },
-      "technical": "8 impacts; interval 0.75s; first at t=0, last at 5.25s (preview); 5 damage per impact; horizontal radius 100 px; overlap allowed.",
+      "technical": "8 impacts; interval 0.75s; first at t=0, last at 5.25s (preview); 5 damage per impact; horizontal radius 100 px; overlap allowed. Activation centers: random valid points within 250 px horizontal radius of tower; no central exclusion; independent of damage radius.",
       "demo": {
         "sprite": {
           "file": "vfx/meteor-shower.png",
@@ -85,12 +85,18 @@
           "columns": 8,
           "frames": 25,
           "fps": 24,
-          "scale": 2
+          "scale": 1.25
         },
         "mode": "meteor",
         "count": 8,
         "interval": 0.75,
-        "tower": false
+        "tower": true,
+        "activationRegion": {
+          "min": 0,
+          "max": 250,
+          "yRatio": 0.5
+        },
+        "worldScale": 0.55
       }
     },
     {
@@ -115,7 +121,7 @@
           64
         ]
       },
-      "technical": "Random valid locations; duration 7s; retain current damage and radius; proposed interval 1s pending confirmation.",
+      "technical": "Random valid locations; duration 7s; retain current damage and radius; proposed interval 1s pending confirmation. Activation centers: random valid points within 250 px horizontal radius of tower; no central exclusion; independent of damage radius.",
       "demo": {
         "sprite": {
           "file": "vfx/thunderstrike.png",
@@ -126,12 +132,18 @@
           "columns": 8,
           "frames": 16,
           "fps": 24,
-          "scale": 2
+          "scale": 1.25
         },
         "mode": "lightning",
         "duration": 7,
         "interval": 1,
-        "tower": false
+        "tower": true,
+        "activationRegion": {
+          "min": 0,
+          "max": 250,
+          "yRatio": 0.5
+        },
+        "worldScale": 0.55
       }
     },
     {
@@ -197,7 +209,7 @@
           64
         ]
       },
-      "technical": "Unchanged; horizontal radius 200 px; common enemies present on activation; no bosses; movement blocked, attacks unchanged; refresh, no stacking. VFX at tower base; light blue ground ellipse fades.",
+      "technical": "5s; +20% damage received; common enemies present on activation, bosses immune; block movement and attacks, including interrupted attack hits; refresh, no stacking. Increase current effective radius by an additional 15% (base before modifiers); ice VFX offset +12 px downward from current value. Match light-blue ground ellipse.",
       "demo": {
         "sprite": {
           "file": "vfx/freeze.png",
@@ -223,7 +235,8 @@
           "frame": 0,
           "scale": 0.92
         },
-        "iceOffsetY": 30
+        "iceOffsetY": 42,
+        "previewRadius": 195.5
       }
     },
     {
@@ -234,8 +247,8 @@
         "pt": "Buraco Negro"
       },
       "description": {
-        "en": "Creates a black hole that pulls nearby enemies in, dealing damage every 0.5s for 8s.",
-        "pt": "Cria um buraco negro que atrai inimigos próximos, causando dano a cada 0,5s durante 8s."
+        "en": "Creates a black hole that pulls nearby enemies in, dealing damage every 0.5s for 6s.",
+        "pt": "Cria um buraco negro que atrai inimigos próximos, causando dano a cada 0,5s durante 6s."
       },
       "art": {
         "type": "atlas",
@@ -248,7 +261,7 @@
           64
         ]
       },
-      "technical": "Horizontal radius 160 px; 0.75 damage every 0.5s; 16 pulses; pull slower than current runtime (proposed 30% reduction, pending); minimum radius 12 px; bosses take damage but are not pulled. VFX scales in and out.",
+      "technical": "Duration 6s; 0.5s interval; 12 base pulses; preserve current damage, pull speed and effect radius (prior baselines 0.75 damage and 160 px). Activation center restricted to tower-centered elliptical annulus 180–320 px; prioritize enemy cluster; valid fallback within annulus. Purple ground ellipse; elevated VFX above enemies.",
       "demo": {
         "sprite": {
           "file": "vfx/black-hole.png",
@@ -259,11 +272,11 @@
           "columns": 8,
           "frames": 24,
           "fps": 24,
-          "scale": 2
+          "scale": 1.25
         },
         "mode": "black-hole",
-        "duration": 8,
-        "tower": false,
+        "duration": 6,
+        "tower": true,
         "enemy": {
           "file": "../mobs/enemies/skeleton_warrior.png",
           "cell": [
@@ -274,7 +287,13 @@
           "frame": 0,
           "scale": 0.92
         },
-        "centerY": 150
+        "activationRegion": {
+          "min": 180,
+          "max": 320,
+          "yRatio": 0.5
+        },
+        "worldScale": 0.55,
+        "visualLift": 45
       }
     },
     {
@@ -338,8 +357,8 @@
         "pt": "Distorção Temporal"
       },
       "description": {
-        "en": "Stops time for regular enemies and (almost) for bosses for 7s.",
-        "pt": "Pausa o tempo dos inimigos comuns e (quase) dos chefes durante 7s."
+        "en": "Stops time for regular enemies and (almost) for bosses for 6s.",
+        "pt": "Pausa o tempo dos inimigos comuns e (quase) dos chefes durante 6s."
       },
       "art": {
         "type": "atlas",
@@ -352,7 +371,7 @@
           64
         ]
       },
-      "technical": "Global; 7s; preserve current runtime: commons 5 px/s, bosses 15% movement; block new attacks, suspend ongoing boss skills, projectiles already in flight continue; allies unaffected. Preview: clock VFX above tower with 1s remaining; runtime VFX timing revision documented separately.",
+      "technical": "Global; 6s of active distortion; preserve current enemy movement and attack restrictions (last documented: commons 5 px/s, bosses 15% movement; no new attacks, suspend ongoing boss skills); allies unaffected. Clock above tower before activation, 25% slower (18 FPS if previously 24); activate purple filter and distortion in last 25% of clock; fade out with no exit clock.",
       "demo": {
         "sprite": {
           "file": "vfx/time-distortion.png",
@@ -362,12 +381,11 @@
           ],
           "columns": 8,
           "frames": 25,
-          "fps": 24,
+          "fps": 18,
           "scale": 1
         },
         "mode": "time-distortion",
-        "duration": 7,
-        "delay": 6,
+        "duration": 6,
         "tower": true,
         "enemy": {
           "file": "../mobs/enemies/skeleton_warrior.png",
@@ -379,10 +397,11 @@
           "frame": 0,
           "scale": 0.92
         },
-        "preRoll": 1.25,
         "postRoll": 2.1,
         "slowRatio": 0.06,
-        "clockLead": 1
+        "clockStart": 0.65,
+        "activationFraction": 0.75,
+        "fadeOut": 0.45
       }
     },
     {
