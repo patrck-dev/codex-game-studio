@@ -784,3 +784,8 @@ Decisão de design vigente: World Events surgem exclusivamente de forma natural 
 ## Refinamento pós-P14 — Time Distortion (15/12/2026)
 
 Implementação experimental disponível pelo F5, com aceite pendente. Adicionar Time Distortion como sétima carta Active Offensive, catálogo alvo de 48 IDs em seis categorias, sem mudar os pesos de categoria. Controle global de locomoção por 8 s: comuns a 5 px/s, chefes a 15% da velocidade normal, ataques bloqueados durante o efeito; heróis e torre intactos. Estado único por arena, sem status individuais; filtro roxo leve, heróis/HUD sem modulação, separação cromática na vinheta do chão desligada por padrão. Prioridade Freeze e preservação do deslocamento forçado Black Hole. Ver [especificação da carta](roguelike-cards.md#time-distortion--nova-carta-experimental-15122026). Hero Lab e partida real compartilham runtime; teste manual F5 e validações focais, sem migração ou novo rebalanceamento. Não altera aceite histórico P00–P14. Aguardar aprovação do desenvolvedor.
+
+
+## Refinamento pós-P14 — revisão das sete cartas ofensivas (15/12/2026)
+
+Textos EN/PT-BR aprovados pelo desenvolvedor. Design atualizado no [catálogo](cards/catalog.md), [showroom](cards/index.html) e [especificação](roguelike-cards.md). Meteor Shower: oito impactos a cada 0,75s; Thunderstrike: raios aleatórios por 7s; Fire Tornado substitui Inferno; Skeleton Army substitui Arrow Rain; Freeze preservada; Black Hole com atração reduzida; Time Distortion por 7s mantendo demais efeitos. VFX associados no showroom; parâmetros complementares e integração Godot pendentes de validação. Artes dos frames 2 e 5 provisórias. Sem alteração de pesos, quantidade de cartas, migração ou novo aceite de runtime.
