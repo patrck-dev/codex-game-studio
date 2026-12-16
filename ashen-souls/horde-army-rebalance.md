@@ -105,3 +105,28 @@ Gate pendente: diagnosticar asserções de Meteor/cura, distinguir expectativas 
 ### HAR-01 — Aceite de avanço e autorização HAR-02 (16/12/2026)
 
 Desenvolvedor autorizou prosseguir após apresentação da validação técnica concluída e checklist manual. HAR-01 aceita para avanço (1/7 etapas); não houve relato explícito da execução de cada item manual, portanto não registrar evidência de playtest inexistente. HAR-02 autorizada para implementação, ainda PLANEJADA, conforme seção 4: frequência básica +25% (intervalo-base ×0,80), cooldown especial ×0,85, ajustes focais de capacidade de atingir múltiplos alvos apenas nas modalidades já existentes, preservando identidade, resolver, VFX, recovery de movimento 0,5 s, regras de área/hit, E11/E08.1 e valores HAR-01. Manter director, ritmo e limites por Depth atuais; cap global 150 preservado. Sem alteração antecipada de recrutamento, XP, economia ou chefes. F5, Hero Lab compartilhado, testes focais isolados e relatório; HAR-03 depende de novo aceite. Pendência de evidência manual HAR-01 pode ser observada junto ao próximo gate, sem repetir suíte técnica.
+
+### HAR-02 — Implementação e validação técnica (16/12/2026)
+
+**Estado: IMPLEMENTADO · TESTADO TECNICAMENTE · ACEITE MANUAL PENDENTE.** Conforme relatório do Codex fornecido pelo desenvolvedor, disponível na main local pelo F5; Hero Lab e partidas compartilham recursos editáveis no Inspector. Intervalos-base dos básicos ×0,80 e cooldowns-base especiais ×0,85 nas 14 classes, antes de modificadores; bônus de frequência próprios de Assassin e Druid preservados.
+
+| Classe | Básico antes → depois (s) | Especial antes → depois (s) |
+|---|---|---|
+| Knight | 1,50 → 1,20 | 5,00 → 4,25 |
+| Archer | 1,50 → 1,20 | 5,00 → 4,25 |
+| Mage | 2,00 → 1,60 | 6,00 → 5,10 |
+| Assassin | 1,50 → 1,20 | 4,00 → 3,40 |
+| Guardian | 1,50 → 1,20 | 6,00 → 5,10 |
+| Barbarian | 1,50 → 1,20 | 6,00 → 5,10 |
+| Cleric | 2,00 → 1,60 | 5,00 → 4,25 |
+| Firemage | 2,00 → 1,60 | 6,00 → 5,10 |
+| Bard | 2,00 → 1,60 | 8,00 → 6,80 |
+| Paladin | 1,50 → 1,20 | 6,00 → 5,10 |
+| Lancer | 1,50 → 1,20 | 5,00 → 4,25 |
+| Druid | 2,00 → 1,60 | 6,00 → 5,10 |
+| Necromancer | 2,00 → 1,60 | 5,00 → 4,25 |
+| Alchemist | 2,00 → 1,60 | 7,00 → 5,95 |
+
+Limites de alvos dos básicos existentes: Paladin/Lancer 2→3; Cleric/Firemage/Druid/Alchemist 3→4 (Firemage inclui alvo principal). Bard preservado em 2, ou 3 com maestria. Raios, larguras, formatos e modalidades preservados. Ampliação de limites existentes, sem nova política de caps. Valores HAR-01 e ritmo atual das hordas preservados.
+
+Teste focal em perfil descartável (tests/hero_skills.gd, linha 145): GODOT_HAR02_OK. Relatadas medições de cadência real das 14 classes, dano acumulado, hits, emissão de VFX de básicos, seis limites ampliados, independência ATK SPD/Skill CDR, recovery 0,5 s e reposicionamento preservando relógios; abertura de partida pelo fluxo normal. Sem inspeção independente do runtime. Não repetir suíte sem motivo. Aceite visual pendente (F5 → Hero Lab → F6, agrupar alvos e conferir golpes/VFX nas novas cadências). HAR-03 aguarda autorização explícita. Progresso: 2/7 implementadas, 1/7 aceita para avanço.
