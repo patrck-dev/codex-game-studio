@@ -44,13 +44,61 @@ $("pending").hidden=!!s||!!d.tower;$("pending").innerHTML="<strong>Preview pendi
 $("replay").disabled=!s&&!d.tower;
 $("demo-meta").textContent=s?s.file+" · "+s.cell.join(" × ")+" px · "+s.frames+" frames · "+s.fps+" FPS"+(c.artStatus==="placeholder"?" · Card art provisional":"")+(d.mode==="summon"?" · Six skeletons · depth sorted":"")+(d.mode==="lightning"?" · Preview interval 1s (proposed)":""):d.tower?"Tower idle · effect VFX pending":"No effect animation configured.";
 try{
-const [im,tower,skeleton]=await Promise.all([s?loadImage(s.file):null,d.tower?loadImage(towerCfg.file):null,d.mode==="summon"&&d.unit?loadImage(d.unit.file):null]);if(current!==token||!$("detail").open)return;
-if(s&&!spriteFits(im,s))throw Error("Spritesheet geometry does not match configuration.");if(tower&&!spriteFits(tower,towerCfg))throw Error("Tower sheet geometry does not match configuration.");if(!s&&!tower)return;
+const [im,tower,skeleton,enemy]=await Promise.all([s?loadImage(s.file):null,d.tower?loadImage(towerCfg.file):null,d.mode==="summon"&&d.unit?loadImage(d.unit.file):null,d.enemy?loadImage(d.enemy.file):null]);if(current!==token||!$("detail").open)return;
+if(s&&!spriteFits(im,s))throw Error("Spritesheet geometry does not match configuration.");if(tower&&!spriteFits(tower,towerCfg))throw Error("Tower sheet geometry does not match configuration.");if(d.enemy&&(!enemy||enemy.naturalWidth!==160||enemy.naturalHeight!==160))throw Error("Enemy preview sheet must be 160 × 160.");if(!s&&!tower)return;
 const mode=d.mode||"single",duration=d.duration||0,length=s?s.frames/s.fps:0,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const randomPoints=n=>Array.from({length:n},(_,i)=>({x:95+Math.random()*290,y:160+Math.random()*105,start:i*(d.interval||1)}));
 let starts=mode==="meteor"?randomPoints(d.count||8):mode==="lightning"?randomPoints(Math.ceil(duration/(d.interval||1))):mode==="summon"?Array.from({length:d.count||6},(_,i)=>({x:240+Math.cos(i*2*Math.PI/(d.count||6))*112,y:246+Math.sin(i*2*Math.PI/(d.count||6))*50,start:0})):[{x:240,y:235,start:0}];
-const cycle=Math.max(duration,mode==="summon"?(d.hold||3):0,mode==="time-distortion"?(d.delay||5)+length:0,...starts.map(p=>p.start+length))+1.1;
-function ellipse(x,y,rx,ry,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle="#71ccff35";ctx.fill();ctx.strokeStyle="#a4e3ff";ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+const pre=d.preRoll||0,post=d.postRoll||0;
+const cycle=mode==="time-distortion"?pre+duration+post+.65:Math.max(duration,mode==="summon"?(d.hold||3):0,...starts.map(p=>p.start+length))+1.1;
+const enemyCfg=d.enemy||{};
+const frozenCanvas=enemy?document.createElement("canvas"):null;
+if(frozenCanvas){frozenCanvas.width=80;frozenCanvas.height=80;const fc=frozenCanvas.getContext("2d");fc.imageSmoothingEnabled=false;fc.drawImage(enemy,0,0,80,80,0,0,80,80);fc.globalCompositeOperation="source-atop";fc.fillStyle="#56c7ffb0";fc.fillRect(0,0,80,80);}
+function drawEnemy(p,phase=0,frozen=false,walking=false){
+if(!enemy)return;
+const scale=enemyCfg.scale||.92,w=80*scale,im=frozen?frozenCanvas:enemy;
+ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));if(walking){ctx.translate(0,-Math.abs(Math.sin(phase))*1.5);ctx.rotate(Math.sin(phase)*.045);}
+ctx.scale(p.facing===-1?-1:1,1);
+ctx.drawImage(im,0,0,80,80,-w/2,-w,w,w);ctx.restore();
+}
+const freezePoints=[[-125,-24],[-75,49],[0,63],[75,49],[125,-24],[-60,-57],[60,-57]];
+const pullAngles=[.12,.94,1.84,2.68,3.50,4.45,5.33];
+const walkAngles=[.20,.97,1.88,2.85,3.48,4.45,5.30];
+function polar(cx,cy,rx,ry,a){return {x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry,facing:Math.cos(a)>0?-1:1};}
+function drawTower(time,x,y,scale=towerCfg.scale){if(tower)frame(tower,{...towerCfg,scale},Math.floor(time*towerCfg.fps)%towerCfg.frames,x,y)}
+function drawFreeze(t,seconds){
+const cx=240,cy=218,active=t<duration,alpha=active?clamp(t/.25)*clamp((duration-t)/.55):0;
+if(alpha>0)ellipse(cx,cy,170,85,alpha);
+const pts=freezePoints.map(([x,y])=>({x:cx+x,y:cy+y,facing:x>0?-1:1})).sort((a,b)=>a.y-b.y);
+for(const p of pts.filter(p=>p.y<cy))drawEnemy(p,0,active,false);
+drawTower(seconds,cx,cy,1.35);
+if(t<length)drawSprite(Math.floor(t*s.fps),cx,cy+(d.iceOffsetY||30));
+for(const p of pts.filter(p=>p.y>=cy))drawEnemy(p,0,active,false);
+}
+function drawBlackHole(t){
+const cx=240,cy=d.centerY||150,active=t<duration;
+const alpha=active?clamp(t/.45)*clamp((duration-t)/.65):0;
+if(alpha>0)ellipse(cx,cy,160,80,alpha,"#8e49bd32","#b779e6");
+const travel=clamp(t/duration),r=1-.86*travel;
+const points=pullAngles.map((a,i)=>({...polar(cx,cy,(148-i%2*20)*r,(74-i%2*10)*r,a),phase:t*4+i})).sort((a,b)=>a.y-b.y);
+for(const p of points.filter(p=>p.y<cy))drawEnemy(p,p.phase,false,active);
+if(active){const factor=Math.max(.01,Math.min(1,t/.65,(duration-t)/.8));drawSprite(Math.floor(t*s.fps)%s.frames,cx,cy,factor,true);}
+for(const p of points.filter(p=>p.y>=cy))drawEnemy(p,p.phase,false,active);
+}
+function drawTimeDistortion(t,seconds){
+const cx=240,cy=205,slow=d.slowRatio||.06,end=pre+duration;
+const elapsed=Math.max(0,t-pre),distorted=t>=pre&&t<end;
+const travelled=Math.min(t,pre)+clamp(elapsed,0,duration)*slow+clamp(t-end,0,post);
+const fraction=clamp(travelled/(pre+duration*slow+post)),rx=190+(45-190)*fraction,ry=113+(23-113)*fraction;
+const points=walkAngles.map((a,i)=>({...polar(cx,cy,rx,ry,a),phase:travelled*7+i})).sort((a,b)=>a.y-b.y);
+for(const p of points.filter(p=>p.y<cy))drawEnemy(p,p.phase,false,fraction<1);
+drawTower(seconds,cx,cy,1.05);
+for(const p of points.filter(p=>p.y>=cy))drawEnemy(p,p.phase,false,fraction<1);
+if(distorted){const fade=clamp(elapsed/.25)*clamp((duration-elapsed)/.18);ctx.save();ctx.fillStyle="#8246b5";ctx.globalAlpha=.22*fade;ctx.fillRect(0,0,480,320);ctx.restore();}
+const clockIndex=Math.floor((elapsed-(duration-(d.clockLead||1)))*s.fps);
+if(clockIndex>=0&&clockIndex<s.frames)drawSprite(clockIndex,cx,54,.85,true);
+}
+function ellipse(x,y,rx,ry,alpha,fill="#71ccff35",stroke="#a4e3ff"){ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();ctx.restore()}
 function drawSprite(index,x,y,scaleFactor=1,center=false){const cfg={...s,scale:(s.scale||1)*scaleFactor};frame(im,cfg,index,x,center?y+s.cell[1]*cfg.scale/2:y)}
 function drawSummons(t,rear){
 const points=starts.filter(p=>(p.y<245)===rear).sort((a,b)=>a.y-b.y);
@@ -69,15 +117,14 @@ if(current!==token||!$("detail").open)return;if(origin===null)origin=now;
 const seconds=(now-origin)/1000,t=seconds%cycle,cycleId=Math.floor(seconds/cycle);
 if(cycleId!==lastCycle){if(lastCycle!==-1&&(mode==="meteor"||mode==="lightning"))starts=randomPoints(mode==="meteor"?d.count||8:Math.ceil(duration/(d.interval||1)));lastCycle=cycleId;}
 background();
-if(mode==="freeze"&&t<duration)ellipse(240,246,170,85,clamp(t/.25)*clamp((duration-t)/.55));
-if(mode==="black-hole"&&t<duration){const factor=Math.max(.01,Math.min(1,t/.65,(duration-t)/.8));drawSprite(Math.floor(t*s.fps)%s.frames,240,188,factor,true);}
+if(mode==="freeze"){drawFreeze(t,seconds);raf=requestAnimationFrame(draw);return;}
+if(mode==="black-hole"){drawBlackHole(t);raf=requestAnimationFrame(draw);return;}
+if(mode==="time-distortion"){drawTimeDistortion(t,seconds);raf=requestAnimationFrame(draw);return;}
 if(mode==="summon")drawSummons(t,true);
 if(tower)frame(tower,towerCfg,Math.floor(seconds*towerCfg.fps)%towerCfg.frames,240,250);
 if(mode==="summon")drawSummons(t,false);
 if(s){
 if(mode==="tornado"&&t<duration){const p=clamp(t/duration),x=100+260*p,y=211-28*Math.sin(p*Math.PI*2);drawSprite(Math.floor(t*s.fps)%s.frames,x,y);}
-else if(mode==="freeze"&&t<length)drawSprite(Math.floor(t*s.fps),240,246);
-else if(mode==="time-distortion"){if(t<duration){ctx.save();ctx.fillStyle="#8145bf55";ctx.fillRect(0,0,480,320);ctx.restore();}const i=Math.floor((t-(d.delay||5))*s.fps);if(i>=0&&i<s.frames)drawSprite(i,240,125,1,true);}
 else if(!["tornado","freeze","black-hole","time-distortion","summon"].includes(mode)){for(const p of starts){const i=Math.floor((t-p.start)*s.fps);if(i>=0&&i<s.frames)drawSprite(i,p.x,p.y);}}
 }
 raf=requestAnimationFrame(draw)}
