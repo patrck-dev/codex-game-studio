@@ -29,15 +29,15 @@ As áreas de chão usam o raio como semieixo horizontal. O semieixo vertical usa
 ## 2. Active Offensive (7)
 | Carta | PT-BR | Efeito | Raio |
 |---|---|---|---|
-| Meteor Shower | Chuva de Meteoros | 5 impactos em posições aleatórias válidas ao longo de 3 s; 5 de dano por inimigo por impacto; sobreposição permitida | 100 px/impacto |
-| Thunderstrike | Golpe Trovejante | 12 de dano por inimigo; impacto único na maior concentração | 40 px |
-| Inferno | Inferno | 2 de dano por pulso de 1 s; 6 s, 6 pulsos | 85 px |
+| Meteor Shower | Chuva de Meteoros | 8 impactos em posições aleatórias válidas, intervalo 0,75s; manter dano atual de 5 por impacto e sobreposição | 100 px/impacto |
+| Thunderstrike | Golpe Trovejante | Raios em posições aleatórias por 7s; preservar 12 de dano por impacto; intervalo a confirmar (proposta 1s) | 40 px |
+| Fire Tornado | Tornado de Fogo | Surge no inimigo mais próximo da torre; persegue inimigos próximos; 3 de dano a cada 0,4s por 5s | A confirmar (proposta 60 px) |
 | Freeze | Congelamento | Imobiliza comuns presentes na área em torno da torre por 5 s; +20% dano recebido; sem dano direto | 200 px |
 | Black Hole | Buraco Negro | Atrai comuns ao centro, 0,75 de dano a cada 0,5 s por 8 s (16 pulsos); chefes recebem dano, sem atração | 160 px |
-| Arrow Rain | Chuva de Flechas | 3 de dano por pulso de 1 s; 3 s, 3 pulsos | 75 px |
-| Time Distortion | Distorção Temporal | Controle global de movimentação por 8 s; ver especificação abaixo | Arena inteira |
+| Skeleton Army | Exército de Esqueletos | Invoca 6 esqueletos idênticos aos do Necromancer em posições válidas distribuídas em anel ao redor da torre | Anel de spawn |
+| Time Distortion | Distorção Temporal | Controle global por 7s; ver especificação abaixo | Arena inteira |
 
-Dano fixo de carta, sem multiplicação automática pelo ATK de heróis, sem fogo amigo. Todas as cartas têm ativação automática. Thunderstrike, Inferno, Black Hole e Arrow Rain escolhem a maior concentração de inimigos no raio efetivo, com fallback de posição válida aleatória se não houver inimigos. Áreas persistentes fixas; pulsos após o primeiro intervalo de tempo ativo até a duração, sem pulso em t=0, reavaliando os alvos. Reutilizar resolver e Persistent Damage Area; áreas distintas aplicam hits independentes. Black Hole: atração de 80 px/s, raio mínimo 12 px, comuns que entram posteriormente também afetados; colisões preservadas, áreas sobrepostas priorizam centro mais próximo sem somar forças. Freeze: consulta única na ativação; comuns presentes ficam imóveis e azul-claros, recebem ×1,20 dano, sem alteração de ataques; novos entrantes não são afetados, chefes imunes; reaplicação renova, não acumula. Freeze tem prioridade sobre atração; Time Distortion altera apenas locomoção normal. Essas são exceções explícitas de controle, sem framework genérico de status; não reintroduzir demais sistemas descartados. Parâmetros são baselines de design configuráveis; o desenvolvedor relatou bom desempenho de Freeze/Black Hole, sem benchmark independente nesta revisão. Nenhuma nova invocação de herói por habilidade ofensiva.
+Dano fixo de carta, sem multiplicação automática pelo ATK de heróis, sem fogo amigo. Todas as cartas têm ativação automática. Black Hole escolhe a maior concentração de inimigos no raio efetivo, com fallback de posição válida aleatória se não houver inimigos. Meteor Shower e Thunderstrike escolhem posições aleatórias válidas. Fire Tornado é uma área móvel; demais áreas persistentes permanecem fixas; pulsos após o primeiro intervalo de tempo ativo até a duração, sem pulso em t=0, reavaliando os alvos. Reutilizar resolver e Persistent Damage Area; áreas distintas aplicam hits independentes. Black Hole: reduzir a velocidade de atração atual (proposta −30%, valor final a confirmar), raio mínimo 12 px, comuns que entram posteriormente também afetados; colisões preservadas, áreas sobrepostas priorizam centro mais próximo sem somar forças. Freeze: consulta única na ativação; comuns presentes ficam imóveis e azul-claros, recebem ×1,20 dano, sem alteração de ataques; novos entrantes não são afetados, chefes imunes; reaplicação renova, não acumula. Freeze tem prioridade sobre atração; Time Distortion altera apenas locomoção normal. Essas são exceções explícitas de controle, sem framework genérico de status; não reintroduzir demais sistemas descartados. Parâmetros são baselines de design configuráveis; o desenvolvedor relatou bom desempenho de Freeze/Black Hole, sem benchmark independente nesta revisão. Skeleton Army é exceção autorizada de invocação por carta: reutilizar exatamente as unidades e lógica do Necromancer; preservar regras de duração, atributos, IA e limpeza, validar capacidade. Não é recrutamento de herói.
 
 ## 3. Active Support (6)
 | Carta | PT-BR | Efeito | Raio/alvo |
@@ -179,16 +179,16 @@ Estado: implementação experimental disponível pelo F5, com aceite pendente. E
 | ID novo | time_distortion (adaptar à convenção vigente, sem alterar IDs existentes) |
 | Categoria | Active Offensive |
 | Alcance | Arena inteira; sem raio ou mira |
-| Duração | 8 s de simulação ativa |
+| Duração | 7s de simulação ativa (revisão autorizada, runtime pendente) |
 | Velocidade de locomoção dos comuns | Valor absoluto de 5 px/s, independentemente da velocidade original |
 | Chefes | 15% da velocidade normal de locomoção, sem mudar sua IA |
 | Dano | Nenhum |
 | Reaplicação | Renovar duração efetiva, sem multiplicar lentidão |
 | Visual | Overlay roxo semitransparente; vinheta/pulso sutis opcionais; aberração cromática opcional desligada por padrão |
 
-**EN:** Slows all regular enemies to a crawl and halves boss movement speed for 8 seconds. Heroes are unaffected.
+**EN:** Stops time for regular enemies and (almost) for bosses for 7s.
 
-**PT-BR:** Reduz a movimentação de todos os inimigos comuns a uma velocidade muito baixa e diminui pela metade a velocidade de movimento dos chefes durante 8 segundos. Heróis não são afetados.
+**PT-BR:** Pausa o tempo dos inimigos comuns e (quase) dos chefes durante 7s.
 
 - Ativação automática ao retomar a simulação após seleção/consumo da carta, preservando a fila de escolhas existente. Afeta inimigos presentes e futuros durante a duração. Durante o efeito, comuns e chefes não iniciam ataques. Habilidades já iniciadas pelos chefes ficam suspensas até o efeito acabar. Projéteis em voo seguem seu trajeto. A caminhada dos comuns acompanha a velocidade reduzida. Heróis, aliados e torre mantêm comportamento normal.
 - Um único estado/tempo de expiração por arena, consultado no loop de movimentação existente E11. Nenhum node, timer, status, busca espacial ou material novo por inimigo. Restaurar velocidade original automaticamente quando inativo. Freeze (imobilização) tem prioridade; Black Hole mantém deslocamento forçado aprovado e não recebe multiplicador adicional. Preservar E08.1, colisões, congestionamento e limites de movimento.
@@ -198,4 +198,8 @@ Estado: implementação experimental disponível pelo F5, com aceite pendente. E
 
 ## Card Showroom e localização (15/12/2026)
 
-[Galeria HTML](cards/index.html) · [Catálogo bilíngue de 48 cartas](cards/catalog.md) · [Dados JSON usados pela galeria](cards/catalog.json). Atualizar estes dois catálogos na mesma revisão de textos, efeitos ou assets e manter as regras deste MD coerentes. O showroom é referência visual e de design, não simulação ou prova do runtime. VFX de Meteor Shower e Thunderstrike já associados; demais previews aguardam assets e definições.
+[Galeria HTML](cards/index.html) · [Catálogo bilíngue de 48 cartas](cards/catalog.md) · [Dados JSON usados pela galeria](cards/catalog.json). Atualizar estes dois catálogos na mesma revisão de textos, efeitos ou assets e manter as regras deste MD coerentes. O showroom é referência visual e de design, não simulação ou prova do runtime. Sete VFX ofensivos associados conforme [catálogo bilíngue](cards/catalog.md); demais previews aguardam assets e definições.
+
+## Revisão das sete cartas ofensivas — textos aprovados (15/12/2026)
+
+Design aprovado; alterações no runtime pendentes. Preservar 48 cartas e pesos. Inferno e Arrow Rain são substituídas por Fire Tornado e Skeleton Army, sem novas cartas adicionais; preservar IDs internos quando necessário. Parâmetros complementares sugeridos, não fixados pelo aceite dos textos: Thunderstrike 1s entre raios; Fire Tornado 30 px/s, raio horizontal 60 px, retarget 0,5s; Black Hole redução de 30% sobre a velocidade atual. Validar valores e compatibilidade de invocação antes do aceite de runtime. Preservar proporção elíptica, tempo ativo, E11 e regras não alteradas. Fire Tornado: pulsos a cada 0,4s até 5s, reavaliar alvos; não inventar pulso extra. Skeleton Army: seis unidades idênticas às do Necromancer, posições em anel ao redor da torre. VFX em `cards/vfx/`: usar arquivo real `meteor-shower.png` (solicitado como meteor-strike.png), thunderstrike.png, fire-tornado.png, freeze.png (pés da torre + elipse azul em fade), black-hole.png (cresce e encolhe), summon.png (seis pontos), time-distortion.png (acima da torre quando restarem 2s; baseline aos 5s). Manter efeitos atuais de Time Distortion, só reduzir duração base de 8s para 7s. Textos finais em [catalog.md](cards/catalog.md) e [catalog.json](cards/catalog.json). Arte dos frames 2 e 5 permanece provisória.
