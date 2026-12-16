@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-offensive-skeleton-revision",
+  "version": "2026-12-15-control-previews",
   "note": "Design/showroom, not runtime IDs or verified implementation. Update catalog.json and cards/catalog.md together; balance rules in ../roguelike-cards.md.",
   "categories": [
     {
@@ -212,7 +212,18 @@
         },
         "mode": "freeze",
         "duration": 5,
-        "tower": true
+        "tower": true,
+        "enemy": {
+          "file": "../mobs/enemies/skeleton_warrior.png",
+          "cell": [
+            80,
+            80
+          ],
+          "columns": 2,
+          "frame": 0,
+          "scale": 0.92
+        },
+        "iceOffsetY": 30
       }
     },
     {
@@ -252,7 +263,18 @@
         },
         "mode": "black-hole",
         "duration": 8,
-        "tower": false
+        "tower": false,
+        "enemy": {
+          "file": "../mobs/enemies/skeleton_warrior.png",
+          "cell": [
+            80,
+            80
+          ],
+          "columns": 2,
+          "frame": 0,
+          "scale": 0.92
+        },
+        "centerY": 150
       }
     },
     {
@@ -330,7 +352,7 @@
           64
         ]
       },
-      "technical": "Global; 7s; preserve current runtime: commons 5 px/s, bosses 15% movement; block new attacks, suspend ongoing boss skills, projectiles already in flight continue; allies unaffected. VFX above tower with 2s remaining.",
+      "technical": "Global; 7s; preserve current runtime: commons 5 px/s, bosses 15% movement; block new attacks, suspend ongoing boss skills, projectiles already in flight continue; allies unaffected. Preview: clock VFX above tower with 1s remaining; runtime VFX timing revision documented separately.",
       "demo": {
         "sprite": {
           "file": "vfx/time-distortion.png",
@@ -345,8 +367,22 @@
         },
         "mode": "time-distortion",
         "duration": 7,
-        "delay": 5,
-        "tower": true
+        "delay": 6,
+        "tower": true,
+        "enemy": {
+          "file": "../mobs/enemies/skeleton_warrior.png",
+          "cell": [
+            80,
+            80
+          ],
+          "columns": 2,
+          "frame": 0,
+          "scale": 0.92
+        },
+        "preRoll": 1.25,
+        "postRoll": 2.1,
+        "slowRatio": 0.06,
+        "clockLead": 1
       }
     },
     {
