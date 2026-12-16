@@ -1,5 +1,7 @@
 # Ashen Souls — Plano Operacional de Desenvolvimento 1.0
 
+**16/12/2026 — Ashen Cinematic UI concluída e aprovada (UI-R01 a UI-R06).** O F5 abre o menu principal, com Jogar/Continuar para o Santuário. O aceite encerra o ciclo de interface. [Implementação, validação e manutenção](relatorios/ashen-cinematic-ui-encerramento.md).
+
 **Estado vigente — 14/12/2026: CONCLUÍDO · 100% (15/15 etapas principais aprovadas).** P14.5 e ativação local da nova versão aprovadas expressamente. F5 abre o novo Santuário EN, com perfil separado; saves legados preservados. Migração real, ativação de produção, exportação e lançamento bloqueados. Ver registro de encerramento ao final e [roadmap visual](roadmap/). As propostas e registros anteriores são históricos; prevalecem os aceites mais recentes, incluindo Soul Bar 10/+5 e meta de 300 comuns/60 FPS.
 
 **12/12/2026 — Plano de execução proposto a partir dos dez sistemas de design aprovados.** Congelar expansão de escopo; este plano não autoriza iniciar toda a implementação de uma vez. Ordem e divisão de entregas são recomendação operacional, sujeita ao aceite do desenvolvedor. Base [Master GDD 0.28](index.html). Documentação de design não comprova runtime; auditar o projeto Godot local com Codex. O repositório codex-game-studio é documentação/referências; não presumir que contém o runtime completo.

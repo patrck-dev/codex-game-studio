@@ -1,5 +1,7 @@
 # Ashen Souls — Roadmap da visão completa 1.1
 
+**16/12/2026 — Ashen Cinematic UI concluída e aprovada (UI-R01 a UI-R06).** O F5 abre o menu principal, com Jogar/Continuar para o Santuário. O aceite encerra o ciclo de interface. [Implementação, validação e manutenção](relatorios/ashen-cinematic-ui-encerramento.md).
+
 **Estado vigente — 14/12/2026: Plano Operacional P00–P14 encerrado em 100% (15/15 etapas aprovadas).** P14.5 e ativação local da nova versão aprovadas com ressalvas; F5 abre o novo Santuário EN com perfil separado. Ver [Plano Operacional](operational-development-plan.md) e [roadmap visual](roadmap/). O planejamento original abaixo é histórico; não reabre etapas concluídas. Soul Bar 10/+5 e meta de 300 comuns + 10 heróis a 60 FPS prevalecem sobre números anteriores. Refinamentos somente por solicitação específica. Produção, migração real, exportação e lançamento bloqueados.
 
 **12/12/2026 — Planejamento dos dez sistemas aprovado, não ordem de implementação imediata. A sequência executável recomendada P00–P14 está em [Plano Operacional 1.0](operational-development-plan.md), que detalha dependências, gates, auditoria inicial e prompt Codex; prevalece para ordem de execução.** O protótipo funciona e Lightweight Enemy E11 foi aprovado; esta revisão não autoriza reescrever combate ou marcar sistemas novos como entregues.
