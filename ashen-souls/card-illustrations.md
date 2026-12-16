@@ -5,7 +5,7 @@
 ## Arquivo e geometria
 
 - Arquivo original: `cards-illustrations.png` (PNG indexado com transparência binária; 256 × 512 px).
-- SHA-256 do original: `42e389af5366b2e4c4a3464fe36931e9120ad2369ce47116b51a5a6b09b856f5`.
+- SHA-256 do original: `95cbc6e54204fce1efffff8f9a17640f817119a2370f24d79ef556ec880c4576`.
 - Grade: 4 colunas × 8 linhas; célula 64 × 64 px; sem espaçamento entre células ou offset externo.
 - Origem superior esquerda; frame, linha e coluna começam em zero. Ordem por linha, da esquerda para a direita. 31 células ocupadas; frame 31 reservado/vazio.
 - Manifesto de máquina: [card-illustrations-manifest.json](card-illustrations-manifest.json). `asset_key` é a chave do asset, não uma afirmação sobre os IDs internos existentes no runtime.
@@ -17,10 +17,10 @@
 |---:|---:|---:|---|---|---|
 | 0 | 0 | 0 | Meteor Shower | active-offensive | `Rect2i(0, 0, 64, 64)` |
 | 1 | 0 | 1 | Thunderstrike | active-offensive | `Rect2i(64, 0, 64, 64)` |
-| 2 | 0 | 2 | Fire Tornado (arte de Inferno provisória) | active-offensive | `Rect2i(128, 0, 64, 64)` |
+| 2 | 0 | 2 | Fire Tornado | active-offensive | `Rect2i(128, 0, 64, 64)` |
 | 3 | 0 | 3 | Freeze | active-offensive | `Rect2i(192, 0, 64, 64)` |
 | 4 | 1 | 0 | Black Hole | active-offensive | `Rect2i(0, 64, 64, 64)` |
-| 5 | 1 | 1 | Skeleton Army (arte de Arrow Rain provisória) | active-offensive | `Rect2i(64, 64, 64, 64)` |
+| 5 | 1 | 1 | Skeleton Army | active-offensive | `Rect2i(64, 64, 64, 64)` |
 | 6 | 1 | 2 | Divine Healing | active-support | `Rect2i(128, 64, 64, 64)` |
 | 7 | 1 | 3 | Sacred Ground | active-support | `Rect2i(192, 64, 64, 64)` |
 | 8 | 2 | 0 | Battle Fury | active-support | `Rect2i(0, 128, 64, 64)` |
@@ -59,4 +59,4 @@ As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; pres
 
 ## Revisão ofensiva — 15/12/2026
 
-Frames 2 e 5 reservados às cartas Fire Tornado e Skeleton Army, substitutas de Inferno e Arrow Rain. PNG não alterado: as duas ilustrações anteriores permanecem provisórias até a entrega das novas artes. O hash e as demais regiões permanecem iguais.
+Frames 2 e 5 atualizados com as artes definitivas de Fire Tornado e Skeleton Army. PNG publicado conferido com o arquivo entregue pelo desenvolvedor; novo SHA-256 registrado. Grade e demais regiões preservadas.
