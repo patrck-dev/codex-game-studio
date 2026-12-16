@@ -17,10 +17,10 @@
 |---:|---:|---:|---|---|---|
 | 0 | 0 | 0 | Meteor Shower | active-offensive | `Rect2i(0, 0, 64, 64)` |
 | 1 | 0 | 1 | Thunderstrike | active-offensive | `Rect2i(64, 0, 64, 64)` |
-| 2 | 0 | 2 | Inferno | active-offensive | `Rect2i(128, 0, 64, 64)` |
+| 2 | 0 | 2 | Fire Tornado (arte de Inferno provisória) | active-offensive | `Rect2i(128, 0, 64, 64)` |
 | 3 | 0 | 3 | Freeze | active-offensive | `Rect2i(192, 0, 64, 64)` |
 | 4 | 1 | 0 | Black Hole | active-offensive | `Rect2i(0, 64, 64, 64)` |
-| 5 | 1 | 1 | Arrow Rain | active-offensive | `Rect2i(64, 64, 64, 64)` |
+| 5 | 1 | 1 | Skeleton Army (arte de Arrow Rain provisória) | active-offensive | `Rect2i(64, 64, 64, 64)` |
 | 6 | 1 | 2 | Divine Healing | active-support | `Rect2i(128, 64, 64, 64)` |
 | 7 | 1 | 3 | Sacred Ground | active-support | `Rect2i(192, 64, 64, 64)` |
 | 8 | 2 | 0 | Battle Fury | active-support | `Rect2i(0, 128, 64, 64)` |
@@ -56,3 +56,7 @@ As 14 cartas de recrutamento e os 3 Soul Contracts não pertencem ao atlas; pres
 
 
 [Card Showroom](cards/index.html) · [Catálogo bilíngue](cards/catalog.md) · [Dados do showroom](cards/catalog.json).
+
+## Revisão ofensiva — 15/12/2026
+
+Frames 2 e 5 reservados às cartas Fire Tornado e Skeleton Army, substitutas de Inferno e Arrow Rain. PNG não alterado: as duas ilustrações anteriores permanecem provisórias até a entrega das novas artes. O hash e as demais regiões permanecem iguais.
