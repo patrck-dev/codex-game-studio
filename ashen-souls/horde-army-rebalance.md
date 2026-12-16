@@ -144,3 +144,31 @@ Teste focal em perfil descartável (tests/hero_skills.gd, linha 145): GODOT_HAR0
 **HAR-02 APROVADA expressamente pelo desenvolvedor em 16/12/2026**, incluindo a correção HAR-02.1. Evidências técnicas: GODOT_HAR02_OK e GODOT_HAR021_CDR_OK, conforme registros anteriores; não presumir evidência visual adicional não relatada. Baseline vigente: frequência de básicos +25%, seis limites de alvos ampliados, cooldowns-base especiais originais, teto vigente de Skill CDR 25%, recovery 0,5 s e HAR-01 preservados. Progresso: 2/7 etapas aceitas (28,6%).
 
 **HAR-03 autorizada para implementação, ainda PLANEJADA.** Ajustar exclusivamente o Enemy Director existente conforme seções 2 e 5. Faixas observacionais de comuns vivos por Depth I–V: 10–30 / 25–55 / 40–85 / 65–115 / 90–150; teto global configurável de 150 comuns vivos de todas as origens, guarda HAR-01 preservada. Não tratar faixas como mínimos garantidos nem perseguir ocupação por reposição artificial baseada em poder do jogador. Ajustar dados existentes de intervalos, quantidade por emissão, orçamento de ameaça, composição elegível e distribuição espacial; introdução gradual e pulsos de pressão/alívio em tempo ativo, sem ondas com pausas. Preservar 240 s por Horde Phase, regras de eventos/chefes, atributos fixos por espécie, E11/E08.1, cadências e HP aprovados. Sem spawns ordinários durante chefes ou transições, sem dívida de spawn, sem remoção de sobreviventes. Validar guarda compartilhada com reforços, saturação de 150, liberação na morte lógica, ausência de overflow e retomada normal; usar diagnósticos existentes, perfil descartável e testes focais curtos. Disponibilizar F5 e reportar parâmetros antes/depois, medições efetivamente obtidas e pendências de playtest; não inferir pacing real por teste acelerado. Não alterar recrutamento, Soul Bar, XP, economia ou chefes; HAR-04 depende de aceite explícito. Sem novos sistemas, benchmarks extensos, migração, build/exportação ou produção.
+
+### HAR-03 — Implementação e validação técnica (16/12/2026)
+
+**Estado: IMPLEMENTADA · TESTADA TECNICAMENTE · ACEITE PENDENTE.** Conforme relatório do Codex fornecido pelo desenvolvedor, disponível na main local pelo F5. Director com grupos crescentes por Depth, curva compartilhada de pressão/alívio ao longo de 240 s (multiplicador de intervalo 0,78–1,10), lado inicial sorteado a cada emissão e rotação entre lados configurados. Tamanho de grupo é máximo por emissão, condicionado por orçamento, rota válida e vagas.
+
+| Depth | Intervalo-base antes → novo (início–fim, s) | Grupo antes → novo | Orçamento antes → novo |
+|---|---|---|---|
+| I | 6,00–4,75 → 5,00–3,40 | 1–2 → 1–3 | 1–4 → 1–6 |
+| II | 6,00–4,75 → 4,00–2,65 | 1–2 → 2–5 | 3–7 → 6–16 |
+| III | 6,00–4,75 → 3,25–2,15 | 1–2 → 3–6 | 5–10 → 12–30 |
+| IV | 6,00–4,75 → 2,75–1,70 | 1–2 → 4–8 | 7–13 → 22–49 |
+| V | 6,00–4,75 → 2,25–1,35 | 1–2 → 5–10 | 9–16 → 36–77 |
+
+Pesos finais de composição (secundárias / novas nível baixo / novas nível alto) 1:2:6 → 3:4:3; elegibilidade e atributos fixos por espécie preservados. Limites antigos 16–24 substituídos por guarda compartilhada de 150 comuns vivos de todas as origens, inclusive reforços. HAR-01, HAR-02 e HAR-02.1 preservadas.
+
+Teste focal GODOT_HAR03_OK em perfil descartável: duas janelas de 8 s simulados por Depth, partindo de arena vazia aos 0 s e 201,6 s, com heróis, torre, VFX e invocações ativos.
+
+| Depth | Spawns início / pressão | Mortes sob pressão | Pico vivo sob pressão |
+|---|---|---|---|
+| I | 1 / 6 | 0 | 6 |
+| II | 4 / 15 | 1 | 15 |
+| III | 6 / 22 | 1 | 21 |
+| IV | 8 / 34 | 1 | 34 |
+| V | 13 / 46 | 0 | 46 |
+
+Teste de saturação atingiu 150, bloqueou novos comuns pelos caminhos de eventos e chefes e confirmou liberação na morte lógica. Após 12 vagas abertas, emissão seguinte repôs 8 no horário previsto. Passaram verificações de spawn fora da câmera, ausência de sobreposição na emissão e ausência de hordas ordinárias durante chefe e transição. Perfis e curva em data/journey; teto em Arena → Combat → Common Enemy Limit (arena_combat.gd:34); carregamento em journey_presentation.gd:31; orçamento e rotação em journey_depth.gd; teste em tests/enemy_director.gd:112.
+
+Evidências relatadas, sem inspeção independente do runtime. As janelas confirmam progressão de emissão, não ocupação sustentada, dificuldade, taxa de mortes em partida natural ou FPS. Não extrapolar as amostras para uma run completa; monitorar concentração espacial, pressão de inimigos remanescentes na entrada de chefe, mortes/min, recrutamentos, cartas/pausas e níveis por Depth. Peso maior de espécies secundárias e novas de nível baixo é coerente com hordas numerosas, mas requer avaliação de variedade e dificuldade. Playtest manual F5 → Santuário → arena → Batalhar, F2 entradas e F3 FPS, preferencialmente em perfil isolado. Sem novos ajustes ou repetição de testes aprovados sem evidência. HAR-04 aguarda aceite explícito; progresso 3/7 implementadas, 2/7 aprovadas.
