@@ -42,16 +42,27 @@ async function startDemo(c){
 stopDemo();const current=token,d=c.demo||{},s=d.sprite; background();
 $("pending").hidden=!!s||!!d.tower;$("pending").innerHTML="<strong>Preview pending</strong><small>VFX or demonstration to be defined.</small>";
 $("replay").disabled=!s&&!d.tower;
-$("demo-meta").textContent=s?s.file+" · "+s.cell.join(" × ")+" px · "+s.frames+" frames · "+s.fps+" FPS"+(c.artStatus==="placeholder"?" · Card art provisional":"")+(d.mode==="summon"?" · Summon VFX only; unit preview pending":"")+(d.mode==="lightning"?" · Preview interval 1s (proposed)":""):d.tower?"Tower idle · effect VFX pending":"No effect animation configured.";
+$("demo-meta").textContent=s?s.file+" · "+s.cell.join(" × ")+" px · "+s.frames+" frames · "+s.fps+" FPS"+(c.artStatus==="placeholder"?" · Card art provisional":"")+(d.mode==="summon"?" · Six skeletons · depth sorted":"")+(d.mode==="lightning"?" · Preview interval 1s (proposed)":""):d.tower?"Tower idle · effect VFX pending":"No effect animation configured.";
 try{
-const [im,tower]=await Promise.all([s?loadImage(s.file):null,d.tower?loadImage(towerCfg.file):null]);if(current!==token||!$("detail").open)return;
+const [im,tower,skeleton]=await Promise.all([s?loadImage(s.file):null,d.tower?loadImage(towerCfg.file):null,d.mode==="summon"&&d.unit?loadImage(d.unit.file):null]);if(current!==token||!$("detail").open)return;
 if(s&&!spriteFits(im,s))throw Error("Spritesheet geometry does not match configuration.");if(tower&&!spriteFits(tower,towerCfg))throw Error("Tower sheet geometry does not match configuration.");if(!s&&!tower)return;
 const mode=d.mode||"single",duration=d.duration||0,length=s?s.frames/s.fps:0,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const randomPoints=n=>Array.from({length:n},(_,i)=>({x:95+Math.random()*290,y:160+Math.random()*105,start:i*(d.interval||1)}));
 let starts=mode==="meteor"?randomPoints(d.count||8):mode==="lightning"?randomPoints(Math.ceil(duration/(d.interval||1))):mode==="summon"?Array.from({length:d.count||6},(_,i)=>({x:240+Math.cos(i*2*Math.PI/(d.count||6))*112,y:246+Math.sin(i*2*Math.PI/(d.count||6))*50,start:0})):[{x:240,y:235,start:0}];
-const cycle=Math.max(duration,mode==="time-distortion"?(d.delay||5)+length:0,...starts.map(p=>p.start+length))+1.1;
+const cycle=Math.max(duration,mode==="summon"?(d.hold||3):0,mode==="time-distortion"?(d.delay||5)+length:0,...starts.map(p=>p.start+length))+1.1;
 function ellipse(x,y,rx,ry,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle="#71ccff35";ctx.fill();ctx.strokeStyle="#a4e3ff";ctx.lineWidth=2;ctx.stroke();ctx.restore()}
 function drawSprite(index,x,y,scaleFactor=1,center=false){const cfg={...s,scale:(s.scale||1)*scaleFactor};frame(im,cfg,index,x,center?y+s.cell[1]*cfg.scale/2:y)}
+function drawSummons(t,rear){
+const points=starts.filter(p=>(p.y<245)===rear).sort((a,b)=>a.y-b.y);
+for(const p of points){
+const i=Math.floor((t-p.start)*s.fps);
+if(i>=0&&i<s.frames)drawSprite(i,p.x,p.y);
+if(skeleton&&i>=(d.unit.spawnFrame||8)){
+const age=t-p.start-(d.unit.spawnFrame||8)/s.fps;
+ctx.save();ctx.globalAlpha=clamp(age/.12);frame(skeleton,d.unit,d.unit.frame,p.x,p.y);ctx.restore();
+}
+}
+}
 let origin=null,lastCycle=-1;
 function draw(now){
 if(current!==token||!$("detail").open)return;if(origin===null)origin=now;
@@ -60,12 +71,14 @@ if(cycleId!==lastCycle){if(lastCycle!==-1&&(mode==="meteor"||mode==="lightning")
 background();
 if(mode==="freeze"&&t<duration)ellipse(240,246,170,85,clamp(t/.25)*clamp((duration-t)/.55));
 if(mode==="black-hole"&&t<duration){const factor=Math.max(.01,Math.min(1,t/.65,(duration-t)/.8));drawSprite(Math.floor(t*s.fps)%s.frames,240,188,factor,true);}
+if(mode==="summon")drawSummons(t,true);
 if(tower)frame(tower,towerCfg,Math.floor(seconds*towerCfg.fps)%towerCfg.frames,240,250);
+if(mode==="summon")drawSummons(t,false);
 if(s){
 if(mode==="tornado"&&t<duration){const p=clamp(t/duration),x=100+260*p,y=211-28*Math.sin(p*Math.PI*2);drawSprite(Math.floor(t*s.fps)%s.frames,x,y);}
 else if(mode==="freeze"&&t<length)drawSprite(Math.floor(t*s.fps),240,246);
 else if(mode==="time-distortion"){if(t<duration){ctx.save();ctx.fillStyle="#8145bf55";ctx.fillRect(0,0,480,320);ctx.restore();}const i=Math.floor((t-(d.delay||5))*s.fps);if(i>=0&&i<s.frames)drawSprite(i,240,125,1,true);}
-else if(!["tornado","freeze","black-hole","time-distortion"].includes(mode)){for(const p of starts){const i=Math.floor((t-p.start)*s.fps);if(i>=0&&i<s.frames)drawSprite(i,p.x,p.y);}}
+else if(!["tornado","freeze","black-hole","time-distortion","summon"].includes(mode)){for(const p of starts){const i=Math.floor((t-p.start)*s.fps);if(i>=0&&i<s.frames)drawSprite(i,p.x,p.y);}}
 }
 raf=requestAnimationFrame(draw)}
 raf=requestAnimationFrame(draw)}
