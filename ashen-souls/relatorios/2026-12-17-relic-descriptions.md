@@ -1,0 +1,3 @@
+# Relíquias — descrições e Pact of Rebirth (17/12/2026)
+
+Aprovação: revisão concisa das 20 relíquias em todos os 12 idiomas e redução de 40% para 20% no peso de recrutamento. Implementado no [commit do jogo](https://github.com/patrck-dev/ashen-souls/commit/feb42309245a9e40ea073bc95955aca49b7c4f92). Catálogo EN/PT-BR e 240 entradas PO sincronizados. Multiplicador 1,20 nas chances relativas de Recruitment antes da normalização, com regras de oferta e garantia preservadas. Exemplo neutro: 30% → aproximadamente 33,96% antes da garantia. Testes de peso atualizados. Validação estática das chaves e escopo realizada; execução Godot/F5 e revisão nativa dos idiomas pendentes. Sem alteração de saves.

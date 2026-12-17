@@ -14,47 +14,47 @@ Exclusivamente no baú de chefe de duas caveiras (Greater Boss, Depth III regula
 - Relíquia nova fica disponível para equipar no Santuário na próxima run; não aplica efeito à run atual.
 
 ## 3. Catálogo inicial
-20 IDs distintos (IDs sugeridos para dados estáveis), 5 especialidades de 4 itens. Valores iniciais aprovados para testes, não balanceamento final.
+20 IDs distintos (IDs sugeridos para dados estáveis), 5 especialidades de 4 itens. Valores configuráveis para testes; descrições concisas e rebalanceamento de Pact of Rebirth aprovados em 17/12/2026. Textos EN e outros idiomas disponíveis nos catálogos PO do jogo.
 
 ### War — Guerra
 | ID | Nome | PT-BR | Efeito |
 |---|---|---|---|
-| demon_hunters_sigil | Demon Hunter's Sigil | Sigilo do Caçador de Demônios | +20% dano causado por heróis contra chefes. |
-| blade_of_the_fallen | Blade of the Fallen | Lâmina dos Caídos | +20% dano de ataques básicos de heróis melee. |
-| eye_of_the_hunt | Eye of the Hunt | Olho da Caçada | +15% frequência e +15% alcance de ataques básicos de heróis ranged. |
-| bloodstained_banner | Bloodstained Banner | Estandarte Ensanguentado | +35% ATK enquanto o herói vivo estiver abaixo de 40% do HP máximo. |
+| demon_hunters_sigil | Demon Hunter's Sigil | Sigilo do Caçador de Demônios | Heróis causam 20% a mais de dano contra chefes. |
+| blade_of_the_fallen | Blade of the Fallen | Lâmina dos Caídos | Heróis corpo a corpo causam 20% a mais de dano em ataques básicos. |
+| eye_of_the_hunt | Eye of the Hunt | Olho da Caçada | Heróis de combate a distância ganham 15% de velocidade e alcance dos ataques básicos. |
+| bloodstained_banner | Bloodstained Banner | Estandarte Ensanguentado | Heróis ganham 35% de Ataque enquanto estiverem com menos de 40% de vida. |
 
 ### Protection — Proteção
 | ID | Nome | PT-BR | Efeito |
 |---|---|---|---|
-| ashen_chalice | Ashen Chalice | Cálice das Cinzas | +25% cura recebida pelos heróis, exceto restauração integral por level up. |
-| heart_of_the_phoenix | Heart of the Phoenix | Coração da Fênix | Intercepta a primeira morte de um herói da run e restaura 30% do HP máximo; uma ativação global por partida. |
-| black_iron_idol | Black Iron Idol | Ídolo de Ferro Negro | 15% de redução de dano recebido por heróis no nível 5. |
-| forgotten_hourglass | Forgotten Hourglass | Ampulheta Esquecida | Reduz em 20% o cooldown global de reposicionamento dos heróis. |
+| ashen_chalice | Ashen Chalice | Cálice das Cinzas | Heróis recebem 25% a mais de cura, exceto ao subir de nível. |
+| heart_of_the_phoenix | Heart of the Phoenix | Coração da Fênix | Evita a primeira morte de um herói por batalha, restaurando sua vida para 30% do máximo. |
+| black_iron_idol | Black Iron Idol | Ídolo de Ferro Negro | Heróis de nível 5 recebem 15% a menos de dano. |
+| forgotten_hourglass | Forgotten Hourglass | Ampulheta Esquecida | Reduz em 20% o tempo de espera entre reposicionamentos, respeitando o mínimo de 2 segundos. |
 
 ### Sanctuary — Santuário
 | ID | Nome | PT-BR | Efeito |
 |---|---|---|---|
-| crown_of_the_fallen | Crown of the Fallen | Coroa dos Caídos | +30% HP máximo inicial da torre. |
-| eternal_ember | Eternal Ember | Brasa Eterna | +30% dano da torre enquanto estiver abaixo de 50% do HP máximo. |
-| sanctuary_stone | Sanctuary Stone | Pedra do Santuário | Ao derrotar um chefe, restaura 15% do HP máximo da torre viva. |
-| last_bastion | Last Bastion | Último Bastião | +50% frequência de ataque da torre enquanto não houver herói recrutado vivo. |
+| crown_of_the_fallen | Crown of the Fallen | Coroa dos Caídos | A torre inicia a batalha com 30% a mais de vida máxima. |
+| eternal_ember | Eternal Ember | Brasa Eterna | A torre causa 30% a mais de dano enquanto estiver com menos de 50% de vida. |
+| sanctuary_stone | Sanctuary Stone | Pedra do Santuário | A torre recupera 15% da vida máxima a cada chefe derrotado. |
+| last_bastion | Last Bastion | Último Bastião | A torre ataca 50% mais rápido enquanto não houver heróis recrutados vivos. |
 
 ### Arcane — Arcana
 | ID | Nome | PT-BR | Efeito |
 |---|---|---|---|
-| ancient_grimoire | Ancient Grimoire | Grimório Ancestral | +25% dano de cartas Active Offensive, impactos e pulsos. |
-| astral_prism | Astral Prism | Prisma Astral | +20% raio de cartas ativas com raio de área. |
-| runic_talisman | Runic Talisman | Talismã Rúnico | +10 pontos percentuais de Skill CDR de todos os heróis. |
-| echo_of_eternity | Echo of Eternity | Eco da Eternidade | +25% duração de áreas persistentes e buffs temporários de cartas ativas. |
+| ancient_grimoire | Ancient Grimoire | Grimório Ancestral | Cartas ativas ofensivas causam 25% a mais de dano. |
+| astral_prism | Astral Prism | Prisma Astral | Aumenta em 20% o raio de efeito das cartas ativas direcionadas. |
+| runic_talisman | Runic Talisman | Talismã Rúnico | Concede aos heróis 10 pontos percentuais adicionais de redução da recarga das habilidades especiais. |
+| echo_of_eternity | Echo of Eternity | Eco da Eternidade | Efeitos de área e bônus temporários de cartas ativas duram 25% a mais. |
 
 ### Soul — Espiritual
 | ID | Nome | PT-BR | Efeito |
 |---|---|---|---|
-| soulbound_ring | Soulbound Ring | Anel das Almas Vinculadas | +25% XP coletiva recebida pelos heróis. |
-| ashen_lantern | Ashen Lantern | Lanterna das Cinzas | −10% capacidade necessária de cada Soul Bar, sem modificar Ashes obtidas. |
-| pact_of_rebirth | Pact of Rebirth | Pacto do Renascimento | +40% nas chances relativas do grupo Recruitment (Hero Recruitment e Soul Contract). |
-| soul_of_the_ancients | Soul of the Ancients | Alma dos Ancestrais | +15% ATK adicional dos heróis vivos no nível 5. |
+| soulbound_ring | Soulbound Ring | Anel das Almas Vinculadas | Heróis recebem 25% a mais de experiência compartilhada. |
+| ashen_lantern | Ashen Lantern | Lanterna das Cinzas | A Barra de Almas exige 10% menos Cinzas para liberar escolhas de cartas. |
+| pact_of_rebirth | Pact of Rebirth | Pacto do Renascimento | Aumenta em 20% o peso no sorteio de cartas de Recrutamento de Heróis e Contratos de Alma. |
+| soul_of_the_ancients | Soul of the Ancients | Alma dos Ancestrais | Heróis de nível 5 ganham 15% a mais de Ataque. |
 
 ## 4. Contratos de efeito e integração
 - Usar modificadores centralizados de atributos, nível, cartas, maestrias e relíquias; não duplicar fonte, efeito ou multiplicador. Valores fracionários preservados. Ordem geral aditiva e limites combinados aprovados em [Mastery Tree 3.0](mastery-tree.md); auditar escopos/integração legada antes de implementação. Frequência de ataque ≠ redução percentual de intervalo; ATK SPD atua nos básicos e Skill CDR exclusivamente na habilidade especial.
@@ -66,7 +66,7 @@ Exclusivamente no baú de chefe de duas caveiras (Greater Boss, Depth III regula
 - Crown of the Fallen aplica bônus na preparação e HP inicial cheio do novo máximo; não é cura periódica. Sanctuary Stone é exceção explícita à regra de ausência de cura automática pós-chefe: na morte lógica única de chefe válido, torre ainda viva recupera 15% do máximo, limitada ao HP máximo. Não restaurar torre destruída nem alterar precedência da derrota simultânea. Não curar outros heróis. Last Bastion perde efeito ao reencarnar herói.
 - Ancient Grimoire multiplica dano de cartas ofensivas em 1,25, incluindo valores específicos contra chefes e pulsos; não afeta ataques de heróis/torre. Astral Prism multiplica raio em 1,20, escalando os dois semieixos da área usada na seleção automática, nos acertos e nos VFX. Cartas globais e Tower Restoration ficam fora desse escopo. Exemplo Meteor Shower com ambas: 5 → 6,25 dano, 100 → 120 px raio.
 - Echo of Eternity multiplica duração em 1,25 sem alterar dano/cura por pulso, frequência ou cooldown; duração em tempo de simulação ativo, manter pulsos periódicos no intervalo original até o último pulso que caiba na duração modificada, sem criar pulso parcial adicional (convenção inicial a validar). Time Distortion recebe o bônus de duração. Ex.: Inferno 6 → 7,5 s, sete pulsos inteiros a cada 1 s. Efeitos instantâneos não ganham duração. Pausa não consome tempo. Sem novos status negativos no Lightweight Enemy System.
-- Soulbound Ring usa XP fracionária/acumulador e mantém crédito coletivo igual por herói elegível, incluindo chefes, compatível com Soul Growth; não creditar retroativamente. Ashen Lantern altera apenas limiar da Soul Bar, nunca saldo, drop ou valor de Ashes; multiplicar a capacidade base de cada nível (incluindo incremento), não reduzir progressivamente o limiar anterior. Manter cálculo exato/fracionário ou regra equivalente para preservar excedente e evitar limiar zero; baseline 10/+10 vira 9/18/27...; UI da barra sem números. Pact of Rebirth multiplica por 1,40 as chances relativas do grupo Recruitment antes da normalização com o multiplicador de exército (regra de 17/12/2026). Não altera tiers, desbloqueios da loja nem a garantia geral de Recruitment, que independe da relíquia.
+- Soulbound Ring usa XP fracionária/acumulador e mantém crédito coletivo igual por herói elegível, incluindo chefes, compatível com Soul Growth; não creditar retroativamente. Ashen Lantern altera apenas limiar da Soul Bar, nunca saldo, drop ou valor de Ashes; multiplicar a capacidade base de cada nível (incluindo incremento), não reduzir progressivamente o limiar anterior. Manter cálculo exato/fracionário ou regra equivalente para preservar excedente e evitar limiar zero; baseline 10/+10 vira 9/18/27...; UI da barra sem números. Pact of Rebirth multiplica por 1,20 as chances relativas do grupo Recruitment antes da normalização com o multiplicador de exército (regra de 17/12/2026). Não altera tiers, desbloqueios da loja nem a garantia geral de Recruitment, que independe da relíquia.
 - Nenhuma relíquia altera atributos dos inimigos, introduz status negativos nos comuns ou modifica a regra de ausência de hordas durante chefes.
 
 ## 5. Combinações de referência (não presets)
@@ -132,7 +132,7 @@ Heart of the Phoenix: interceptar dano fatal no pipeline existente antes da mort
 - Usar cada um dos 20 IDs individualmente em comportamento observável, testar quatro combinações de §5 como loadouts diagnósticos (sem criar presets ou bônus de conjunto). Priorizar casos de fronteira e efeitos negativos de escopo; reutilizar fixtures e evitar produto cartesiano das 20 relíquias.
 - Knight no exemplo documentado da Mastery Tree: base 2 +1 Greater Strength, nível 5 +40%, 3 Warrior's Might +30%, Soul of the Ancients +15% = 5,55 ATK, sem outras fontes. Bloodstained Banner entra como nova fonte aditiva de ATK sob condição.
 - Meteor Shower: base dano 5, Spell Power I/II +20%, Ancient Grimoire +25% = 7,25; raio base 100, Expanded Magic +10%, Astral Prism +20% = 130 px; seleção automática, VFX e acertos correspondentes. Echo: Inferno 6 s → 7,5 s, sete pulsos inteiros a cada segundo, sem impacto t=0 ou pulso parcial; respeitar pausa e renovação de buff. Não estender skills automáticas ou eventos. Cura produzida e recebida são escopos distintos; validar Sacred Devotion + Ashen Chalice sem duplicar multiplicador e sem ultrapassar HP máximo.
-- Tactical Command IV (−1,2 s) com Forgotten Hourglass: (5−1,2)×0,8 = 3,04 s, piso 2 s, recovery independente. Soul Attunement I/II (−10%) + Ashen Lantern (−10%) = redução 20% sobre cada limiar base; 8/16/24/...; Ashes e excedente preservados. Soul Wisdom +15%, Soulbound Ring +25% e três Soul Growth +60% = +100% XP coletiva base, 1→2 XP, 10→20 XP sem outras fontes. Preservar precisão fracionária quando aplicável. Pact: com fator de exército neutro, a chance base de Recruitment passa de 30% para 37,5% antes da garantia, pois 0,30×1,40/(0,70+0,30×1,40)=0,375. Não altera os pesos relativos internos, tiers ou loja. 
+- Tactical Command IV (−1,2 s) com Forgotten Hourglass: (5−1,2)×0,8 = 3,04 s, piso 2 s, recovery independente. Soul Attunement I/II (−10%) + Ashen Lantern (−10%) = redução 20% sobre cada limiar base; 8/16/24/...; Ashes e excedente preservados. Soul Wisdom +15%, Soulbound Ring +25% e três Soul Growth +60% = +100% XP coletiva base, 1→2 XP, 10→20 XP sem outras fontes. Preservar precisão fracionária quando aplicável. Pact: com fator de exército neutro, a chance base de Recruitment passa de 30% para aproximadamente 33,96% antes da garantia, pois 0,30×1,20/(0,70+0,30×1,20)=0,36/1,06. Não altera os pesos relativos internos, tiers ou loja. 
 - Verificar paridade Hero Lab/jornada, recrutas futuros, snapshots, ausência de progresso Lab, ausência de efeito de relíquia não equipada e reset por nova run. Testes dirigidos dos caps e fronteiras HP, nível e equipe; vida/escudo/morte/XP e derrota simultânea, uma carga Phoenix, morte única de chefe, pulsações/pausa, pesos sem garantia. Comparar somente consumidores legados afetados; conflito material de escopo, caps ou composição: reportar cenário, antes/depois e proposta, não alterar silenciosamente nem afirmar aceite completo.
 
 P11.3 integra baús, UI, slots, descoberta e validação final após aceite explícito dos efeitos. Sem migração real. Testes focados até 30 s por execução quando aplicável, sem nova auditoria, build/export/benchmark amplo, ou reexecutar P11.1 para produzir relatório. Resumo no chat até 150 palavras, com cobertura dos 20 IDs, sinergias, pendências e playtest; sem publicação pelo Codex.
