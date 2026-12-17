@@ -1,8 +1,8 @@
 {
   "version": 1,
   "source": "Google Drive / produção visual (13/12/2026)",
-  "count": 138,
-  "original_count": 133,
+  "count": 158,
+  "original_count": 153,
   "preview_count": 5,
   "files": [
     {
@@ -696,6 +696,166 @@
       "source": "drive-original-png"
     },
     {
+      "path": "png/relics/arcane/ancient-grimoire.png",
+      "bytes": 2510,
+      "git_blob": "dea4e887b8ea35d9e82d4ab96438555e57dac6c6",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/arcane/astral-prism.png",
+      "bytes": 2644,
+      "git_blob": "e56c887fac3ef2459741f2bf61a81564727b806d",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/arcane/echo-of-eternity.png",
+      "bytes": 2626,
+      "git_blob": "4aceee0131a8ed354c8d6938beaa902992253119",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/arcane/runic-talisman.png",
+      "bytes": 2100,
+      "git_blob": "640f18b551494b3e198ef74c810fbb5f0f2bb5bd",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/protection/ashen-chalice.png",
+      "bytes": 1688,
+      "git_blob": "f2ca8f7263b010c7ff2664bb1793d62afdd043ee",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/protection/black-iron-idol.png",
+      "bytes": 1599,
+      "git_blob": "7cd09333a3344569442de469ef965f9aa0b75e9f",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/protection/forgotten-hourglass.png",
+      "bytes": 2444,
+      "git_blob": "361c3b20c543b598e32d1d974ed4d0c9fb5beebc",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/protection/heart-of-the-phoenix.png",
+      "bytes": 1962,
+      "git_blob": "2039150cb4c6a7bf1a39c009cb93a85b4105f700",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/sanctuary/crown-of-the-fallen.png",
+      "bytes": 2284,
+      "git_blob": "b6650ad130b1589a72e53de4cbbd4edf794b7ac3",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/sanctuary/eternal-ember.png",
+      "bytes": 2482,
+      "git_blob": "54ebb51a4e2e44cfb0cb664608e9ec0fca8cb050",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/sanctuary/last-bastion.png",
+      "bytes": 2289,
+      "git_blob": "0a2d977622be99322807dff671bb1594b63ad578",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/sanctuary/sanctuary-stone.png",
+      "bytes": 2900,
+      "git_blob": "01789075fabdde268d1a08393149c9894cb255d3",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/soul/ashen-lantern.png",
+      "bytes": 1952,
+      "git_blob": "7ebc275a3a20bc36ce792a7d8c78fba83ec3e242",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/soul/pact-of-rebirth.png",
+      "bytes": 1662,
+      "git_blob": "74fb8be11bb59e1cd0e5d06d0c57ff3338b4cb09",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/soul/soul-of-the-ancients.png",
+      "bytes": 2052,
+      "git_blob": "00f66be3f182b81ba31c2d2922d1304050d44344",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/soul/soulbound-ring.png",
+      "bytes": 2157,
+      "git_blob": "df5d948f65227932583f72aedf053693397d6a32",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/war/blade-of-the-fallen.png",
+      "bytes": 1874,
+      "git_blob": "52d9a67665be10ebe87698e051fdc7035e67ada8",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/war/bloodstained-banner.png",
+      "bytes": 1647,
+      "git_blob": "d3b8d223b52995d437431a3d852d9530fb3ae6cf",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/war/demon-hunters-sigil.png",
+      "bytes": 2023,
+      "git_blob": "3446cdb19f611968afae4c03ee0c43c5332b64bd",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "png/relics/war/eye-of-the-hunt.png",
+      "bytes": 1750,
+      "git_blob": "6db5ec0f6542518b1fa497ceba659f85c2a3424f",
+      "source": "game-runtime-relic-png",
+      "width": 64,
+      "height": 64
+    },
+    {
       "path": "png/resources/ashes-souls-gold-contracts.png",
       "bytes": 17936,
       "git_blob": "6b7f5535fdf5c6840063fd40560f365e97d4550d",
@@ -833,5 +993,6 @@
       "git_blob": "7319307ba94702ea7589944cbad9dec5c6c25bfa",
       "source": "drive-original-png"
     }
-  ]
+  ],
+  "relic_count": 20
 }
