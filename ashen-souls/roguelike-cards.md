@@ -3,7 +3,7 @@
 **15/12/2026 — Catálogo de design de 48 cartas (47 anteriores + Time Distortion); World Events permanecem fora das cartas.** Time Distortion implementada em caráter experimental, com aceite pendente. Ativação automática e substituições Freeze/Black Hole incorporadas à especificação de design; implementação e parâmetros exatos dependem dos relatórios do Codex. [Card Showroom](cards/index.html) · [Catálogo bilíngue](cards/catalog.md). [Master GDD 0.27](index.html) · [Ashes](ashes-system.md) · [Soul Contracts](soul-contracts.md) · [Hero Progression](hero-progression.md) · [Persistent Damage Area](damage-area-system.md).
 
 ## Soul Bar
-Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas distintas; escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
+Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não exibir Ashes atuais na barra, capacidade, limiar, quantidade faltante ou contagem numérica de nível da barra. O saldo de recursos pode aparecer separadamente. A cada limiar, pausar simulação e oferecer exatamente três cartas do mesmo grupo de sorteio, preferencialmente distintas (contratos podem repetir como fallback); escolher exatamente uma, sem custo, sem limite de tempo e sem reroll inicialmente.
 - Cada inimigo comum concede 1 Ashes. Cada Ashes alimenta igualmente a recompensa permanente e o progresso temporário da barra, sem gasto permanente ao escolher carta.
 - P14.3 aprovada em 14/12/2026: capacidade inicial de 10 Ashes e incremento de +5 Ashes por escolha concluída (substitui +10). Ambos configuráveis e não visíveis na UI. Para escolha n, limiar individual sem modificadores = 10 + (n−1) × 5; sequência 10, 15, 20, 25...; total cumulativo = 10n + 5n(n−1)/2. Preservar modificadores e arredondamento vigentes.
 - Excedente preservado; múltiplos limiares processados sequencialmente enquanto a simulação permanece pausada. Não desperdiçar Ashes nem debitar novamente ao resolver cartas. A capacidade cresce uma vez por escolha, não por carta oferecida.
@@ -14,15 +14,15 @@ Barra de Almas no topo do HUD, com preenchimento progressivo sem números: não 
 ## 1. Catálogo inicial e pesos de categoria
 | Categoria | Quantidade | Peso-base |
 |---|---:|---:|
-| Active Offensive | 7 | 20 |
+| Active Offensive | 7 | 25 |
 | Active Support | 6 | 15 |
-| Passive Hero | 12 | 25 |
+| Passive Hero | 12 | 20 |
 | Passive Tower | 6 | 10 |
-| Hero Recruitment | 14 | 10 |
+| Hero Recruitment | 14 | 15 |
 | Soul Contract | 3 | 15 |
-| Total | 48 | 95 |
+| Total | 48 | 100 |
 
-Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 31 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base permanecem relativos e normalizados dinamicamente sobre a soma 95 (antes de ajustes contextuais). IDs estáveis, dados e textos localizáveis.
+Sem raridade própria das cartas. Tier continua sendo propriedade fixa da classe/contrato. São 31 cartas de efeitos ativos/passivos e 17 de recrutamento/contrato. Os seis pesos-base acima refletem o Resource de balanceamento já existente no runtime (HAR-04), sem rebalanceamento nesta entrega. São relativos e normalizados somente entre categorias elegíveis do grupo selecionado. IDs estáveis, dados e textos localizáveis.
 
 As áreas de chão usam o raio como semieixo horizontal. O semieixo vertical usa 50% desse valor por padrão. Seleção automática, aplicação e representação visual usam a mesma geometria.
 
@@ -97,20 +97,36 @@ Cada carta identifica a classe e reencarna exatamente um herói de nível 1, XP 
 | Rare Soul Contract | 1 herói aleatório T2 |
 | Epic Soul Contract | 1 herói aleatório T3 |
 
-Resolver automaticamente, sem moedas, oferta de loja ou abertura manual. Contratos de cartas independem dos desbloqueios permanentes. Peso de categoria maior que recrutamento específico (15 vs 10). Classe elegível sorteada uniformemente dentro do tier como baseline de cartas; não mudar preços/pesos da loja por consequência. Tiers de contrato exatos.
+Resolver automaticamente, sem moedas, oferta de loja ou abertura manual. Contratos de cartas independem dos desbloqueios permanentes. Peso-base de categoria igual ao recrutamento específico (15 vs 15), conforme Resource vigente. Classe elegível sorteada uniformemente dentro do tier como baseline de cartas; não mudar preços/pesos da loja por consequência. Tiers de contrato exatos.
 
 ## 8. World Events — fora do catálogo de cartas
 World Events não são cartas nem opções da Soul Bar. Os quatro eventos ocorrem exclusivamente de forma natural, segundo [World Events 1.1](world-events.md). Seus ícones permanecem disponíveis para o HUD de eventos.
 
 ## 9. Sorteio e pesos contextuais
-Cada oferta contém exatamente três IDs distintos, amostrados sem reposição dentro da oferta; uma única escolha, gratuita, sem cronômetro ou reroll. Sorteio em duas etapas: categoria proporcional ao peso-base ajustado, depois carta elegível dentro da categoria (recrutamento/contrato: tier intermediário). Renormalizar após retirar opções já sorteadas e categorias vazias. Não garantir diversidade de categorias ou categoria por circunstância. Cartas podem repetir em ofertas futuras quando elegíveis.
+**Revisão aprovada em 17/12/2026 — ofertas homogêneas por grupo.** Cada oferta contém exatamente três opções e uma única escolha gratuita, sem cronômetro ou reroll. Primeiro selecionar o grupo, depois sortear as cartas elegíveis conforme os pesos existentes. Não mesclar grupos.
 
-| Heróis vivos | Multiplicador de peso das categorias Hero Recruitment e Soul Contract |
+| Grupo | Categorias | Probabilidade base |
+|---|---|---:|
+| Recruitment | Hero Recruitment, Soul Contract | 30% |
+| Enhancement | Active Offensive, Active Support, Passive Hero, Passive Tower | 70% |
+
+A primeira oferta usa sorteio normal. Após duas ofertas Enhancement consecutivas, a próxima oferta viável de Recruitment é obrigatória. Contar ofertas completas apresentadas, inclusive as da fila, não seleções ou reconsultas; resetar contador ao apresentar Recruitment e ao iniciar nova run. Se Recruitment não puder formar uma oferta válida, gerar Enhancement e manter garantia pendente. Se apenas Recruitment for viável, oferecê-lo. Se nenhum grupo for viável, não gerar oferta parcial, não misturar e não consumir limiar.
+
+Sortear três IDs distintos sem reposição quando possível; caso Recruitment tenha menos de três IDs distintos e pelo menos um contrato elegível, esgotar opções distintas e completar slots apenas com contratos elegíveis, que podem repetir (inclusive três Common). Não repetir herói específico nem cartas Enhancement. Sem contratos elegíveis e com menos de três IDs de herói, Recruitment não é viável. Escolher somente uma carta, inclusive quando IDs se repetem; classe do contrato sorteada no consumo. Preservar reservas de spawn, caps, pesos, tiers, fila e IDs.
+
+### Modificadores da probabilidade do grupo
+
+Preservar o ajuste de exército HAR-04 e Pact of Rebirth. Aplicar ambos às chances relativas de Recruitment: p = (0,30 × fator) / (0,70 + 0,30 × fator), onde fator = multiplicador de exército × multiplicador da relíquia (1,40 quando equipada). Base e máximo de ofertas Enhancement consecutivas são configuráveis em `data/cards/offer_balance.tres`. Com fator neutro e ambos os grupos sempre viáveis, a garantia eleva a frequência de Recruitment de 30% base para aproximadamente 45,66% a longo prazo.
+
+| Heróis vivos recrutados | Multiplicador vigente HAR-04 |
 |---:|---:|
-| 0 | ×4 |
-| 1 | ×2,5 |
-| 2 | ×1,5 |
-| 3+ | ×1 |
+| 0 | ×5 |
+| 1 | ×4 |
+| 2 | ×3 |
+| 3–5 | ×2 |
+| 6–10 | ×1,5 |
+| 11–15 | ×1 |
+| 16+ | ×0,75 |
 
 | Circunstância | Cartas afetadas | Multiplicador |
 |---|---|---:|
@@ -135,14 +151,14 @@ Aplicar após a categoria sorteada; renormalizar tiers sem opções elegíveis r
 ### Elegibilidade
 - Remover carta passiva no limite de aquisições; remover recrutamento que exceda eventual limite de equipe (ainda não definido).
 - Sem heróis vivos, suporte que exige heróis fica inelegível; passivas de heróis continuam elegíveis por afetarem futuros recrutamentos. Torre com HP cheio não torna Tower Restoration inelegível, apenas reduz seu peso. Heróis com HP cheio reduzem peso de cura, sem exclusão obrigatória.
-- Não confundir baixa utilidade circunstancial com impossibilidade estrutural. Sem garantia de recrutamento, recuperação ou qualquer categoria. Validar que o catálogo habilitado sempre permite três opções distintas em estados legais (efeitos ofensivos de área disponíveis mesmo para uso preventivo). Se houver menos de três, tratar como erro de configuração a corrigir; não gerar duplicatas, reroll infinito ou descartar progresso silenciosamente.
+- Não confundir baixa utilidade circunstancial com impossibilidade estrutural. Aplicar garantia de grupo Recruitment conforme acima; sem garantia de tier ou categoria específica. Enhancement mantém três opções distintas em estados legais (efeitos ofensivos disponíveis mesmo preventivamente). Quando Recruitment não puder preencher três opções, preservar garantia pendente e usar Enhancement. Somente contratos elegíveis podem repetir como fallback; sem reroll infinito ou descarte silencioso de progresso.
 - Fim de run encerra ofertas e efeitos, sem novas cartas. Peso/cap/frequência configuráveis.
 
 ## 10. Fluxo de interface e pausa
 Soul Bar completa → simulação pausada → três cartas estáveis → selecionar uma → animação de consumo → retomar simulação → executar automaticamente o efeito ativo. Nenhuma mira ou confirmação adicional. Preservar passivas, recrutamento e contratos automáticos, excedentes, fila sequencial e atualização de capacidade uma vez por escolha. Com escolhas acumuladas, preservar pausa e ordem; registrar efeitos ativos uma única vez e ativar quando a simulação for retomada; reavaliar elegibilidade conforme as resoluções existentes. Não abrir cartas após fim da run, não guardar habilidades, não criar inventário. Todos os relógios de gameplay respeitam pausa; cancelar efeitos pendentes no fim da run sem perda de recompensa permanente legítima. UI exibe nome, arte, descrição, categoria e stacks quando aplicável.
 
 ## Integração com relíquias
-[Relic System 1.0](relic-system.md): Ancient Grimoire +25% dano Active Offensive, Astral Prism +20% raio das cartas ativas com raio, Echo of Eternity +25% duração de efeitos temporizados (sem alterar intervalo de pulso; aplicar apenas pulsos inteiros válidos), Ashen Lantern −10% limiar de cada Soul Bar (sem reduzir recompensa de Ashes), Pact of Rebirth ×1,40 pesos de Hero Recruitment/Soul Contract antes da normalização contextual (sem garantir categoria ou alterar tier). Ashen Chalice +25% cura recebida normal por heróis. Soulbound Ring modifica XP coletiva. Usar snapshot pré-run e modificadores compartilhados, atualizar textos com valores efetivos e preservar pausa e excedente. Nenhum equipamento durante a run.
+[Relic System 1.0](relic-system.md): Ancient Grimoire +25% dano Active Offensive, Astral Prism +20% raio das cartas ativas com raio, Echo of Eternity +25% duração de efeitos temporizados (sem alterar intervalo de pulso; aplicar apenas pulsos inteiros válidos), Ashen Lantern −10% limiar de cada Soul Bar (sem reduzir recompensa de Ashes), Pact of Rebirth ×1,40 nas chances relativas do grupo Recruitment (sem garantir por si só uma oferta, categoria ou tier; garantia geral independente da relíquia). Ashen Chalice +25% cura recebida normal por heróis. Soulbound Ring modifica XP coletiva. Usar snapshot pré-run e modificadores compartilhados, atualizar textos com valores efetivos e preservar pausa e excedente. Nenhum equipamento durante a run.
 
 ## Integração com Mastery Tree
 [Mastery Tree 3.0](mastery-tree.md): Soul Attunement I/II −5% limiar por etapa, Spell Power I/II +10% dano de carta ofensiva por etapa, Blessed Recovery +10% cura de carta de suporte, Expanded Magic +10% raio de carta com área. Somar percentuais de mesmo atributo com relíquias, sem gasto de Ashes ou alteração do número de cartas. Redução total do limiar limitada a 30%. Soul Wisdom +15% XP coletiva. Ver resolver e caps.
@@ -247,3 +263,7 @@ Usar Hero Lab e partida real com a mesma lógica. Verificar anel e regiões perm
 Design aprovado. Substitui a regra de sorteio integral de 16/12. Em cada ativação, o primeiro impacto prioriza o centro válido que atinge a maior quantidade de inimigos vivos e elegíveis dentro do raio de dano efetivo da carta. Os centros candidatos ficam na elipse de ativação de 250 px em torno da torre (semieixo horizontal; proporção vertical compartilhada, 0,5 por padrão). Se não houver inimigos atingíveis a partir de um centro válido, sortear também o primeiro impacto nessa elipse. Os impactos seguintes são aleatórios, com distribuição uniforme em área e dentro dos mesmos limites. Não exigir que o centro coincida com a posição da torre nem de um inimigo. Validar os limites em todos os candidatos, refinamentos e fallbacks, sem depender da câmera. Reutilizar a seleção de concentração existente apenas uma vez por ativação; não consultar concentrações a cada impacto ou frame.
 
 Meteor Shower mantém 8 impactos separados por 0,75s; Thunderstrike mantém 7s, intervalo de 1s atualmente observado no Resource. Preservar dano, raio de efeito, modificadores, sincronização de impacto, pausa e limpeza. Região de posicionamento independente do raio de dano. Black Hole mantém o anel de 180–320 px e demais correções de 16/12. Implementação e aceite pendentes; auditoria estática de 17/12 encontrou ausência das restrições no runtime publicado. Validar concentração inicial, ausência de alvos, impactos seguintes, bordas e independência de câmera em testes focais.
+
+## Entrega de ofertas por grupo — 17/12/2026
+
+Código publicado: https://github.com/patrck-dev/ashen-souls/commit/90edb45362368be283503406be613e9933e09d66. [Relatório](relatorios/2026-12-17-card-offer-groups.md). Revisão estática e modelo independente aprovados; testes Godot, balanceamento em partida e aceite F5 pendentes.

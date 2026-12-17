@@ -822,3 +822,8 @@ Design aprovado: dentro da região elíptica de 250 px em torno da torre, primei
 ## Entrega do refinamento de cartas — 17/12/2026
 
 Código publicado na main do runtime, [commit 4a912a54](https://github.com/patrck-dev/ashen-souls/commit/4a912a54eaef3f82c37415f903f09c2f30151cde). Implementadas as restrições espaciais e o primeiro impacto direcionado, parâmetros Black Hole/Time Distortion/Freeze e textos EN/PT-BR. Revisão estática e verificação matemática independente concluídas; execução Godot, testes focais e aceite F5 pendentes. [Relatório de entrega](relatorios/2026-12-17-card-activation-refinement.md). Não avançar etapa sem aceite.
+
+
+## Ofertas de cartas separadas por grupo — 17/12/2026
+
+Implementação publicada na main do jogo, [commit 90edb453](https://github.com/patrck-dev/ashen-souls/commit/90edb45362368be283503406be613e9933e09d66). Recruitment 30% base e Enhancement 70% base, sem mistura na mesma oferta, garantia após duas Enhancement consecutivas, contratos elegíveis repetidos apenas para completar Recruitment. Preservados HAR-04, Pact of Rebirth, pesos internos, caps, reserva de spawn e fila. [Regras oficiais](roguelike-cards.md#9-sorteio-e-pesos-contextuais) · [Relatório](relatorios/2026-12-17-card-offer-groups.md). Revisão estática e modelo independente concluídos; testes Godot, F5 e aceite pendentes. Não avançar automaticamente.
