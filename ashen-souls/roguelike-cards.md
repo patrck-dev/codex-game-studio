@@ -267,3 +267,7 @@ Meteor Shower mantém 8 impactos separados por 0,75s; Thunderstrike mantém 7s, 
 ## Entrega de ofertas por grupo — 17/12/2026
 
 Código publicado: https://github.com/patrck-dev/ashen-souls/commit/90edb45362368be283503406be613e9933e09d66. [Relatório](relatorios/2026-12-17-card-offer-groups.md). Revisão estática e modelo independente aprovados; testes Godot, balanceamento em partida e aceite F5 pendentes.
+
+## Apresentação das cartas de recrutamento e brilho — 17/12/2026
+
+Nas cartas de heróis individuais, colorir exclusivamente o nome localizado da classe no título e na descrição conforme o tier real do catálogo: T1 branco (#ffffff), T2 azul (#8dc8ee), T3 roxo (#d4a4e3). Preservar texto creme restante, fonte, escala, layout e tags. Não alterar Soul Contracts. Brilho de hover/seleção desenhado como superfície preenchida de cantos arredondados atrás da arte, independente do alpha do PNG. Código publicado no [commit d4279f78](https://github.com/patrck-dev/ashen-souls/commit/d4279f78fa3401af1cf421404511398dace5e53f); revisão estática concluída, validação visual F5 e testes Godot pendentes.

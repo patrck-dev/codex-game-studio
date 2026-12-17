@@ -827,3 +827,8 @@ Código publicado na main do runtime, [commit 4a912a54](https://github.com/patrc
 ## Ofertas de cartas separadas por grupo — 17/12/2026
 
 Implementação publicada na main do jogo, [commit 90edb453](https://github.com/patrck-dev/ashen-souls/commit/90edb45362368be283503406be613e9933e09d66). Recruitment 30% base e Enhancement 70% base, sem mistura na mesma oferta, garantia após duas Enhancement consecutivas, contratos elegíveis repetidos apenas para completar Recruitment. Preservados HAR-04, Pact of Rebirth, pesos internos, caps, reserva de spawn e fila. [Regras oficiais](roguelike-cards.md#9-sorteio-e-pesos-contextuais) · [Relatório](relatorios/2026-12-17-card-offer-groups.md). Revisão estática e modelo independente concluídos; testes Godot, F5 e aceite pendentes. Não avançar automaticamente.
+
+
+## Acabamento das cartas — identificação de tier e brilho (17/12/2026)
+
+Publicado no [runtime d4279f78](https://github.com/patrck-dev/ashen-souls/commit/d4279f78fa3401af1cf421404511398dace5e53f): nome de classe colorido pelo tier em título e descrição das cartas de recrutamento individual; preenchimento do brilho atrás do PNG. Teste de apresentação ampliado para EN/PT-BR, três tiers, ajuste de título e geometria do brilho. Sem alteração de gameplay, sorteio, saves ou assets. Validação Godot/F5 pendente.
