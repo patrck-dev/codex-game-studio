@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16-tower-proximity-control",
+  "version": "2026-12-17-first-impact",
   "note": "Design/showroom, not runtime IDs or verified implementation. Update catalog.json and cards/catalog.md together; balance rules in ../roguelike-cards.md.",
   "categories": [
     {
@@ -60,8 +60,8 @@
         "pt": "Chuva de Meteoros"
       },
       "description": {
-        "en": "Calls down 8 meteors at random locations, 0.75s apart.",
-        "pt": "Invoca 8 meteoros em locais aleatórios, com intervalo de 0,75s."
+        "en": "Calls down 8 meteors near the tower, striking the largest group of enemies first, then random locations every 0.75s.",
+        "pt": "Invoca 8 meteoros perto da torre, atingindo primeiro o maior grupo de inimigos e depois locais aleatórios a cada 0,75s."
       },
       "art": {
         "type": "atlas",
@@ -74,7 +74,7 @@
           64
         ]
       },
-      "technical": "8 impacts; interval 0.75s; first at t=0, last at 5.25s (preview); 5 damage per impact; horizontal radius 100 px; overlap allowed. Activation centers: random valid points within 250 px horizontal radius of tower; no central exclusion; independent of damage radius.",
+      "technical": "8 impacts; interval 0.75s; first at t=0, last at 5.25s (preview); 5 damage per impact; horizontal radius 100 px; overlap allowed. Activation centers: within 250 px horizontal radius of tower, elliptical, no central exclusion; first impact maximizes eligible living enemies hit by effective damage radius among valid centers; random valid fallback if no targets; all subsequent impacts uniformly random in same region. Independent of damage radius and camera.",
       "demo": {
         "sprite": {
           "file": "vfx/meteor-shower.png",
@@ -96,7 +96,18 @@
           "max": 250,
           "yRatio": 0.5
         },
-        "worldScale": 0.55
+        "worldScale": 0.55,
+        "firstImpact": "enemy-cluster",
+        "enemy": {
+          "file": "../mobs/enemies/skeleton_warrior.png",
+          "cell": [
+            80,
+            80
+          ],
+          "columns": 2,
+          "frame": 0,
+          "scale": 0.72
+        }
       }
     },
     {
@@ -107,8 +118,8 @@
         "pt": "Golpe Trovejante"
       },
       "description": {
-        "en": "Strikes random locations across the battlefield with lightning for 7s.",
-        "pt": "Invoca raios em locais aleatórios do campo de batalha durante 7s."
+        "en": "Strikes near the tower with lightning for 7s, targeting the largest group of enemies first, then random locations.",
+        "pt": "Invoca raios perto da torre por 7s, atingindo primeiro o maior grupo de inimigos e depois locais aleatórios."
       },
       "art": {
         "type": "atlas",
@@ -121,7 +132,7 @@
           64
         ]
       },
-      "technical": "Random valid locations; duration 7s; retain current damage and radius; proposed interval 1s pending confirmation. Activation centers: random valid points within 250 px horizontal radius of tower; no central exclusion; independent of damage radius.",
+      "technical": "Duration 7s; retain current damage and radius; current published interval 1s. Activation centers: within 250 px horizontal radius of tower, elliptical, no central exclusion; first impact maximizes eligible living enemies hit by effective damage radius among valid centers; random valid fallback if no targets; all subsequent impacts uniformly random in same region. Independent of damage radius and camera.",
       "demo": {
         "sprite": {
           "file": "vfx/thunderstrike.png",
@@ -143,7 +154,18 @@
           "max": 250,
           "yRatio": 0.5
         },
-        "worldScale": 0.55
+        "worldScale": 0.55,
+        "firstImpact": "enemy-cluster",
+        "enemy": {
+          "file": "../mobs/enemies/skeleton_warrior.png",
+          "cell": [
+            80,
+            80
+          ],
+          "columns": 2,
+          "frame": 0,
+          "scale": 0.72
+        }
       }
     },
     {
