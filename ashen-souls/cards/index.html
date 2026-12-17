@@ -50,7 +50,11 @@ const mode=d.mode||"single",duration=d.duration||0,length=s?s.frames/s.fps:0,cla
 const worldScale=d.worldScale||.55;
 const towerPoint={x:240,y:205};
 function regionPoint(region){const a=Math.random()*Math.PI*2,r=Math.sqrt(region.min**2+Math.random()*(region.max**2-region.min**2))*worldScale;return {x:towerPoint.x+Math.cos(a)*r,y:towerPoint.y+Math.sin(a)*r*(region.yRatio||.5)};}
-const randomPoints=n=>Array.from({length:n},(_,i)=>({...regionPoint(d.activationRegion||{min:0,max:250,yRatio:.5}),start:i*(d.interval||1)}));
+const barrageRegion=d.activationRegion||{min:0,max:250,yRatio:.5};
+const clusterCenter={x:towerPoint.x+barrageRegion.max*worldScale*.53,y:towerPoint.y-barrageRegion.max*worldScale*(barrageRegion.yRatio||.5)*.45};
+const barrageEnemies=[[-12,-3],[0,-8],[12,-1],[-6,7],[7,8]].map(([x,y])=>({x:clusterCenter.x+x,y:clusterCenter.y+y,facing:-1}));
+barrageEnemies.push({x:towerPoint.x-72,y:towerPoint.y+24,facing:1},{x:towerPoint.x-58,y:towerPoint.y-36,facing:1});
+const randomPoints=n=>Array.from({length:n},(_,i)=>({...((i===0&&d.firstImpact==="enemy-cluster")?clusterCenter:regionPoint(barrageRegion)),start:i*(d.interval||1)}));
 let starts=mode==="meteor"?randomPoints(d.count||8):mode==="lightning"?randomPoints(Math.ceil(duration/(d.interval||1))):mode==="summon"?Array.from({length:d.count||6},(_,i)=>({x:240+Math.cos(i*2*Math.PI/(d.count||6))*112,y:246+Math.sin(i*2*Math.PI/(d.count||6))*50,start:0})):[{x:240,y:235,start:0}];
 const pre=mode==="time-distortion"?(d.clockStart||0)+length*(d.activationFraction||.75):(d.preRoll||0),post=d.postRoll||0;
 const cycle=mode==="time-distortion"?pre+duration+post+.65:Math.max(duration,mode==="summon"?(d.hold||3):0,...starts.map(p=>p.start+length))+1.1;
@@ -127,7 +131,7 @@ if(mode==="freeze"){drawFreeze(t,seconds);raf=requestAnimationFrame(draw);return
 if(mode==="black-hole"){drawBlackHole(t);raf=requestAnimationFrame(draw);return;}
 if(mode==="time-distortion"){drawTimeDistortion(t,seconds);raf=requestAnimationFrame(draw);return;}
 if(mode==="summon")drawSummons(t,true);
-if(tower){if(mode==="meteor"||mode==="lightning")drawTower(seconds,towerPoint.x,towerPoint.y,.9);else frame(tower,towerCfg,Math.floor(seconds*towerCfg.fps)%towerCfg.frames,240,250);}
+if(tower){if(mode==="meteor"||mode==="lightning"){if(d.firstImpact==="enemy-cluster")for(const p of barrageEnemies.filter(p=>p.y<towerPoint.y).sort((a,b)=>a.y-b.y))drawEnemy(p);drawTower(seconds,towerPoint.x,towerPoint.y,.9);if(d.firstImpact==="enemy-cluster")for(const p of barrageEnemies.filter(p=>p.y>=towerPoint.y).sort((a,b)=>a.y-b.y))drawEnemy(p);}else frame(tower,towerCfg,Math.floor(seconds*towerCfg.fps)%towerCfg.frames,240,250);}
 if(mode==="summon")drawSummons(t,false);
 if(s){
 if(mode==="tornado"&&t<duration){const p=clamp(t/duration),x=100+260*p,y=211-28*Math.sin(p*Math.PI*2);drawSprite(Math.floor(t*s.fps)%s.frames,x,y);}
