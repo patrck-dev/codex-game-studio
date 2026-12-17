@@ -817,3 +817,8 @@ Subgate incluído por solicitação do desenvolvedor entre HAR-03 e HAR-04: redu
 ## Refinamento pós-P14 — primeiro impacto de Meteor Shower e Thunderstrike (17/12/2026)
 
 Design aprovado: dentro da região elíptica de 250 px em torno da torre, primeiro impacto de cada carta na maior concentração atingível de inimigos; demais aleatórios; ausência de alvos usa fallback aleatório válido. Preservar cadências e parâmetros existentes. Substitui sorteio integral de 16/12. Auditoria estática do runtime publicado identificou restrições espaciais ainda ausentes; consolidar com as correções pendentes de Black Hole, Time Distortion e Freeze. [Especificação](roguelike-cards.md#refinamento-de-meteor-shower-e-thunderstrike--17122026). Sem aceite de runtime nesta revisão.
+
+
+## Entrega do refinamento de cartas — 17/12/2026
+
+Código publicado na main do runtime, [commit 4a912a54](https://github.com/patrck-dev/ashen-souls/commit/4a912a54eaef3f82c37415f903f09c2f30151cde). Implementadas as restrições espaciais e o primeiro impacto direcionado, parâmetros Black Hole/Time Distortion/Freeze e textos EN/PT-BR. Revisão estática e verificação matemática independente concluídas; execução Godot, testes focais e aceite F5 pendentes. [Relatório de entrega](relatorios/2026-12-17-card-activation-refinement.md). Não avançar etapa sem aceite.
