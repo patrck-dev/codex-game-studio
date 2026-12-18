@@ -275,5 +275,41 @@ Não constituem classes ou builds obrigatórias. O jogador combina livremente re
 - Arquitetura proposta: definições orientadas a dados, IDs estáveis, localização EN/PT-BR com fallback EN, inventário persistente e equipamento validado antes da partida; eventos centralizados CardPlayed, DraftGenerated, EnergySpent, EssenceGained, HeroRepositioned, HeroRecruited, TowerDamaged. Evitar polling por inimigo, cadeias recursivas, status negativos comuns e alocações desnecessárias. Preservar Lightweight Enemy System, E11/E08.1 e lógica compartilhada Hero Lab/partida.
 - Testar combinações, limites, mão cheia, energia cheia, ativação única, restrições de fase, persistência isolada, ausência de ciclos infinitos e desempenho em alta densidade. Valores finais, ordem de resolução, arredondamento, efeitos ainda indefinidos e mapeamento de recompensas exigem especificação posterior. Nenhuma migração ou implementação de runtime autorizada.
 
+### 11.13 Bestiary — Enemy Mastery (direção aprovada)
+
+O Bestiary oferece progressão passiva permanente por tipo individual de inimigo, incentivando farm direcionado e exploração de fases com determinada composição de hordas. Não há famílias, relíquias de caça, moedas, compras, missões aceitas manualmente ou requisito de domínio para concluir a campanha. Chefes mantêm suas recompensas e objetivo próprios; não integram esta proposta de farm de inimigos comuns.
+
+**Descoberta e domínio:** cada espécie tem ID estável, estado descoberto e contador acumulado de eliminações elegíveis. Descoberta na primeira eliminação; três níveis cumulativos, independentes por espécie. Referência inicial:
+
+| Estado | EN | PT-BR | Eliminações |
+|---|---|---|---:|
+| Descoberta | Discovered | Descoberto | 1 |
+| I | Studied | Estudado | 100 |
+| II | Hunted | Caçado | 250 |
+| III | Mastered | Dominado | 500 |
+
+Limiares configuráveis por espécie, estritamente crescentes e proporcionais à frequência de aparição; criaturas raras devem exigir menos eliminações quando necessário. Rank III completa o domínio; contador pode continuar para estatística, sem novas recompensas. Eliminações anteriores não são consumidas ao subir de rank.
+
+**Recompensas:** três bônus passivos permanentes, automáticos, cumulativos, únicos por espécie/rank, visíveis antes de conquistados após descoberta. Preferir um mesmo atributo nos três ranks, relacionado à identidade do inimigo. Aplicáveis em qualquer fase, não apenas contra a espécie dominada. Categorias Tower (vida, dano, velocidade, alcance), Cards (intervalo de seleção, área, dano, eficiência de Essência), Heroes (vida, ataque, velocidade, poder de habilidade). Exceção explícita às seções 11.3–11.5 e 11.9: Heroes continua única tela de compras de melhorias individuais; Global Mastery continua única árvore de compras de melhorias da torre e capacidades sistêmicas; Bestiary pode conceder pequenos bônus passivos coletivos de coleção a heróis, torre e cartas, sem compras ou desbloqueio de habilidades. Não adicionar upgrades de heróis à Global Mastery.
+
+| Exemplo | Atributo EN / PT-BR | I | II | III | Total |
+|---|---|---:|---:|---:|---:|
+| Skeleton Warrior | Tower Health / Vida da torre | +0,5% | +0,5% | +1% | +2% |
+| Orc Warrior | Hero Attack / Ataque dos heróis | +0,5% | +0,5% | +1% | +2% |
+| Goblin Warrior | Hero Attack Speed / Velocidade de ataque dos heróis | +0,5% | +0,5% | +1% | +2% |
+| Skeleton Mage (conceitual) | Hero Skill Power / Poder das habilidades | +0,5% | +0,5% | +1% | +2% |
+| Orc Mage (conceitual) | Offensive Card Damage / Dano de cartas ofensivas | +0,5% | +0,5% | +1% | +2% |
+| Goblin Mage | Selection Interval / Intervalo de seleção | −0,5% | −0,5% | −1% | −2% |
+
+Skeleton Mage e Orc Mage são exemplos da discussão, não autorização para criar espécies; mapear efeitos ao catálogo oficial existente. Valores ilustrativos, não balanceamento final.
+
+**Orçamento global ilustrativo de poder:** ataque dos heróis +10%; vida +10%; velocidade +5%; poder de habilidade +10%; vida da torre +15%; dano da torre +10%; dano de cartas +10%; área de cartas +5%; intervalo de seleção −5%; eficiência de Essência +5%. Distribuir previamente o orçamento entre todas as espécies; não aplicar teto que invalide recompensa prometida. Alcance e velocidade da torre também são opções, com orçamento ainda a definir. Validar composição com Hero Mastery, Global Mastery, cartas e relíquias; definir fórmula, arredondamento e ordem de resolução antes da implementação. Eficiência deve reduzir custo de conversão de Essência, não alterar capacidade permanente. Preservar cadências independentes e recovery de movimento.
+
+**Interface:** lista esquerda de criaturas, ícones, rank e silhuetas para desconhecidas; centro com sprite animada, nome, descrição, atributos e comportamento; direita com contador, progresso até próximo marco, três recompensas e bônus total conquistado. Sem filtros de famílias. Exibir progresso geral de descobertas e domínio. Find on Map / Localizar no Mapa destaca fases conhecidas cuja configuração inclui a espécie; não revela conteúdo bloqueado nem altera regras de acesso. Dados derivados das definições de encontros, não de associações manuais duplicadas.
+
+**Persistência e processamento:** proposta de EnemyMasteryDefinition (enemy_id, thresholds[3], reward_stat_id, reward_values[3], localization keys); perfil guarda contadores por ID, rank e bônus derivados dos limiares, evitando duplicação de concessões. Agregar eventos de morte elegível por espécie durante a partida, consolidar de forma idempotente por ID de partida em encerramento normal, vitória ou derrota; definir política de abandono/crash antes da implementação. Contabilizar mortes reais de inimigos comuns independentemente da fonte de dano legítima, uma vez por entidade; excluir unidades aliadas, invocações artificiais exploráveis, testes e mortes administrativas. Não executar polling, gravação por morte ou lógica adicional por inimigo. Resolver bônus centralmente, recalcular em mudanças de rank e carregar snapshot no início da próxima partida (proposta técnica para evitar alterações de atributos no meio do combate). Feedback de marco conquistado no resultado da partida, sem interromper combate. Localização EN/PT-BR com fallback EN. Preservar saves e runtime até migração autorizada.
+
+**Aceite futuro:** testar descoberta, limiares imediatamente abaixo/igual/acima, salto de múltiplos ranks, contagem após derrota, repetição sem duplicar recompensa, isolamento de espécies, exclusão de mortes inválidas, persistência/recarregamento, composição de bônus, mapa respeitando acesso, legibilidade em resoluções menores e custo de processamento sob alta densidade. Usar perfis isolados. O HTML é demonstração de interface com contadores e recompensas ilustrativos, não valida combate nem persistência.
+
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
