@@ -55,7 +55,7 @@ Exemplos: fase limitada a Warrior e Archer; desafio de Necromancer e Alchemist; 
 Nós de chefe devem oferecer desafios destacados; eventos especiais e suas regras ainda não definidos.
 
 ## 7. Recompensas e Card Packs
-Fases podem conceder materiais, packs de classe e desbloqueios de heróis. Materiais e usos fora da partida serão definidos futuramente. Algumas fases exibem explicitamente seus packs, permitindo que o jogador escolha rotas para buscar, por exemplo, Archer Card Packs.
+Fases podem conceder materiais, packs de classe e desbloqueios de heróis. Souls específicas de classe foram aprovadas como recurso de aprimoramento individual (seção 11); outros materiais e usos permanecem indefinidos. Algumas fases exibem explicitamente seus packs, permitindo que o jogador escolha rotas para buscar, por exemplo, Archer Card Packs.
 Cada pack pertence a uma classe e concede uma ou mais cartas dessa coleção; quantidade e distribuição ainda indefinidas. A abertura deve promover descoberta, surpresa e colecionismo. A coleção cresce permanentemente, ampliando as possibilidades para desafios futuros.
 Separar Card Collection (cartas desbloqueadas fora da partida) de Card Hand (cartas temporárias adquiridas na partida). A regra que transforma a coleção em ofertas roguelike ainda precisa ser definida. Duplicatas, raridade, recompensas de repetição e eventual montagem de decks permanecem em aberto.
 
@@ -78,5 +78,65 @@ Mundo: quantidade de fases, classes iniciais, topologia, requisitos regionais, r
 Economia: materiais e usos, quantidade/probabilidade dos packs, duplicatas, relação com Soul Contracts, Ashes, Hero Souls e demais recursos legados.
 Nenhuma dessas decisões deve ser antecipada como implementação aprovada.
 
-## 11. Próximo gate
+## 11. Interfaces e progressão individual — decisões aprovadas em 18/12/2026
+
+### 11.1 World Map e HUD conceituais
+O protótipo HTML demonstra uma constelação orgânica, não linear, com 14 territórios identificados por sprites de classe, limites discretos, conexões internas e entre regiões, múltiplas rotas iniciais, nós comuns cinza, chefes vermelhos com caveira e nós surpresa azuis com interrogação. Navegação por arraste e zoom pela roda, inicial de 160% centralizado no ponto de partida; visão geral retorna a 100%. As quantidades de nós e a topologia são demonstrativas. A HUD de combate apresenta torre central, heróis e inimigos, mão inferior central parcialmente sobreposta à borda e energia no canto inferior esquerdo; custo indicado em círculo azul sem texto redundante.
+
+### 11.2 Collection
+Nome aprovado: Collection (Coleção). Catálogo permanente, separado de eventual Deck Builder. Elenco oficial: Alchemist, Archer, Assassin, Barbarian, Bard, Cleric, Druid, Fire Mage, Guardian, Knight, Lancer, Mage, Necromancer, Paladin. Knight substitui a referência preliminar a Warrior neste documento. Aproximadamente cinco cartas por classe, cerca de 70 no escopo inicial, sem obrigatoriedade de quantidade idêntica no catálogo final. Menu lateral com sprites, nomes e progresso por classe; galeria com artes e molduras PNG oficiais; cabeçalho com progresso total. Filtros por classe, descoberta, custo energético e tipo (Offensive, Support, Recruitment; taxonomia final a validar). Cartas descobertas exibem arte, nome, custo e categoria; desconhecidas ocultam nome, arte e efeito, exibindo interrogação; novas recebem indicador NEW. Inspeção ampliada das descobertas com efeito e origem quando definidos. O protótipo simula 29 descobertas e 41 desconhecidas; associações, custos e efeitos não constituem catálogo aprovado.
+
+### 11.3 Heroes e economia regional
+Tela Heroes com lista lateral ampliada das 14 classes, sprites coloridos para desbloqueados e silhuetas escuras para bloqueados. Selecionar bloqueado indica território de desbloqueio e impede compras. Centro: sprite ampliado, atributos, rank, progresso e saldo de Souls da classe. Direita: painel compacto de melhorias e arsenal (Basic Attack, Primary Skill, Ultimate Skill). Recursos individuais obtidos nos nós dos respectivos territórios (Knight Souls, Archer Souls etc.), destinados exclusivamente à classe correspondente; não exibir 14 saldos na HUD global. Recompensas por nó e repetição ainda indefinidas. A adaptação de Hero Souls legadas exige planejamento e autorização de migração.
+
+### 11.4 Aprimoramentos permanentes
+Seis categorias independentes, cinco níveis sequenciais I–V por categoria, total de 30 compras. Cada compra consome Souls da classe e concede exatamente 1 Mastery Point (MP) acumulado, não consumível. Rank derivado da soma dos níveis comprados, sem custo adicional. Valores iniciais aprovados como referência de design, sujeitos a balanceamento:
+
+| Categoria | Por nível | Máximo | Disponibilidade |
+|---|---:|---:|---|
+| Attack | +2% | +10% | Rank I |
+| Vitality | +4% | +20% | Rank I |
+| Attack Speed | +2% | +10% | Rank I |
+| Skill Recovery | −2% cooldown | −10% | Rank II |
+| Attack Range | +1% | +5% | Rank I |
+| Skill Power | +3% | +15% | Rank II |
+
+Custos por nível I–V: 10, 20, 35, 55, 80 Souls. Total 200 por categoria, 1.200 por classe. Aplicação matemática definitiva e interação com Mastery Tree, cartas e relíquias a validar. Skill Power deve ter efeito verificável e adequado à classe; não pressupor amplificação de todos os efeitos. Skill Recovery afeta exclusivamente a Primary Skill nesta proposta. ATK SPD afeta exclusivamente ataque básico.
+
+| Rank | Título | MP acumulados | Marco |
+|---|---|---:|---|
+| I | Awakened | 0 | Herói e ataque básico |
+| II | Adept | 3 | Primary Skill; libera Skill Recovery e Skill Power |
+| III | Veteran | 8 | Marco intermediário |
+| IV | Elite | 15 | Ultimate Skill |
+| V | Ascended | 30 | Desenvolvimento completo |
+
+Rank IV permite aproveitar a Ultimate durante a metade restante da progressão. Rank V não exige pagamento adicional. A interface mostra bônus atual/próximo, custo, níveis adquiridos, MP e marcos; feedback de evolução e revelação de habilidades previsto. Bloquear compras sem saldo, fora da sequência, acima do máximo ou antes do rank exigido. Mastery Rank é permanente e distinto do Hero Level 1–5 durante a partida.
+
+### 11.5 Arsenal e Ultimate Skills
+Basic Attack autônomo desde Rank I; Primary Skill atual desbloqueada no Rank II; Ultimate Skill exclusiva desbloqueada no Rank IV. Três cadências independentes; Ultimate automática com cooldown próprio mais longo é a direção proposta, evitando microgerenciamento concorrente com cartas. Preservar recovery de movimento e restrição de invocações auxiliares ao Necromancer. A alteração da disponibilidade da Primary Skill é mudança futura de design, não comportamento atual do runtime.
+
+| Classe | Ultimate conceitual |
+|---|---|
+| Alchemist | Grand Transmutation |
+| Archer | Endless Volley |
+| Assassin | Death’s Embrace |
+| Barbarian | Cataclysm |
+| Bard | Anthem of Legends |
+| Cleric | Divine Intervention |
+| Druid | Nature’s Wrath |
+| Fire Mage | Apocalypse |
+| Guardian | Unbreakable Bastion |
+| Knight | Blade Storm |
+| Lancer | Piercing Tempest |
+| Mage | Arcane Singularity |
+| Necromancer | Army of the Damned |
+| Paladin | Heaven’s Judgment |
+
+Nomes, efeitos, ícones, condições de ativação e cooldowns definitivos pendentes. Ataques básicos e habilidades primárias devem partir das respectivas documentações oficiais; números e rótulos do HTML são ilustrativos.
+
+### 11.6 Arquitetura e validação futura
+Persistir por classe desbloqueio, saldo e seis níveis de melhoria; derivar MP, rank e acesso às skills, evitando estados redundantes inconsistentes. Compras atômicas com validação de saldo, rank e sequência. Resolver central de atributos, dados configuráveis e localização EN/PT-BR. Testar limites 0/3/8/15/30 MP, custos, isolamento de Souls por classe, bloqueios, persistência e cadências independentes. Hero Lab e arena compartilham lógica. Usar perfis isolados. O HTML é protótipo interativo sem persistência de produção; não autoriza mudanças na Godot, no Master GDD ou nos saves.
+
+## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
