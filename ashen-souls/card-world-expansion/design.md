@@ -6,11 +6,11 @@
 Ashen Souls permanece um jogo single-player de defesa da torre central, com heróis autônomos, reposicionamento tático, estética dark medieval fantasy e progressão roguelike. A expansão acrescenta combate por cartas em tempo real e um mapa não linear de fases. A intenção é aumentar decisões significativas e consequências: escolha, timing, posicionamento, custo de oportunidade e sinergia, sem exigir microgerenciamento constante.
 
 ## 2. Energia durante a partida
-- Inimigos eliminados geram pequenas quantidades de progresso na Energy Bar.
+- Inimigos eliminados geram Essence (Essência), recurso de combate que preenche a Energy Bar e é distinto dos Energy Points consumidos pelas cartas.
 - Cada preenchimento completo gera um Energy Point. A barra volta a acumular progresso para o próximo ponto.
 - Pontos disponíveis são consumidos ao jogar cartas; a capacidade máxima limita o armazenamento.
 - Capacidade máxima inicial aprovada: 3 pontos. Capacidade máxima e saldo inicial são atributos distintos.
-- A Mastery Tree permitirá progressão permanente da capacidade máxima de energia e redução da quantidade de recurso necessária para gerar um ponto. Nome do recurso, quantidade base e saldo inicial permanecem pendentes.
+- A Mastery Tree permitirá progressão permanente da capacidade máxima de energia e redução da quantidade de recurso necessária para gerar um ponto. Nome aprovado: Essence (não Soul Essence). Quantidade base e saldo inicial permanecem pendentes.
 - A relação com a Soul Bar atual, excedentes ao atingir o limite, valores de geração e saldo inicial permanecem em aberto.
 
 ## 3. Aquisição e utilização de cartas
@@ -72,7 +72,7 @@ A exploração controla acesso a conteúdo; a Mastery Tree aprimora exclusivamen
 - Validação futura: geração e limite de energia; seleção sem efeito imediato; uso válido/inválido; restrições de fase; acesso por conexões; persistência de desbloqueios e recompensas; testes de combate e desempenho direcionados. Usar saves isolados.
 
 ## 10. Decisões em aberto
-Energia: saldo inicial, nome e quantidade do recurso por inimigo, limiar por ponto, excedente, destino da Soul Bar e Ashes, níveis e custos das melhorias.
+Energia: saldo inicial, quantidade de Essence por inimigo, limiar por ponto, excedente, destino da Soul Bar e Ashes, níveis e custos das melhorias.
 Cartas: teto final da mão, intervalo exato e primeiro Draft, descarte, reciclagem, pausa/desaceleração durante drag, regras espaciais, custos, efeitos, duração, raridade, cartas neutras, dependência da presença de herói, upgrades e decks personalizados.
 Mundo: quantidade de fases, classes iniciais, topologia, requisitos regionais, repetição, primeira conclusão versus recorrência, eventos, recompensas de chefes, visibilidade e caminhos secretos.
 Economia: materiais e usos, quantidade/probabilidade dos packs, duplicatas, relação com Soul Contracts, Ashes, Hero Souls e demais recursos legados.
@@ -178,6 +178,10 @@ Pilares aprovados da Global Mastery:
 Outras melhorias globais relacionadas a cartas, energia e tempos sistêmicos (por exemplo, intervalo de Draft) podem ser avaliadas, desde que não aprimorem diretamente heróis ou suas habilidades. Categorias adicionais, níveis, custos, valores, evolução visual da torre e efeitos temporários de cartas sobre a torre permanecem sujeitos a definição. Não interpretar a exclusividade de aprimoramento permanente como autorização para remover efeitos temporários legados.
 
 A árvore existente deverá ser revisada para respeitar essa separação na futura expansão. Preservar o runtime, os saves e os benefícios legados até autorização explícita de substituição e migração. Não transferir automaticamente níveis ou recursos entre sistemas.
+
+### 11.10 Protótipo da nova Global Mastery
+
+Direção aprovada: reconstruir a árvore conceitualmente, sem copiar a estrutura legada; intercalar melhorias de mão, energia, eficiência de Essence e torre em uma constelação conectada, evitando linhas exclusivamente dedicadas a um único atributo. O HTML demonstra rotas alternativas, conexões convergentes, estados bloqueado/disponível/adquirido, inspeção e compra simulada. Nenhuma conexão deve cruzar outra ou atravessar um nó. Topologia, regra de acesso por qualquer vizinho adquirido, custos, efeitos, limites finais e saldo de teste são propostas para avaliação visual e funcional, não especificações aprovadas. Essence é o recurso obtido dos inimigos para preencher a barra de energia, não uma moeda permanente de compra de masteries; moeda permanente ainda a definir.
 
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
