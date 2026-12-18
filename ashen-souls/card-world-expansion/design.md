@@ -9,12 +9,12 @@ Ashen Souls permanece um jogo single-player de defesa da torre central, com her�
 - Inimigos eliminados geram pequenas quantidades de progresso na Energy Bar.
 - Cada preenchimento completo gera um Energy Point. A barra volta a acumular progresso para o próximo ponto.
 - Pontos disponíveis são consumidos ao jogar cartas; a capacidade máxima limita o armazenamento.
-- Capacidade inicial prevista: 2 ou 3 pontos (valor ainda não definido). Capacidade máxima e saldo inicial são atributos distintos.
-- A Mastery Tree permitirá progressão permanente da capacidade de energia. Geração, energia inicial e eficiência são possibilidades ainda não aprovadas; geração e eficiência podem ser matematicamente redundantes.
+- Capacidade máxima inicial aprovada: 3 pontos. Capacidade máxima e saldo inicial são atributos distintos.
+- A Mastery Tree permitirá progressão permanente da capacidade máxima de energia e redução da quantidade de recurso necessária para gerar um ponto. Nome do recurso, quantidade base e saldo inicial permanecem pendentes.
 - A relação com a Soul Bar atual, excedentes ao atingir o limite, valores de geração e saldo inicial permanecem em aberto.
 
 ## 3. Aquisição e utilização de cartas
-A seleção roguelike existente (três opções) passa a adicionar a carta escolhida à mão, em vez de executar imediatamente seu efeito. A mão fica na parte inferior da HUD, acessível durante o combate. Cada carta exige uma quantidade de energia.
+A seleção roguelike existente (três opções) passa a adicionar a carta escolhida à mão, em vez de executar imediatamente seu efeito. A aquisição passa a ocorrer por tempo de combate ativo (Card Draft), não por mortes, Ashes ou preenchimento da Soul Bar. O temporizador só avança enquanto houver espaço na mão; com a mão cheia fica suspenso. Capacidade inicial máxima: 3 cartas, ampliável pela Mastery Tree. Intervalo exato, primeiro Draft e recompensas extraordinárias ainda a definir; 30 segundos é referência proposta. A mão fica na parte inferior da HUD, acessível durante o combate. Cada carta exige uma quantidade de energia.
 Fluxo: selecionar carta → arrastar para a arena → escolher posição/alvo quando aplicável → soltar → validar → consumir energia → executar efeito → remover carta da mão.
 A validação antes do consumo, retorno sem custo em caso de cancelamento e remoção após uso são recomendações de interação a confirmar; reciclagem e descarte ainda não definidos.
 As cartas atuais deverão ser avaliadas para adaptação, incluindo dano, suporte, invocação/recrutamento de heróis, contratos e melhorias. A invocação de heróis por carta não implica liberar invocações de unidades auxiliares para outras classes além do Necromancer.
@@ -60,9 +60,9 @@ Cada pack pertence a uma classe e concede uma ou mais cartas dessa coleção; qu
 Separar Card Collection (cartas desbloqueadas fora da partida) de Card Hand (cartas temporárias adquiridas na partida). A regra que transforma a coleção em ofertas roguelike ainda precisa ser definida. Duplicatas, raridade, recompensas de repetição e eventual montagem de decks permanecem em aberto.
 
 ## 8. Ciclos e progressão
-**Combate:** eliminar inimigos → gerar energia → adquirir cartas por seleção roguelike → armazenar → escolher momento/alvo → gastar energia → aplicar efeito → defender a torre.
+**Combate:** eliminar inimigos → gerar energia; sobreviver durante tempo ativo com espaço na mão → Card Draft → armazenar carta; escolher momento/alvo → gastar energia → aplicar efeito → defender a torre. Aquisição e utilização são mecanismos independentes.
 **Mundo:** escolher fase acessível → enfrentar desafio → concluir → receber recompensas → ampliar coleção/desbloquear heróis → escolher novos caminhos.
-A exploração controla acesso a conteúdo; a Mastery Tree aprimora capacidades; a coleção amplia repertório; a Run Progression evolui temporariamente a partida. Recomenda-se distinguir progressão horizontal (opções) e vertical (poder), sem pressupor que toda carta nova seja mais forte.
+A exploração controla acesso a conteúdo; a Mastery Tree aprimora exclusivamente capacidades globais e a torre; Hero Mastery aprimora individualmente os heróis; a coleção amplia repertório; a Run Progression evolui temporariamente a partida. Recomenda-se distinguir progressão horizontal (opções) e vertical (poder), sem pressupor que toda carta nova seja mais forte.
 
 ## 9. Recomendações técnicas (não autorizam implementação)
 - Modelos orientados a dados: CardDefinition (id, classe, tipo, custo, regra de alvo, efeito, localização); StageDefinition (id, vizinhos, tipo, restrições, configuração de combate, recompensas); PackDefinition (classe, pool, quantidade); estado de run (energia, progresso, mão); estado persistente (fases concluídas, classes e cartas desbloqueadas).
@@ -72,8 +72,8 @@ A exploração controla acesso a conteúdo; a Mastery Tree aprimora capacidades;
 - Validação futura: geração e limite de energia; seleção sem efeito imediato; uso válido/inválido; restrições de fase; acesso por conexões; persistência de desbloqueios e recompensas; testes de combate e desempenho direcionados. Usar saves isolados.
 
 ## 10. Decisões em aberto
-Energia: capacidade inicial exata, saldo inicial, ganho por inimigo, excedente, relação com Soul Bar, melhorias específicas.
-Cartas: limite da mão, frequência de ofertas, mão cheia, descarte, reciclagem, pausa/desaceleração durante drag, regras espaciais, custos, efeitos, duração, raridade, cartas neutras, dependência da presença de herói, upgrades e decks personalizados.
+Energia: saldo inicial, nome e quantidade do recurso por inimigo, limiar por ponto, excedente, destino da Soul Bar e Ashes, níveis e custos das melhorias.
+Cartas: teto final da mão, intervalo exato e primeiro Draft, descarte, reciclagem, pausa/desaceleração durante drag, regras espaciais, custos, efeitos, duração, raridade, cartas neutras, dependência da presença de herói, upgrades e decks personalizados.
 Mundo: quantidade de fases, classes iniciais, topologia, requisitos regionais, repetição, primeira conclusão versus recorrência, eventos, recompensas de chefes, visibilidade e caminhos secretos.
 Economia: materiais e usos, quantidade/probabilidade dos packs, duplicatas, relação com Soul Contracts, Ashes, Hero Souls e demais recursos legados.
 Nenhuma dessas decisões deve ser antecipada como implementação aprovada.
@@ -101,7 +101,7 @@ Seis categorias independentes, cinco níveis sequenciais I–V por categoria, to
 | Attack Range | +1% | +5% | Rank I |
 | Skill Power | +3% | +15% | Rank II |
 
-Custos por nível I–V: 10, 20, 35, 55, 80 Souls. Total 200 por categoria, 1.200 por classe. Aplicação matemática definitiva e interação com Mastery Tree, cartas e relíquias a validar. Skill Power deve ter efeito verificável e adequado à classe; não pressupor amplificação de todos os efeitos. Skill Recovery afeta exclusivamente a Primary Skill nesta proposta. ATK SPD afeta exclusivamente ataque básico.
+Custos por nível I–V: 10, 20, 35, 55, 80 Souls. Total 200 por categoria, 1.200 por classe. Aplicação matemática definitiva e interação com cartas e relíquias a validar. A Mastery Tree global não concede aprimoramentos de atributos ou habilidades dos heróis. Skill Power deve ter efeito verificável e adequado à classe; não pressupor amplificação de todos os efeitos. Skill Recovery afeta exclusivamente a Primary Skill nesta proposta. ATK SPD afeta exclusivamente ataque básico.
 
 | Rank | Título | MP acumulados | Marco |
 |---|---|---:|---|
@@ -161,6 +161,23 @@ A expansão deve transformar o ritmo de combate: substituir a predominância de 
 **Direção técnica:** recomendar uma camada de configuração de encontros por fase sobre o spawner existente, com grupos e janelas de entrada orientados a dados; evitar lógica individual adicional para coordenar hordas. Preservar E11/E08.1 e o Lightweight Enemy System, cadências independentes e recovery de movimento. Usar efeitos de impacto e eliminação legíveis e eficientes sob alta densidade, evitando excesso de partículas, ruído visual e alocações por morte. A meta vigente de 500 inimigos comuns simultâneos a 60 FPS em combate completo permanece referência sujeita a validação quantitativa, não um limite novo aprovado nem garantia de desempenho. Aumentos além da capacidade validada exigem avaliação técnica.
 
 **Balanceamento e aceite futuro:** testar cenários com poucos heróis (inclusive dois próximos da torre), grupos simultâneos de diferentes setores, fases temáticas e combate completo com cartas. Medir inimigos simultâneos, taxa de entrada e eliminação, sobrevivência dos heróis, pressão sobre a torre, tempo de quadro e legibilidade. Validar a satisfação de eliminar grupos, relevância das classes, decisões de timing das cartas e ausência de saturação permanente ou trivialização dos desafios. Reavaliar geração de energia e demais recompensas por morte para evitar snowball decorrente da nova escala, sem antecipar alterações econômicas. Quantidades, multiplicadores, cronogramas e limites de spawn serão definidos em etapa própria. Nenhuma mudança de runtime autorizada nesta documentação.
+
+### 11.9 Global Mastery — separação obrigatória de responsabilidades
+
+A Mastery Tree global é exclusivamente destinada a capacidades sistêmicas do jogador e ao desenvolvimento da torre. É proibido incluir melhorias permanentes de atributos, poder, ataques, habilidades, cooldowns ou desbloqueios de habilidades dos heróis nessa árvore, inclusive bônus coletivos aplicados diretamente a todos os heróis. Toda melhoria permanente de herói pertence à tela Heroes e à progressão individual por Class Souls e Mastery Rank (seções 11.3–11.5). Esta separação não elimina a progressão temporária durante a partida nem os efeitos de cartas sobre heróis.
+
+Pilares aprovados da Global Mastery:
+
+| Pilar | Responsabilidade |
+|---|---|
+| Hand Capacity | Aumentar o limite de cartas na mão, inicialmente 3. |
+| Energy Capacity | Aumentar o limite de pontos de energia, inicialmente 3. |
+| Energy Efficiency | Reduzir a quantidade de recurso de combate necessária para gerar um ponto de energia. |
+| Tower Mastery | Única via de aprimoramento permanente da torre. |
+
+Outras melhorias globais relacionadas a cartas, energia e tempos sistêmicos (por exemplo, intervalo de Draft) podem ser avaliadas, desde que não aprimorem diretamente heróis ou suas habilidades. Categorias adicionais, níveis, custos, valores, evolução visual da torre e efeitos temporários de cartas sobre a torre permanecem sujeitos a definição. Não interpretar a exclusividade de aprimoramento permanente como autorização para remover efeitos temporários legados.
+
+A árvore existente deverá ser revisada para respeitar essa separação na futura expansão. Preservar o runtime, os saves e os benefícios legados até autorização explícita de substituição e migração. Não transferir automaticamente níveis ou recursos entre sistemas.
 
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
