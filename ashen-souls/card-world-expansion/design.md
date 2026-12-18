@@ -191,5 +191,89 @@ Exibir requisito e estado de bloqueio na inspeção do chefe; validar antes de i
 
 Validação futura: capacidade abaixo, igual e acima do requisito; saldo de energia não interfere no acesso; caminho bloqueado continua bloqueado mesmo com capacidade suficiente; persistência e contagem única de chefes; garantir rotas e recursos suficientes para alcançar todos os requisitos sem depender de recompensas inacessíveis.
 
+### 11.12 Relics — personalização horizontal de gameplay
+
+Direção aprovada para a expansão: relíquias modificam regras, condições e escolhas da partida, não são uma segunda árvore de atributos. Heroes desenvolve heróis; Global Mastery desenvolve capacidades permanentes e torre; Collection amplia ferramentas; Relics define estilos de jogo. Priorizar efeitos compreensíveis, especialização situacional e contrapartidas quando necessárias. Não prometer ausência de meta; testar diversidade de builds em fases distintas.
+
+**Nomenclatura de interface (EN / PT-BR):** Card Selection / Seleção de Cartas; Next Selection / Próxima Seleção; Selection Interval / Intervalo de Seleção; Hand Capacity / Capacidade da Mão; Energy / Energia; Essence / Essência; Max Energy / Energia Máxima; Relics / Relíquias. CardDraft pode permanecer como identificador técnico interno. Preferir frases de benefício direto: “Choose from 4 cards instead of 3” / “Escolha entre 4 cartas em vez de 3”. Evitar jargão Draft na interface.
+
+**Aquisição e equipamento:** todos os chefes concedem uma relíquia exclusiva garantida na primeira vitória. Relic Trials são nós especiais da constelação, com desafios temáticos e relíquias garantidas. Exemplos: Trial of the Empty Throne (mão reduzida), Trial of the Broken Crown (torre sem ataque), Trial of the Crimson Compass (hordas multidirecionais), Trial of the Abyss (geração energética reduzida), Trial of the Last Covenant (recursos iniciais limitados). Desbloqueio permanente, sem duplicatas, níveis, moeda própria ou hierarquia absoluta de raridade. Proposta de três espaços de equipamento, seleção antes da partida, sem troca durante o combate. Galeria com descobertas/desconhecidas, detalhes, origem e espaços equipados; presets futuros opcionais. Quantidade final e associação individual a chefes/fases pendentes: 24 conceitos não bastam para 28 chefes demonstrativos mais Trials; não reutilizar recompensa exclusiva para fechar essa lacuna.
+
+**Catálogo conceitual bilíngue:** nomes, efeitos e números abaixo são baseline de design para refinamento e balanceamento, não parâmetros de produção. Categorias organizam o design, sem obrigatoriedade de exposição ao jogador.
+
+#### Arcane Relics / Relíquias Arcanas
+Cartas e combinações.
+
+| Relíquia | EN | PT-BR |
+|---|---|---|
+| Mirror of Echoes | Your first offensive card every 60 seconds strikes twice. | Sua primeira carta ofensiva a cada 60 segundos atinge duas vezes. |
+| Hourglass of Fate | Playing a card costing 3 or more Energy brings your next selection 5 seconds closer. | Usar uma carta de custo 3 ou superior antecipa a próxima seleção em 5 segundos. |
+| Forbidden Grimoire | Choose from 4 cards instead of 3. Hold 1 fewer card. | Escolha entre 4 cartas em vez de 3. Armazene 1 carta a menos. |
+| Ashen Quill | Every 5 cards played grants an extra card selection. | A cada 5 cartas utilizadas, receba uma seleção extra. |
+| Seal of Patience | Offensive cards held for 30 seconds affect a larger area. | Cartas ofensivas guardadas por 30 segundos afetam uma área maior. |
+| Twin Sigil | After playing a support card, your next offensive card costs 1 less Energy. | Após usar uma carta de suporte, sua próxima carta ofensiva custa 1 Energia a menos. |
+
+#### Essence Relics / Relíquias de Essência
+Gestão de energia.
+
+| Relíquia | EN | PT-BR |
+|---|---|---|
+| Heart of the Abyss | Gain 2 extra Energy capacity in battle, but require 25% more Essence. | Ganhe 2 de Energia máxima em batalha, mas necessite de 25% mais Essência. |
+| Shattered Chalice | Spending your last Energy Point restores 5 Essence. | Gastar seu último ponto de Energia concede 5 de Essência. |
+| Soul Prism | Store up to 1 extra Energy Point while your Energy is full. | Armazene até 1 ponto extra de Energia enquanto sua reserva estiver cheia. |
+| Ember Crown | Your first card in each battle is free. | Sua primeira carta de cada batalha é gratuita. |
+| Cursed Lantern | Gain twice as much Essence while the Tower is below 25% health. | Receba o dobro de Essência enquanto a Torre estiver abaixo de 25% de vida. |
+| Obsidian Vessel | Enemies defeated by offensive cards grant extra Essence. | Inimigos derrotados por cartas ofensivas concedem Essência adicional. |
+
+#### Battlefield Relics / Relíquias de Batalha
+Posicionamento e defesa.
+
+| Relíquia | EN | PT-BR |
+|---|---|---|
+| Crimson Compass | Moving a hero creates an explosion at their destination. 15-second cooldown per hero. | Mover um herói cria uma explosão em seu destino. Recarga de 15 segundos por herói. |
+| Banner of Brotherhood | Recruiting a hero creates a temporary protective zone. | Recrutar um herói cria uma área temporária de proteção. |
+| Warden's Oath | Prevents the Tower's destruction once per battle. | Impede a destruição da Torre uma vez por batalha. |
+| Mark of Ruin | Offensive cards affect a larger area when played far from the Tower. | Cartas ofensivas afetam uma área maior quando utilizadas longe da Torre. |
+| Sacred Bell | Playing a support card damages enemies near the Tower. | Utilizar uma carta de suporte causa dano aos inimigos próximos à Torre. |
+| Broken Crown | The Tower cannot attack. Choose new cards 25% faster. | A Torre não pode atacar. Escolha novas cartas 25% mais rápido. |
+
+#### Forbidden Relics / Relíquias Proibidas
+Risco e regras alternativas.
+
+| Relíquia | EN | PT-BR |
+|---|---|---|
+| Blood Pact | Once per battle, pay missing Energy with Tower health. | Uma vez por batalha, pague a Energia faltante com vida da Torre. |
+| Relentless Hourglass | Choose cards 25% faster, but enemy hordes arrive faster. | Escolha cartas 25% mais rápido, mas as hordas chegam mais rapidamente. |
+| Empty Throne | Gain 50% more Essence while your hand is empty. | Receba 50% mais Essência enquanto sua mão estiver vazia. |
+| The Last Covenant | When your last hero dies, receive a recruitment card. Once per battle. | Quando seu último herói morrer, receba uma carta de recrutamento. Uma vez por batalha. |
+| Chaos Codex | Each card selection includes an additional random eligible card. | Cada seleção inclui uma carta elegível aleatória adicional. |
+| Eternal Hourglass | Your next card selection continues charging while your hand is full. | A próxima seleção de cartas continua carregando enquanto sua mão estiver cheia. |
+
+#### Combinações emergentes
+
+| Build | Relíquias | Estilo |
+|---|---|---|
+| Card Storm | Hourglass of Fate + Ashen Quill + Empty Throne | Utilização constante de cartas. |
+| Arcane Master | Mirror of Echoes + Twin Sigil + Obsidian Vessel | Combinar suporte e ataque. |
+| Patient Strategist | Soul Prism + Seal of Patience + Eternal Hourglass | Acumular recursos e aguardar. |
+| Battle Commander | Crimson Compass + Banner of Brotherhood + Mark of Ruin | Recrutar e reposicionar heróis. |
+| Last Bastion | Warden's Oath + Sacred Bell + Cursed Lantern | Resistir a situações críticas. |
+| Energy Overlord | Heart of the Abyss + Shattered Chalice + Soul Prism | Administrar reservas energéticas. |
+| Blood Ritual | Blood Pact + Broken Crown + Relentless Hourglass | Assumir riscos para usar mais cartas. |
+| Wild Magic | Chaos Codex + Forbidden Grimoire + Ashen Quill | Maximizar possibilidades de escolha. |
+
+Não constituem classes ou builds obrigatórias. O jogador combina livremente relíquias desbloqueadas.
+
+#### Restrições, detalhes pendentes e validação
+
+- Descrições de uma ou duas frases, feedback visual de ativação, condições legíveis e efeitos previsíveis. Relíquias iniciais devem continuar úteis no fim da campanha.
+- Mirror of Echoes: repetição não dispara novamente relíquias; definir semântica de repetição e alvos. Hourglass of Fate: antecipação não cria seleções recursivas. Ashen Quill: definir comportamento com mão cheia; preservar limite. Twin Sigil: desconto não acumulável, custo mínimo 1. Seal of Patience e Mark of Ruin: definir multiplicador, distância e cartas compatíveis.
+- Soul Prism: reserva limitada e visualmente distinta; não altera requisito permanente de chefe. Heart of the Abyss: capacidade temporária e custo de conversão configurável. Ember Crown: gratuidade não contorna capacidade máxima. Shattered Chalice e Obsidian Vessel: limitar ciclos e ganho por carta; definir quantidade extra. Cursed Lantern: validar limiar de vida.
+- Crimson Compass: ativação por reposicionamento concluído, preservar recovery de 0,5 s; definir dano/área. Banner of Brotherhood: definir duração, área e proteção. Warden's Oath: definir vida após prevenção e eventual janela de proteção. Sacred Bell: onda de dano, não repulsão nem status negativo nos inimigos comuns. Broken Crown: validar início viável sem ataque da torre.
+- Blood Pact: definir conversão vida/energia e limite seguro; não contornar capacidade máxima. Relentless Hourglass: calibrar cadência de hordas sem quebrar fase. Empty Throne: validar transição de mão vazia. The Last Covenant: definir entrega quando mão cheia e elegibilidade de recrutamento. Chaos Codex: diferenciar de Forbidden Grimoire; respeitar restrições da fase. Eternal Hourglass: exceção à pausa da seleção com mão cheia, no máximo uma oportunidade pendente; não exceder capacidade da mão.
+- Nenhuma relíquia temporária satisfaz minimum_max_energy de chefe; validar acesso com capacidade permanente antes da partida.
+- Arquitetura proposta: definições orientadas a dados, IDs estáveis, localização EN/PT-BR com fallback EN, inventário persistente e equipamento validado antes da partida; eventos centralizados CardPlayed, DraftGenerated, EnergySpent, EssenceGained, HeroRepositioned, HeroRecruited, TowerDamaged. Evitar polling por inimigo, cadeias recursivas, status negativos comuns e alocações desnecessárias. Preservar Lightweight Enemy System, E11/E08.1 e lógica compartilhada Hero Lab/partida.
+- Testar combinações, limites, mão cheia, energia cheia, ativação única, restrições de fase, persistência isolada, ausência de ciclos infinitos e desempenho em alta densidade. Valores finais, ordem de resolução, arredondamento, efeitos ainda indefinidos e mapeamento de recompensas exigem especificação posterior. Nenhuma migração ou implementação de runtime autorizada.
+
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
