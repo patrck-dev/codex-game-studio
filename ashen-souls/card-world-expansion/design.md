@@ -3,7 +3,7 @@
 **Data:** 18/12/2026 · **Estado:** concepção aprovada como direção de design; implementação futura. Este documento não comprova alterações no runtime nem autoriza migrações.
 
 ## 1. Visão e objetivos
-Ashen Souls permanece um jogo single-player de defesa da torre central, com heróis autônomos, reposicionamento tático, estética dark medieval fantasy e progressão roguelike. A expansão acrescenta combate por cartas em tempo real e um mapa não linear de fases. A intenção é aumentar decisões significativas e consequências: escolha, timing, posicionamento, custo de oportunidade e sinergia, sem exigir microgerenciamento constante.
+Ashen Souls permanece um jogo single-player de defesa da torre central, com heróis autônomos, reposicionamento tático, estética dark medieval fantasy e progressão roguelike. A expansão acrescenta combate por cartas em tempo real e um mapa não linear de fases. O objetivo principal da campanha é derrotar todos os chefes do World Map. A intenção é aumentar decisões significativas e consequências: escolha, timing, posicionamento, custo de oportunidade e sinergia, sem exigir microgerenciamento constante.
 
 ## 2. Energia durante a partida
 - Inimigos eliminados geram Essence (Essência), recurso de combate que preenche a Energy Bar e é distinto dos Energy Points consumidos pelas cartas.
@@ -182,6 +182,14 @@ A árvore existente deverá ser revisada para respeitar essa separação na futu
 ### 11.10 Protótipo da nova Global Mastery
 
 Direção aprovada: reconstruir a árvore conceitualmente, sem copiar a estrutura legada; intercalar melhorias de mão, energia, eficiência de Essence e torre em uma constelação conectada, evitando linhas exclusivamente dedicadas a um único atributo. O HTML demonstra rotas alternativas, conexões convergentes, estados bloqueado/disponível/adquirido, inspeção e compra simulada. Nenhuma conexão deve cruzar outra ou atravessar um nó. Topologia, regra de acesso por qualquer vizinho adquirido, custos, efeitos, limites finais e saldo de teste são propostas para avaliação visual e funcional, não especificações aprovadas. Essence é o recurso obtido dos inimigos para preencher a barra de energia, não uma moeda permanente de compra de masteries; moeda permanente ainda a definir.
+
+### 11.11 Objetivo da campanha e requisitos de chefes — decisão aprovada
+
+Derrotar todos os chefes do World Map constitui o objetivo principal do jogo. Cada chefe possui um requisito configurável de capacidade máxima de energia (minimum_max_energy). Um jogador com capacidade máxima 3 não pode enfrentar um chefe cujo requisito seja 5, mesmo que tenha concluído o caminho até ele. A capacidade máxima permanente é distinta do saldo de energia durante a partida; o requisito não representa pagamento de energia. A Global Mastery é a via de ampliação dessa capacidade. A condição energética é necessária, não substitui requisitos de acesso por conexões ou outros requisitos futuros aprovados.
+
+Exibir requisito e estado de bloqueio na inspeção do chefe; validar antes de iniciar o confronto, não após a vitória. Registrar chefes derrotados de forma persistente por ID e derivar progresso do objetivo, sem duplicar contagem em repetições. Quantidade definitiva de chefes, valores individuais, recompensas e comportamento após derrotar todos permanecem pendentes. O HTML demonstra 28 chefes com requisitos ilustrativos derivados da distância ao centro e atualização conforme compras de Energy Capacity; não define balanceamento nem simula conclusão real de fases.
+
+Validação futura: capacidade abaixo, igual e acima do requisito; saldo de energia não interfere no acesso; caminho bloqueado continua bloqueado mesmo com capacidade suficiente; persistência e contagem única de chefes; garantir rotas e recursos suficientes para alcançar todos os requisitos sem depender de recompensas inacessíveis.
 
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
