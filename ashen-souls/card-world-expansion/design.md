@@ -138,5 +138,15 @@ Nomes, efeitos, ícones, condições de ativação e cooldowns definitivos pende
 ### 11.6 Arquitetura e validação futura
 Persistir por classe desbloqueio, saldo e seis níveis de melhoria; derivar MP, rank e acesso às skills, evitando estados redundantes inconsistentes. Compras atômicas com validação de saldo, rank e sequência. Resolver central de atributos, dados configuráveis e localização EN/PT-BR. Testar limites 0/3/8/15/30 MP, custos, isolamento de Souls por classe, bloqueios, persistência e cadências independentes. Hero Lab e arena compartilham lógica. Usar perfis isolados. O HTML é protótipo interativo sem persistência de produção; não autoriza mudanças na Godot, no Master GDD ou nos saves.
 
+### 11.7 Arena, HUD e distribuição das hordas — decisão aprovada
+
+A mão de cartas ocupa a região inferior central da tela. Reposicionar a torre ligeiramente para baixo em relação ao enquadramento atual, mantendo-a como referência central da área de combate e preservando espaço útil para as cartas.
+
+**Distribuição de spawn:** priorizar bordas laterais esquerda/direita e superior. Permitir entradas pelas diagonais inferiores esquerda/direita, desde que fora da área ocupada pela mão e demais elementos da HUD. Proibir spawn de hordas pela borda inferior central, diretamente atrás ou abaixo da mão de cartas. A restrição é de origem das hordas, não de movimentação dos inimigos já presentes na arena.
+
+**Requisitos técnicos:** configurar setores de spawn e zona inferior de exclusão em função do enquadramento efetivo da arena e da área reservada à HUD, considerando resolução, proporção de tela e escala de interface. Evitar coordenadas fixas dependentes de uma única resolução. O deslocamento exato da torre, dimensões da exclusão e pesos de distribuição entre setores serão definidos na implementação e no balanceamento. Preservar o Lightweight Enemy System e evitar custo adicional por inimigo; preferir validar os pontos de geração no nível do spawner. Reutilizar a configuração nas fases, permitindo variações de composição e cadência sem violar a exclusão inferior central.
+
+**Critérios de aceite futuros:** verificar resoluções menores e proporções suportadas; torre e mão legíveis sem sobreposição indevida; nenhum spawn de horda na região inferior central; entradas laterais, superiores e diagonais inferiores válidas; manutenção do fluxo de combate e desempenho. Não alterar o runtime nesta etapa.
+
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
