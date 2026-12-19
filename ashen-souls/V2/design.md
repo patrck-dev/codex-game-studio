@@ -2,7 +2,7 @@
 
 **Ashen Souls V2 · Documento técnico canônico** · Atualização de 19/12/2026. Direção conceitual consolidada; implementação incremental no novo projeto Godot. Este documento substitui as propostas incompatíveis da V1, mas não migra código ou saves. Valores ilustrativos não são balanceamento final.
 
-**Documentos V2:** [GDD visual](gdd.html) · [Plano operacional](development-plan.md) · [Protótipo das telas](screens.html) · [Experiência guiada](guided-experience.html). **Runtime:** https://github.com/patrck-dev/ashen-souls-v2 . A V1 permanece preservada.
+**Documentos V2:** [GDD visual](gdd.html) · [Plano operacional](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-plan.md) · [Protótipo das telas](screens.html) · [Experiência guiada](guided-experience.html). **Runtime:** https://github.com/patrck-dev/ashen-souls-v2 . A V1 permanece preservada.
 
 ## 1. Visão, identidade e ciclo central
 
