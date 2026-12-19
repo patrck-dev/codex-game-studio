@@ -1,3 +1,5 @@
+> **Entrada obrigatória para retomada:** [Development Hub](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/development-hub.html). Consulte plano, diário e handoff atualizados antes de executar qualquer etapa.
+
 # Ashen Souls V2 — Documentation Hub
 
 **V2 é um novo projeto Godot independente**, desenvolvido em https://github.com/patrck-dev/ashen-souls-v2 . A V1 permanece preservada. O Codex tem acesso às pastas locais dos dois projetos; usar a pasta V2 já existente e copiar seletivamente, sem mover nem modificar arquivos da V1.
