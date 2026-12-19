@@ -47,7 +47,7 @@ O jogo passa a oferecer uma rede de fases interconectadas, inspirada visualmente
 - Event Node: eventos especiais, ainda em avaliação.
 O jogador começa em um ponto inicial e pode escolher qualquer fase acessível conectada às fases concluídas. Recomenda-se manter ramificações anteriores acessíveis. Não há sequência linear obrigatória.
 Regiões e caminhos temáticos permitem controlar a introdução de classes e cartas. Para desbloquear Necromancer, por exemplo, o jogador percorre fases até o desafio/região correspondente, obtendo acesso ao herói e seus packs. Nomes, topologia e requisitos exatos não definidos.
-Estados visuais recomendados: Locked, Available, Completed, Selected. Exibir recompensas relevantes no mapa e detalhes da fase ao selecionar: dificuldade, restrições, objetivos, recompensas e estado.
+Estados visuais: Hidden, Discovered/Locked, Available, Completed; Selected como estado de interface. Revelação progressiva conforme seção 11.16. Exibir recompensas relevantes no mapa e detalhes da fase ao selecionar: dificuldade, restrições, objetivos, recompensas e estado.
 
 ## 6. Fases configuráveis
 Reutilizar uma estrutura comum de defesa de torre com variações orientadas a dados: dificuldade, composição e frequência de hordas, duração, arena, chefes, classes permitidas, cartas permitidas, condições energéticas, objetivos e recompensas. Estes são parâmetros candidatos, não exigências para toda fase.
@@ -74,7 +74,7 @@ A exploração controla acesso a conteúdo; a Mastery Tree aprimora exclusivamen
 ## 10. Decisões em aberto
 Energia: saldo inicial, quantidade de Essence por inimigo, limiar por ponto, excedente, destino da Soul Bar e Ashes, níveis e custos das melhorias.
 Cartas: teto final da mão, intervalo exato e primeiro Draft, descarte, reciclagem, pausa/desaceleração durante drag, regras espaciais, custos, efeitos, duração, raridade, cartas neutras, dependência da presença de herói, upgrades e decks personalizados.
-Mundo: quantidade de fases, classes iniciais, topologia, requisitos regionais, repetição, primeira conclusão versus recorrência, eventos, recompensas de chefes, visibilidade e caminhos secretos.
+Mundo: quantidade de fases, classes iniciais, topologia, requisitos regionais, repetição, primeira conclusão versus recorrência, eventos, recompensas de chefes, regras de caminhos secretos; revelação progressiva definida na seção 11.16.
 Economia: materiais e usos, quantidade/probabilidade dos packs, duplicatas, relação com Soul Contracts, Ashes, Hero Souls e demais recursos legados.
 Nenhuma dessas decisões deve ser antecipada como implementação aprovada.
 
@@ -353,6 +353,21 @@ Exemplos de título: Recruit Knight / Recrutar Cavaleiro; Upgrade Knight / Evolu
 **Arquitetura proposta:** estado por classe no run (não recrutado, vivo, morto; nível 1–5 quando recrutado), referência única à unidade viva, resolução contextual da carta no momento da utilização e validação atômica de energia/estado. Não duplicar definições de cartas nem alterar progressão permanente em razão da morte. Usar localização EN/PT-BR e lógica compartilhada entre Hero Lab e partida.
 
 **Aceite futuro:** verificar início com um herói, recrutamento das duas classes restantes, impossibilidade de duplicatas e quarta classe, evolução até nível 5, exclusão de novas ofertas quando vivo no máximo, morte e retorno com nível preservado, atualização contextual das cartas, validação de energia e ausência de consumo em ação inválida, invocações do Necromancer independentes dos espaços de herói, derrota por destruição da torre e desempenho em alta densidade. Testes com perfis isolados. Nenhuma implementação ou migração de runtime autorizada.
+
+### 11.16 World Map — revelação progressiva da constelação (decisão aprovada)
+
+Os 14 territórios de heróis permanecem identificáveis desde o início pelas marcações de fundo e sprites de classe, oferecendo orientação estratégica sem revelar a topologia completa. Apenas o ponto inicial e suas opções de fases iniciais são visíveis em um perfil novo. Os demais nós e conexões permanecem ocultos até serem descobertos pela progressão.
+
+- Ao concluir uma fase com vitória, revelar todos os nós diretamente conectados a ela e as respectivas conexões. Não revelar recursivamente os vizinhos dos nós recém-descobertos.
+- Manter visíveis os nós já descobertos e concluídos, permitindo explorar qualquer ramificação acessível; não exigir retorno físico ao último nó concluído.
+- Derrota, abandono, seleção de nó ou simples inspeção de região não revelam novos nós.
+- Separar descoberta de elegibilidade: um nó descoberto pode permanecer bloqueado por requisito adicional (por exemplo, capacidade permanente de energia para um chefe). Exibir o requisito somente após a descoberta.
+- Nós ocultos não exibem ícones, silhuetas, conexões, nomes, recompensas, tooltips ou alvos clicáveis. Zoom, pan e Find on Map do Bestiary não devem revelar conteúdo oculto. As marcações territoriais continuam visíveis.
+- A topologia permanece predefinida e não linear; revelação não implica geração procedural. O jogador conhece a direção geral de uma classe, mas descobre fases, chefes, trials e recompensas ao avançar.
+
+**Arquitetura proposta:** derivar o conjunto revelado da união dos nós iniciais, nós concluídos e vizinhos diretos dos nós concluídos, usando IDs estáveis e a definição do grafo. Separar estados Hidden, Discovered/Locked, Available e Completed; Selected é estado de interface. Persistir conclusões por perfil e validar requisitos de acesso independentemente da apresentação. Renderizar apenas nós revelados e conexões autorizadas; não alterar a topologia ao descobrir conteúdo.
+
+**Aceite futuro:** perfil novo mostra territórios e somente opções iniciais; primeira vitória revela exatamente a fronteira adjacente; derrota não revela; múltiplas ramificações preservam descobertas; recarregar perfil mantém revelação; chefes descobertos respeitam requisitos; zoom, pan, inspeção e Bestiary não expõem nós ocultos. O HTML atual de mapa completo é uma demonstração de topologia, não a experiência final do jogador. Nenhuma alteração de runtime autorizada.
 
 ## 12. Próximo gate
 Validar este documento conceitual antes de atualizar o Master GDD, definir especificações detalhadas ou elaborar etapas de implementação. Preservar o jogo atual até autorização explícita.
