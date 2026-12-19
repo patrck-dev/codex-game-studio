@@ -1,4 +1,4 @@
-> **Entrada obrigatória para retomada:** [Development Hub](https://patrck-dev.github.io/codex-game-studio/ashen-souls/V2/development-hub.html). Consulte plano, diário e handoff atualizados antes de executar qualquer etapa.
+> **Entrada obrigatória para retomada:** [Development Hub](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-hub.html). Consulte plano, diário e handoff atualizados antes de executar qualquer etapa.
 
 # Ashen Souls V2 — Documentation Hub
 
