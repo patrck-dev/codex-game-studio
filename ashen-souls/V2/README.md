@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | **GDD visual** | [gdd.html](gdd.html) | Panorama conciso de gameplay, mundo, 14 classes, cards, progressão, relíquias, Bestiary e produção |
 | **Design técnico** | [design.md](design.md) | Especificação principal e decisões recentes, com regras e pendências |
-| **Plano operacional V2** | [development-plan.md](development-plan.md) | Etapas V2-00 a V2-13, gates e política de migração seletiva |
+| **Plano operacional V2** | [development-plan.md](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-plan.md) | Etapas V2-00 a V2-13, gates e política de migração seletiva |
 | **Protótipo de telas** | [screens.html](screens.html) | Exemplo interativo conceitual de interface e regras |
 | **Guided Experience** | [guided-experience.html](guided-experience.html) | Sequência ilustrativa, sem motor ou combate real |
 
@@ -26,7 +26,7 @@ Os HTMLs usam arquivos PNG existentes em `ashen-souls/visual-assets/`, `heroes/`
 
 1. Decisões mais recentes do desenvolvedor.
 2. [Design técnico](design.md) — regras do jogo; não inferir implementação de uma descrição.
-3. [Plano V2](development-plan.md) — sequência de desenvolvimento, gates e validação.
+3. [Plano V2](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-plan.md) — sequência de desenvolvimento, gates e validação.
 4. HTMLs — exemplos visuais e funcionais, não referência matemática nem runtime.
 5. Legado V1 — apenas consulta e cópia seletiva.
 
@@ -36,4 +36,4 @@ Os HTMLs usam arquivos PNG existentes em `ashen-souls/visual-assets/`, `heroes/`
 
 **Status:** especificações publicadas; execução V2-00 e aceite dependem de evidência do runtime local. Os HTMLs têm sintaxe JS validada, mas ainda não há prova de renderização completa em browser neste registro.
 
-**Sincronização:** `ashen-souls-v2/docs/development-plan.md` é um espelho operacional. Atualizações futuras devem conciliar as duas cópias; não tratar descompassos como decisões novas.
+**Fonte única:** `ashen-souls-v2/docs/` mantém a documentação operacional vigente. Não manter cópias neste repositório.
