@@ -42,6 +42,12 @@ Threat Budget recomendado como ferramenta de autoria offline: soma de pesos conf
 
 ### 3.1 Controle tático e arena
 Manter reposicionamento livre, sem slots fixos, patrulha automática ou dano por clique. Heróis combatem autonomamente; jogador posiciona, observa, planeja e intervém com cartas. Evitar microgerenciamento constante. Recovery de 0,5 s preservado. Formação emerge do posicionamento, sem presets obrigatórios.
+### 3.1.1 Hero HP Regeneration — decisão aprovada em 19/12/2026
+
+Adicionar à expansão o atributo **HP Regeneration / Regeneração de HP** dos heróis: recuperação automática, contínua, lenta e de baixa intensidade enquanto vivos, inclusive durante o combate. Os intervalos entre hordas devem permitir recuperar uma pequena parcela da vida e prolongar a sobrevivência, sem restaurar rapidamente a vida nem eliminar a pressão do combate. Não exige ação do jogador, não ressuscita heróis e não ultrapassa o HP máximo. Preservar a relevância das curas ativas, especialmente do Cleric, e das decisões de reposicionamento.
+
+Taxa base, unidade (HP/s ou percentual de HP máximo/s), diferenciação entre classes e composição com modificadores permanecem pendentes de balanceamento. Integrar ao resolver central de atributos e compartilhar a lógica entre Hero Lab e partida. Validar recuperação durante combate e intervalos, limite de HP, morte, sobrevivência sob pressão e relevância da cura ativa. Não implica nova categoria de Mastery nem alteração de runtime nesta etapa.
+
 ### 3.2 Arena, HUD e distribuição das hordas — decisão aprovada
 
 A mão de cartas ocupa a região inferior central da tela. Reposicionar a torre ligeiramente para baixo em relação ao enquadramento atual, mantendo-a como referência central da área de combate e preservando espaço útil para as cartas.
