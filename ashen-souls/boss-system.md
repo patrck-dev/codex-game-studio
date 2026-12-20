@@ -191,3 +191,7 @@ O desenvolvedor aprovou integralmente P14.2 com base no relato de testes e inspe
 ## P14.3 — Evidências amostrais de balanceamento dos chefes (14/12/2026)
 
 Conforme relato do Codex, Lesser em seed 704: Mid 13,95→11,32 e 14,40→9,85 s; Late 8,45→8,60 s após ajuste experimental da Soul Bar. Demon Lord seed 704, fixture de 18,03 s com oito heróis de níveis 3–5: vitória em 11,02 s de chefe, torre 39,6/39,6, zero perdas, sem esquivas manuais, 20 Ashes/25 Hero Souls consolidados. Atributos dos chefes preservados. Resultados abaixo das referências de duração não comprovam duração típica nem dificuldade de outras composições; não impor duração mínima ou recalibrar por uma amostra. Parecer favorável ao aceite P14.3 no escopo amostral, sem alegar balanceamento global. Aguarda aceite explícito; P14.4/P14.5 não autorizadas.
+
+
+## Boss Encyclopedia — V2 (19/12/2026)
+[Enciclopédia visual e técnica](https://codex-game-studio.vercel.app/ashen-souls/boss-encyclopedia.html). Catálogo V2 e baselines históricos apresentados separadamente; divergências de HP e profundidade pendentes de reconciliação. Demonstrações esquemáticas, assets estáticos e validação de animações/VFX pendentes. Nenhuma mudança de gameplay autorizada por esta documentação.
