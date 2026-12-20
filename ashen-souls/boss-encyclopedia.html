@@ -1,2 +1,268 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ashen Souls V2 — Boss Encyclopedia</title><style>
-:root{color-scheme:dark;--gold:#d2b17b;--muted:#b0a79a;--panel:#211e1a}*{box-sizing:border-box}body{margin:0;background:#151412;color:#e9e2d7;font:15px/1.55 system-ui,sans-serif}a{color:var(--gold)}header{padding:24px 4%;border-bottom:1px solid #514432;background:#1d1a16}h1,h2,h3{color:var(--gold);margin:0 0 12px}h1{font:32px Georgia,serif}small,.muted{color:var(--muted)}main{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}nav,section{background:var(--panel);border:1px solid #40382d;border-radius:8px;padding:18px}nav{align-self:start;position:sticky;top:16px}button{font:inherit;color:inherit;background:#302a22;border:1px solid #514432;border-radius:5px;padding:9px;cursor:pointer}nav button{display:block;width:100%;text-align:left;margin:6px 0}button[aria-pressed=true]{background:#59452d;border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sprite{min-height:240px;display:grid;place-items:center;background:radial-gradient(#40332a,#171513);border-radius:6px}.sprite img{max-width:100%;max-height:220px;image-rendering:pixelated}dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}article{margin-top:18px}section{margin-bottom:16px}.notice{border-left:3px solid #b58b48;padding:12px;background:#2b251d}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #40382d}th{color:var(--muted)}.arena{height:180px;background:#171513;position:relative;overflow:hidden;border:1px solid #40382d}.zone{position:absolute;left:50%;top:50%;width:100px;height:80px;background:#b8493955;border:2px dashed #d26b56;transform:translate(-50%,-50%)}.zone.hit{background:#d26b56aa}.zone.round{border-radius:50%}.zone.ring{border:20px solid #b8493977;background:transparent;border-radius:50%}.zone.front{transform:translate(0,-50%)}.bossdot{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#d2b17b;transform:translate(-50%,-50%)}@media(max-width:760px){main,.hero{grid-template-columns:1fr}nav{position:static}nav button{display:inline-block;width:auto}main{padding:12px}}.fxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.fxcard{border:1px solid #514432;background:#191714;padding:12px;border-radius:6px;min-width:0}.fxcard img{display:block;width:100%;height:130px;object-fit:contain;image-rendering:pixelated;background:#100f0e}.fxcard a{overflow-wrap:anywhere}.mechanic{border-top:1px solid #514432;padding:18px 0}.status{color:#d2b17b;font-size:12px;text-transform:uppercase;letter-spacing:.08em}</style><header><small>CODEX GAME STUDIO / ASHEN SOULS V2</small><h1>Boss Encyclopedia</h1><a href="./">Master GDD</a> · <a href="https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/boss-system.md">Boss System</a> · <a href="https://patrck-dev.github.io/ashen-souls-v2/docs/development-hub.html">Development Hub</a></header><main><nav><h3>Boss Catalog</h3><div id="nav"></div><p class="muted">9 bosses · 17 skills</p></nav><div><section class="notice">Referência V2 em revisão. Atributos do catálogo atual; habilidades e recompensas são baselines históricos de design, não comprovação de runtime. Distribuição por profundidade e HP aguardam reconciliação. Nenhuma alteração de gameplay.</section><div id="detail"></div><section><h2>Regras compartilhadas</h2><p>Preparação → telegraph → execução → recovery. Avisos correspondem à geometria real; esquiva manual não é obrigatória. Cooldowns independentes, casts exclusivos, pausa congela relógios; morte cancela efeitos pendentes. Reforços exclusivos de Nethrion e Thal’Zerath, limitados a 4 e 6 spawns por encontro no baseline histórico.</p><p>Priorizar composição, cura, resistência e progressão. Validar no Hero Lab e em runs isoladas; medir duração, dano à torre, perdas e desempenho.</p><a href="https://github.com/patrck-dev/ashen-souls-v2/blob/main/scripts/stages/boss_catalog.gd">Catálogo V2 — fonte dos atributos</a> · <a href="visual-assets/">Visual Assets</a></section></div></main><script>const data=[{"id":"varkhan","order":1,"depth":1,"minimum_max_energy":4,"tier":"lesser","hp":150,"attack":1.5,"interval":1.5,"speed":35,"reach":48,"specials":["cleave"],"visual_scale":1.5,"name":"Varkhan","title":"The Crimson Executioner","skills":[["Crimson Cleave","2","Retângulo frontal de 100 px de comprimento × 80 px de largura","1,5 s","Impacto único","0,75 s","9 s"]],"image":"mobs/bosses/varkhan.png"},{"id":"ghorvak","order":2,"depth":2,"minimum_max_energy":5,"tier":"lesser","hp":165,"attack":1.8,"interval":1.45,"speed":40,"reach":48,"specials":["charge"],"visual_scale":1.5,"name":"Ghorvak","title":"The Bone Devourer","skills":[["Ravenous Charge","2","Trajeto frontal de até 120 px, faixa de 40 px de largura","1,8 s","Investida a 160 px/s, no máximo 0,75 s","0,75 s","10 s"]],"image":"mobs/bosses/ghorvak.png"},{"id":"morghast","order":3,"depth":2,"minimum_max_energy":5,"tier":"lesser","hp":180,"attack":2,"interval":1.6,"speed":30,"reach":48,"specials":["roots"],"visual_scale":1.5,"name":"Morghast","title":"The Profane Root","skills":[["Profane Roots","2","Até 2 círculos fixos de raio 36 px, centrados nos alvos","2 s","Impacto único simultâneo","0,75 s","10 s"]],"image":"mobs/bosses/morghast.png"},{"id":"zyrax","order":4,"depth":3,"minimum_max_energy":6,"tier":"greater","hp":360,"attack":2.2,"interval":1.4,"speed":48,"reach":48,"specials":["cleave","pool"],"visual_scale":1.5,"name":"Zyrax","title":"The Abyssal Stinger","skills":[["Abyssal Sting","3","Retângulo frontal 130 × 36 px","1,5 s","Impacto único, sem deslocamento do chefe","0,75 s","9 s"],["Venom Pool","1 por pulso","Círculo fixo raio 45 px","1,8 s","5 s, 5 pulsos a cada 1 s ativo, sem hit em t=0","0,75 s","14 s"]],"image":"mobs/bosses/zyrax.png"},{"id":"dolmorr","order":5,"depth":3,"minimum_max_energy":6,"tier":"greater","hp":375,"attack":2.6,"interval":1.7,"speed":30,"reach":48,"specials":["self_circle","roots"],"visual_scale":1.5,"name":"Dolmorr","title":"The Herald of the Final Bell","skills":[["Funeral Bell","2,5","Círculo de raio 90 px centrado no chefe","2 s","Impacto único em todo o círculo, onda visual","0,75 s","10 s"],["Final Toll","3","Até 3 círculos fixos de raio 36 px","2,2 s","Impacto único simultâneo; um hit por alvo por cast","0,75 s","14 s"]],"image":"mobs/bosses/dolmorr.png"},{"id":"nethrion","order":6,"depth":4,"minimum_max_energy":7,"tier":"greater","hp":390,"attack":2.8,"interval":1.55,"speed":34,"reach":48,"specials":["cluster_circle","reinforcements"],"visual_scale":1.5,"name":"Nethrion","title":"The Soul Warden","skills":[["Soul Chains","2,5","Círculo fixo de raio 55 px centrado em grupo de heróis","1,8 s","Impacto único","0,75 s","10 s"],["Prison of the Damned","—","Até 2 marcadores válidos próximos ao chefe, anel de 48–96 px","2 s","Spawn de até 2 comuns, sem dano de impacto","0,75 s","16 s"]],"image":"mobs/bosses/nethrion.png"},{"id":"aureth","order":7,"depth":4,"minimum_max_energy":7,"tier":"supreme","hp":600,"attack":3,"interval":1.3,"speed":45,"reach":48,"specials":["cleave","sequence","annulus"],"visual_scale":1.5,"name":"Aureth","title":"The Fallen Saint","skills":[["Fallen Judgment","3,5","Retângulo frontal 150 × 90 px","2 s","Impacto único, sem deslocamento","0,75 s","11 s"],["Sacred Rupture","2 por explosão","Até 3 círculos fixos de raio 36 px","2,2 s antes da primeira explosão","Explosões em sequência, 1,5 s entre impactos","0,75 s após último impacto","16 s"],["Broken Halo","3","Anel centrado no chefe, raios interno 40 px e externo 112 px","2 s","Impacto único no anel, centro e exterior seguros","0,75 s","13 s"]],"image":"mobs/bosses/aureth.png"},{"id":"thal_zerath","order":8,"depth":5,"minimum_max_energy":8,"tier":"supreme","hp":650,"attack":3.2,"interval":1.45,"speed":38,"reach":48,"specials":["pool","priority","reinforcements"],"visual_scale":1.5,"name":"Thal’Zerath","title":"The Profane Inquisitor","skills":[["Profane Flames","1,25 por pulso","Até 2 círculos fixos de raio 44 px","2 s","6 s, 6 pulsos a cada 1 s ativo, sem hit em t=0","0,75 s após criação","16 s"],["Inquisition","4","Círculo fixo de raio 32 px, dirigido a um herói prioritário","2,2 s","Impacto único somente no herói selecionado se vivo e ainda na área","0,75 s","11 s"],["Forbidden Ritual","—","Até 3 marcadores válidos próximos ao chefe, anel 48–110 px","2,5 s","Até 3 spawns de comuns, sem dano de impacto","0,75 s","20 s"]],"image":"mobs/bosses/thalzerath.png"},{"id":"demon_lord","order":9,"depth":5,"minimum_max_energy":8,"tier":"final","hp":1200,"attack":3.5,"interval":1.5,"speed":35,"reach":56,"specials":["random_circle","self_circle"],"visual_scale":3,"name":"Demon Lord","title":"Final encounter","skills":[["Abyssal Meteor","3,5","Círculo de raio 128 px, centro sorteado na área jogável da arena, sem selecionar herói nem exigir ocupação","1,5 s","Impacto único no centro fixo","0,75 s","10 s"],["Abyssal Burst","3,0","Círculo de raio 112 px centrado no chefe, origem fixa durante preparação","1,5 s","Impacto único em toda a área","0,75 s","12 s"]],"image":"https://raw.githubusercontent.com/patrck-dev/ashen-souls-v2/main/assets/runtime/bosses/demon-lord/demonlord_idle_01.png"}];const mechanics=[[["Crimson Cleave","Corte frontal orientado ao alvo; alinhar a lâmina à direção real do golpe.","scythe-reap"],["Executioner's Instinct","Prioriza temporariamente o herói com menor HP percentual; desempate estável.","target-mark"],["Blood Fury","Ao atingir 50% HP, uma vez por encontro, propõe-se +25% ATK SPD básico temporário; duração a calibrar.","blood-nova"]],[["Ravenous Charge","Investida com dano único por alvo no trajeto; respeitar torre e bordas.","dash-dust","ground-slam"],["Bone Gate","Substitui o salto predatório. Portal fixo invoca até 3 esqueletos em 6 s; proposta de cooldown 20 s e máximo 2 portais por encontro. Sem buff vinculado; sem fila de spawn.","portal-summon","portal-idle","grave-rise"]],[["Profane Roots","Raízes em posições fixadas no aviso; sem imobilização no baseline.","vine-snare"],["Corrupted Ground","Área fixa de dano periódico; duração e pulsos a calibrar.","quicksand"],["Rooted Form","Boss imóvel com redução de dano proposta de 35%; duração a calibrar.","petrified"]],[["Abyssal Sting","Perfuração frontal sem deslocamento.","spear-thrust"],["Venom Pool","Área fixa com pulsos de dano, sem veneno vinculado ao herói.","acid-splash","poison-cloud"],["Toxic Aura","Área móvel centrada no boss; dano periódico a heróis próximos, sem acumular pulsos duplicados.","poisoned"],["Burrow","Desaparece brevemente e emerge em posição válida próxima de outro herói; sem dano durante trânsito; duração e elegibilidade a validar.","dig-dirt-clods","dust-puff"]],[["Funeral Bell","Onda circular centrada no boss.","sonic-boom"],["Final Toll","Explosões simultâneas em regiões marcadas.","holy-explosion"],["Iron Sanctuary","Barreira destrutível com HP próprio, sem imunidade total; capacidade e duração a calibrar.","crystal-glow"],["Death Resonance","Onda de dano fixo anunciado ao terminar a barreira; não escala com dano absorvido.","shield-shatter"]],[["Soul Chains","Área fixa centrada na maior concentração de heróis.","spectral-chains"],["Prison of the Damned","Portal de mortos-vivos; baseline de até 4 reforços acumulados em duas resoluções.","portal-summon","portal-idle"],["Soul Attraction","Atrai até três heróis sem escudo; deslocamento curto, destino válido, sem atravessar torre; preservar recovery de movimento.","gravity-well","spectral-chains"],["Soul Protection","Redução de dano vinculada a reforços próprios vivos, proposta de limite 40%; termina quando morrem.","soul-drain"]],[["Fallen Judgment","Ataque frontal; sprite vertical candidata exige ajuste de orientação ou substituição antes de aprovação.","holy-sword-fall"],["Sacred Rupture","Explosões sucessivas em centros fixos; indicar ordem.","holy-smite"],["Broken Halo","Dano anelar; centro e exterior seguros; VFX não pode sugerir dano no centro.","holy-nova"],["Divine Translocation","Teleporte para posição válida da arena; sem dano implícito.","blink-out","teleport-in"],["Divine Stance","Alterna Wrath (+30% ATK, +20% ATK SPD, +15% dano recebido) e Sanctuary (-35% dano recebido, -20% ATK SPD); valores candidatos.","phoenix-burst","purify"]],[["Profane Flames","Áreas fixas de fogo; deduplicar dano por pulso.","ground-flames"],["Inquisition","Marca herói de maior ATK efetivo; impacto apenas no alvo elegível dentro da área fixada.","lock-on-reticle","shadow-explosion"],["Forbidden Ritual","Fenda demoníaca; baseline até 6 reforços acumulados em duas resoluções.","hex-sigil","void-rift"],["Profane Silence","Silencia habilidades especiais de heróis em área, preservando ataques básicos; duração pendente.","silenced","debuff-arrow"],["Dark Blessing","Fortalece grupo limitado de inimigos com atributos simples; marca visível, sem prioridade automática obrigatória.","doom-mark","dark-mist"]],[["Abyssal Meteor","Meteoro em posição aleatória válida, inclusive vazia.","ash-drift","meteor-strike"],["Abyssal Burst","Explosão circular centrada no boss.","lava-burst"],["Abyssal Dominion","Aura móvel de dano periódico; parâmetros pendentes.","burning-aura"],["Hellgate","Ondas finitas de reforços infernais; limites pendentes.","void-rift"],["Infernal Attraction","Atrai heróis antes de Abyssal Burst; distância e elegibilidade pendentes.","void-implosion"],["Demonic Ascension","Direção V2 aprovada: fases a 60% e 25% HP, sem cura ou reset; aura e portais na segunda, fúria e atração na terceira. Parâmetros pendentes.","boss-roar-wave","enrage-flare"]]];let timer;const nav=document.getElementById('nav'),detail=document.getElementById('detail');function show(i){clearTimeout(timer);const b=data[i];nav.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));const reward={lesser:'5 Hero Souls · 10 Ashes · Common Contract',greater:'10 Hero Souls · 10 Ashes · Rare Contract · possível relíquia',supreme:'15 Hero Souls · 10 Ashes · Epic Contract',final:'25 Hero Souls · 20 Ashes · sem contrato ou relíquia'};detail.innerHTML='<section><small>'+b.tier.toUpperCase()+' · Depth '+b.depth+' (catálogo V2)</small><h2>'+b.name+'</h2><p>'+b.title+'</p><div class="hero"><div><div class="sprite"><img src="'+b.image+'" alt="Asset oficial de '+b.name+'" onerror="this.alt=\'Asset indisponível\'"></div><small>Asset oficial estático; animações e recortes de spritesheet pendentes de validação.</small></div><dl>'+[['HP',b.hp],['ATK',b.attack],['Attack interval',b.interval+' s'],['Move speed',b.speed],['Reach',b.reach+' px'],['Visual scale',b.visual_scale+'×'],['Minimum energy',b.minimum_max_energy]].map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl></div></section><section><h2>Special Skills</h2>'+b.skills.map((s,k)=>'<article><h3>'+s[0]+'</h3><table>'+['Dano','Geometria','Telegraph','Execução','Recovery','Cooldown'].map((n,j)=>'<tr><th>'+n+'</th><td>'+s[j+1]+'</td></tr>').join('')+'</table><p><button data-skill="'+k+'">Demonstrar telegraph</button></p></article>').join('')+'<div class="arena" id="arena" aria-label="Diagrama conceitual de área de efeito"><div class="bossdot"></div></div><p id="labstatus" class="muted">Demonstração esquemática, não simulação de combate nem VFX aprovado.</p></section><section><h2>Rewards & validation</h2><p>'+reward[b.tier]+'</p><p>Baseline histórico. XP coletiva +10 na baixa elegível; recompensa única. Implementação V2 e animações/VFX individuais: pendentes de validação.</p></section>';detail.insertAdjacentHTML('beforeend','<section><h2>Mechanics & VFX Library</h2><p>Direção de mecânicas V2 aprovada em 20/12/2026; VFX candidatos, parâmetros e runtime pendentes. Spritesheets originais completos, não animações validadas. A ordem dos assets indica a sequência candidata; efeitos persistentes precisam de loop e escala próprios.</p>'+mechanics[i].map(m=>'<article class="mechanic"><div class="status">'+(b.skills.some(s=>s[0]===m[0])?'Skill histórica · VFX proposto':m[0]==='Bone Gate'?'Direção aprovada · parâmetros propostos':'Mecânica V2 aprovada · VFX candidato')+'</div><h3>'+m[0]+'</h3><p>'+m[1]+'</p><div class="fxgrid">'+m.slice(2).map(f=>'<div class="fxcard"><a href="vfx-2.0/'+f+'.png" target="_blank" rel="noopener"><img loading="lazy" src="vfx-2.0/'+f+'.png" alt="Spritesheet '+f+'">'+f.replaceAll('-',' ')+' ↗</a></div>').join('')+'</div></article>').join('')+'<p class="muted">Validar frames, FPS, orientação, âncora, escala e correspondência entre telegraph e hit antes de implementar. Sem alteração de runtime.</p></section>');detail.querySelectorAll('[data-skill]').forEach(btn=>btn.onclick=()=>{clearTimeout(timer);const s=b.skills[Number(btn.dataset.skill)],a=document.getElementById('arena'),g=s[2].toLowerCase();a.innerHTML='<div class="zone '+(g.includes('anel')?'ring':g.includes('círculo')?'round':g.includes('frontal')?'front':'')+'"></div><div class="bossdot"></div>';document.getElementById('labstatus').textContent=s[0]+' — aviso esquemático: '+s[3];timer=setTimeout(()=>{a.querySelector('.zone').classList.add('hit');document.getElementById('labstatus').textContent='Impacto ilustrativo; geometria e sequência completas ainda não validadas.'},parseFloat(s[3].replace(',','.'))*1000)})}data.forEach((b,i)=>{const x=document.createElement('button');x.textContent=String(i+1).padStart(2,'0')+' · '+b.name;x.onclick=()=>show(i);nav.append(x)});show(0);</script></html>
+:root{color-scheme:dark;--gold:#d2b17b;--muted:#b0a79a;--panel:#211e1a}*{box-sizing:border-box}body{margin:0;background:#151412;color:#e9e2d7;font:15px/1.55 system-ui,sans-serif}a{color:var(--gold)}header{padding:24px 4%;border-bottom:1px solid #514432;background:#1d1a16}h1,h2,h3{color:var(--gold);margin:0 0 12px}h1{font:32px Georgia,serif}small,.muted{color:var(--muted)}main{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}nav,section{background:var(--panel);border:1px solid #40382d;border-radius:8px;padding:18px}nav{align-self:start;position:sticky;top:16px}button{font:inherit;color:inherit;background:#302a22;border:1px solid #514432;border-radius:5px;padding:9px;cursor:pointer}nav button{display:block;width:100%;text-align:left;margin:6px 0}button[aria-pressed=true]{background:#59452d;border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sprite{min-height:240px;display:grid;place-items:center;background:radial-gradient(#40332a,#171513);border-radius:6px}.sprite img{max-width:100%;max-height:220px;image-rendering:pixelated}dl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}article{margin-top:18px}section{margin-bottom:16px}.notice{border-left:3px solid #b58b48;padding:12px;background:#2b251d}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #40382d}th{color:var(--muted)}.arena{height:180px;background:#171513;position:relative;overflow:hidden;border:1px solid #40382d}.zone{position:absolute;left:50%;top:50%;width:100px;height:80px;background:#b8493955;border:2px dashed #d26b56;transform:translate(-50%,-50%)}.zone.hit{background:#d26b56aa}.zone.round{border-radius:50%}.zone.ring{border:20px solid #b8493977;background:transparent;border-radius:50%}.zone.front{transform:translate(0,-50%)}.bossdot{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#d2b17b;transform:translate(-50%,-50%)}@media(max-width:760px){main,.hero{grid-template-columns:1fr}nav{position:static}nav button{display:inline-block;width:auto}main{padding:12px}}.fxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.fxcard{border:1px solid #514432;background:#191714;padding:12px;border-radius:6px;min-width:0}.fxcard img{display:block;width:100%;height:130px;object-fit:contain;image-rendering:pixelated;background:#100f0e}.fxcard a{overflow-wrap:anywhere}.mechanic{border-top:1px solid #514432;padding:18px 0}.status{color:#d2b17b;font-size:12px;text-transform:uppercase;letter-spacing:.08em}</style><header><small>CODEX GAME STUDIO / ASHEN SOULS V2</small><h1>Boss Encyclopedia</h1><a href="./">Master GDD</a> · <a href="https://github.com/patrck-dev/codex-game-studio/blob/main/ashen-souls/boss-system.md">Boss System</a> · <a href="https://patrck-dev.github.io/ashen-souls-v2/docs/development-hub.html">Development Hub</a></header><main><nav><h3>Boss Catalog</h3><div id="nav"></div><p class="muted">9 bosses · 17 skills</p></nav><div><section class="notice">Referência V2 em revisão. Atributos do catálogo atual; habilidades e recompensas são baselines históricos de design, não comprovação de runtime. Distribuição por profundidade e HP aguardam reconciliação. Nenhuma alteração de gameplay.</section><div id="detail"></div><section><h2>Regras compartilhadas</h2><p>Preparação → telegraph → execução → recovery. Avisos correspondem à geometria real; esquiva manual não é obrigatória. Cooldowns independentes, casts exclusivos, pausa congela relógios; morte cancela efeitos pendentes. Reforços exclusivos de Nethrion e Thal’Zerath, limitados a 4 e 6 spawns por encontro no baseline histórico.</p><p>Priorizar composição, cura, resistência e progressão. Validar no Hero Lab e em runs isoladas; medir duração, dano à torre, perdas e desempenho.</p><a href="https://github.com/patrck-dev/ashen-souls-v2/blob/main/scripts/stages/boss_catalog.gd">Catálogo V2 — fonte dos atributos</a> · <a href="visual-assets/">Visual Assets</a></section></div></main><script>const data=[{"id":"varkhan","order":1,"depth":1,"minimum_max_energy":4,"tier":"lesser","hp":150,"attack":1.5,"interval":1.5,"speed":35,"reach":48,"specials":["cleave"],"visual_scale":1.5,"name":"Varkhan","title":"The Crimson Executioner","skills":[["Crimson Cleave","2","Retângulo frontal de 100 px de comprimento × 80 px de largura","1,5 s","Impacto único","0,75 s","9 s"]],"image":"mobs/bosses/varkhan.png"},{"id":"ghorvak","order":2,"depth":2,"minimum_max_energy":5,"tier":"lesser","hp":165,"attack":1.8,"interval":1.45,"speed":40,"reach":48,"specials":["charge"],"visual_scale":1.5,"name":"Ghorvak","title":"The Bone Devourer","skills":[["Ravenous Charge","2","Trajeto frontal de até 120 px, faixa de 40 px de largura","1,8 s","Investida a 160 px/s, no máximo 0,75 s","0,75 s","10 s"]],"image":"mobs/bosses/ghorvak.png"},{"id":"morghast","order":3,"depth":2,"minimum_max_energy":5,"tier":"lesser","hp":180,"attack":2,"interval":1.6,"speed":30,"reach":48,"specials":["roots"],"visual_scale":1.5,"name":"Morghast","title":"The Profane Root","skills":[["Profane Roots","2","Até 2 círculos fixos de raio 36 px, centrados nos alvos","2 s","Impacto único simultâneo","0,75 s","10 s"]],"image":"mobs/bosses/morghast.png"},{"id":"zyrax","order":4,"depth":3,"minimum_max_energy":6,"tier":"greater","hp":360,"attack":2.2,"interval":1.4,"speed":48,"reach":48,"specials":["cleave","pool"],"visual_scale":1.5,"name":"Zyrax","title":"The Abyssal Stinger","skills":[["Abyssal Sting","3","Retângulo frontal 130 × 36 px","1,5 s","Impacto único, sem deslocamento do chefe","0,75 s","9 s"],["Venom Pool","1 por pulso","Círculo fixo raio 45 px","1,8 s","5 s, 5 pulsos a cada 1 s ativo, sem hit em t=0","0,75 s","14 s"]],"image":"mobs/bosses/zyrax.png"},{"id":"dolmorr","order":5,"depth":3,"minimum_max_energy":6,"tier":"greater","hp":375,"attack":2.6,"interval":1.7,"speed":30,"reach":48,"specials":["self_circle","roots"],"visual_scale":1.5,"name":"Dolmorr","title":"The Herald of the Final Bell","skills":[["Funeral Bell","2,5","Círculo de raio 90 px centrado no chefe","2 s","Impacto único em todo o círculo, onda visual","0,75 s","10 s"],["Final Toll","3","Até 3 círculos fixos de raio 36 px","2,2 s","Impacto único simultâneo; um hit por alvo por cast","0,75 s","14 s"]],"image":"mobs/bosses/dolmorr.png"},{"id":"nethrion","order":6,"depth":4,"minimum_max_energy":7,"tier":"greater","hp":390,"attack":2.8,"interval":1.55,"speed":34,"reach":48,"specials":["cluster_circle","reinforcements"],"visual_scale":1.5,"name":"Nethrion","title":"The Soul Warden","skills":[["Soul Chains","2,5","Círculo fixo de raio 55 px centrado em grupo de heróis","1,8 s","Impacto único","0,75 s","10 s"],["Prison of the Damned","—","Até 2 marcadores válidos próximos ao chefe, anel de 48–96 px","2 s","Spawn de até 2 comuns, sem dano de impacto","0,75 s","16 s"]],"image":"mobs/bosses/nethrion.png"},{"id":"aureth","order":7,"depth":4,"minimum_max_energy":7,"tier":"supreme","hp":600,"attack":3,"interval":1.3,"speed":45,"reach":48,"specials":["cleave","sequence","annulus"],"visual_scale":1.5,"name":"Aureth","title":"The Fallen Saint","skills":[["Fallen Judgment","3,5","Retângulo frontal 150 × 90 px","2 s","Impacto único, sem deslocamento","0,75 s","11 s"],["Sacred Rupture","2 por explosão","Até 3 círculos fixos de raio 36 px","2,2 s antes da primeira explosão","Explosões em sequência, 1,5 s entre impactos","0,75 s após último impacto","16 s"],["Broken Halo","3","Anel centrado no chefe, raios interno 40 px e externo 112 px","2 s","Impacto único no anel, centro e exterior seguros","0,75 s","13 s"]],"image":"mobs/bosses/aureth.png"},{"id":"thal_zerath","order":8,"depth":5,"minimum_max_energy":8,"tier":"supreme","hp":650,"attack":3.2,"interval":1.45,"speed":38,"reach":48,"specials":["pool","priority","reinforcements"],"visual_scale":1.5,"name":"Thal’Zerath","title":"The Profane Inquisitor","skills":[["Profane Flames","1,25 por pulso","Até 2 círculos fixos de raio 44 px","2 s","6 s, 6 pulsos a cada 1 s ativo, sem hit em t=0","0,75 s após criação","16 s"],["Inquisition","4","Círculo fixo de raio 32 px, dirigido a um herói prioritário","2,2 s","Impacto único somente no herói selecionado se vivo e ainda na área","0,75 s","11 s"],["Forbidden Ritual","—","Até 3 marcadores válidos próximos ao chefe, anel 48–110 px","2,5 s","Até 3 spawns de comuns, sem dano de impacto","0,75 s","20 s"]],"image":"mobs/bosses/thalzerath.png"},{"id":"demon_lord","order":9,"depth":5,"minimum_max_energy":8,"tier":"final","hp":1200,"attack":3.5,"interval":1.5,"speed":35,"reach":56,"specials":["random_circle","self_circle"],"visual_scale":3,"name":"Demon Lord","title":"Final encounter","skills":[["Abyssal Meteor","3,5","Círculo de raio 128 px, centro sorteado na área jogável da arena, sem selecionar herói nem exigir ocupação","1,5 s","Impacto único no centro fixo","0,75 s","10 s"],["Abyssal Burst","3,0","Círculo de raio 112 px centrado no chefe, origem fixa durante preparação","1,5 s","Impacto único em toda a área","0,75 s","12 s"]],"image":"https://raw.githubusercontent.com/patrck-dev/ashen-souls-v2/main/assets/runtime/bosses/demon-lord/demonlord_idle_01.png"}];const mechanics=[[["Crimson Cleave","Corte frontal orientado ao alvo; alinhar a lâmina à direção real do golpe.","scythe-reap"],["Executioner's Instinct","Prioriza temporariamente o herói com menor HP percentual; desempate estável.","target-mark"],["Blood Fury","Ao atingir 50% HP, uma vez por encontro, propõe-se +25% ATK SPD básico temporário; duração a calibrar.","blood-nova"]],[["Ravenous Charge","Investida com dano único por alvo no trajeto; respeitar torre e bordas.","dash-dust","ground-slam"],["Bone Gate","Substitui o salto predatório. Portal fixo invoca até 3 esqueletos em 6 s; proposta de cooldown 20 s e máximo 2 portais por encontro. Sem buff vinculado; sem fila de spawn.","portal-summon","portal-idle","grave-rise"]],[["Profane Roots","Raízes em posições fixadas no aviso; sem imobilização no baseline.","vine-snare"],["Corrupted Ground","Área fixa de dano periódico; duração e pulsos a calibrar.","quicksand"],["Rooted Form","Boss imóvel com redução de dano proposta de 35%; duração a calibrar.","petrified"]],[["Abyssal Sting","Perfuração frontal sem deslocamento.","spear-thrust"],["Venom Pool","Área fixa com pulsos de dano, sem veneno vinculado ao herói.","acid-splash","poison-cloud"],["Toxic Aura","Área móvel centrada no boss; dano periódico a heróis próximos, sem acumular pulsos duplicados.","poisoned"],["Burrow","Desaparece brevemente e emerge em posição válida próxima de outro herói; sem dano durante trânsito; duração e elegibilidade a validar.","dig-dirt-clods","dust-puff"]],[["Funeral Bell","Onda circular centrada no boss.","sonic-boom"],["Final Toll","Explosões simultâneas em regiões marcadas.","holy-explosion"],["Iron Sanctuary","Barreira destrutível com HP próprio, sem imunidade total; capacidade e duração a calibrar.","crystal-glow"],["Death Resonance","Onda de dano fixo anunciado ao terminar a barreira; não escala com dano absorvido.","shield-shatter"]],[["Soul Chains","Área fixa centrada na maior concentração de heróis.","spectral-chains"],["Prison of the Damned","Portal de mortos-vivos; baseline de até 4 reforços acumulados em duas resoluções.","portal-summon","portal-idle"],["Soul Attraction","Atrai até três heróis sem escudo; deslocamento curto, destino válido, sem atravessar torre; preservar recovery de movimento.","gravity-well","spectral-chains"],["Soul Protection","Redução de dano vinculada a reforços próprios vivos, proposta de limite 40%; termina quando morrem.","soul-drain"]],[["Fallen Judgment","Ataque frontal; sprite vertical candidata exige ajuste de orientação ou substituição antes de aprovação.","holy-sword-fall"],["Sacred Rupture","Explosões sucessivas em centros fixos; indicar ordem.","holy-smite"],["Broken Halo","Dano anelar; centro e exterior seguros; VFX não pode sugerir dano no centro.","holy-nova"],["Divine Translocation","Teleporte para posição válida da arena; sem dano implícito.","blink-out","teleport-in"],["Divine Stance","Alterna Wrath (+30% ATK, +20% ATK SPD, +15% dano recebido) e Sanctuary (-35% dano recebido, -20% ATK SPD); valores candidatos.","phoenix-burst","purify"]],[["Profane Flames","Áreas fixas de fogo; deduplicar dano por pulso.","ground-flames"],["Inquisition","Marca herói de maior ATK efetivo; impacto apenas no alvo elegível dentro da área fixada.","lock-on-reticle","shadow-explosion"],["Forbidden Ritual","Fenda demoníaca; baseline até 6 reforços acumulados em duas resoluções.","hex-sigil","void-rift"],["Profane Silence","Silencia habilidades especiais de heróis em área, preservando ataques básicos; duração pendente.","silenced","debuff-arrow"],["Dark Blessing","Fortalece grupo limitado de inimigos com atributos simples; marca visível, sem prioridade automática obrigatória.","doom-mark","dark-mist"]],[["Abyssal Meteor","Meteoro em posição aleatória válida, inclusive vazia.","ash-drift","meteor-strike"],["Abyssal Burst","Explosão circular centrada no boss.","lava-burst"],["Abyssal Dominion","Aura móvel de dano periódico; parâmetros pendentes.","burning-aura"],["Hellgate","Ondas finitas de reforços infernais; limites pendentes.","void-rift"],["Infernal Attraction","Atrai heróis antes de Abyssal Burst; distância e elegibilidade pendentes.","void-implosion"],["Demonic Ascension","Direção V2 aprovada: fases a 60% e 25% HP, sem cura ou reset; aura e portais na segunda, fúria e atração na terceira. Parâmetros pendentes.","boss-roar-wave","enrage-flare"]]];const verified={
+  "acid-glob-flight.png": [
+    8,
+    1
+  ],
+  "acid-glob-impact.png": [
+    8,
+    3
+  ],
+  "aoe-circle-loop.png": [
+    8,
+    3
+  ],
+  "arcane-beam.png": [
+    8,
+    1
+  ],
+  "sword-combo.png": [
+    8,
+    2
+  ],
+  "campfire.png": [
+    8,
+    2
+  ],
+  "meteor-strike.png": [
+    8,
+    4
+  ],
+  "fireball-impact-2.png": [
+    8,
+    2
+  ],
+  "waterfall.png": [
+    8,
+    2
+  ],
+  "arrow-flight.png": [
+    8,
+    1
+  ],
+  "alert-exclaim.png": [
+    8,
+    2
+  ],
+  "spear-thrust.png": [
+    8,
+    2
+  ],
+  "dash-dust.png": [
+    8,
+    2
+  ],
+  "holy-sword-fall.png": [
+    8,
+    2
+  ],
+  "frost-breath.png": [
+    8,
+    2
+  ],
+  "shield-bubble.png": [
+    8,
+    2
+  ],
+  "magic-circle.png": [
+    8,
+    3
+  ],
+  "laser-beam.png": [
+    8,
+    1
+  ],
+  "rain.png": [
+    8,
+    3
+  ],
+  "heart-pickup.png": [
+    8,
+    2
+  ],
+  "level-up.png": [
+    8,
+    3
+  ],
+  "time-stop.png": [
+    8,
+    4
+  ],
+  "water-jet.png": [
+    8,
+    3
+  ],
+  "void-rift.png": [
+    8,
+    3
+  ],
+  "candle-flame.png": [
+    8,
+    2
+  ],
+  "aoe-line-warn.png": [
+    8,
+    3
+  ],
+  "dust-motes.png": [
+    8,
+    4
+  ],
+  "fog-bank.png": [
+    8,
+    15
+  ],
+  "cloud-drift.png": [
+    8,
+    12
+  ],
+  "rising-embers.png": [
+    8,
+    4
+  ],
+  "snowfall.png": [
+    8,
+    12
+  ],
+  "underwater-caustics.png": [
+    8,
+    3
+  ],
+  "sunbeams.png": [
+    8,
+    4
+  ],
+  "sleep.png": [
+    8,
+    4
+  ],
+  "resurrect.png": [
+    8,
+    3
+  ],
+  "implosion.png": [
+    8,
+    4
+  ],
+  "freeze-encase.png": [
+    8,
+    3
+  ],
+  "fireball-flight.png": [
+    6,
+    1
+  ],
+  "ice-shard-flight.png": [
+    6,
+    1
+  ],
+  "shadow-bolt-flight.png": [
+    6,
+    1
+  ],
+  "teleport-beam.png": [
+    8,
+    2
+  ],
+  "water-bolt-flight.png": [
+    6,
+    1
+  ],
+  "dagger-slash.png": [
+    7,
+    1
+  ]
+};
+const cache=new Map(),DEFAULT_FPS=12,key="ashen-souls-vfx-2-0-layout-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}const url=f=>"vfx-2.0/"+encodeURIComponent(f);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const integer=(v,defaultValue,min,max)=>Number.isFinite(+v)?clamp(Math.round(+v),min,max):defaultValue;
+function loadImage(f){return new Promise((resolve,reject)=>{const img=new Image();img.decoding="async";img.onload=()=>resolve(img);img.onerror=reject;img.src=url(f)})}
+function sample(img){
+ const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),sw=Math.max(1,Math.round(w*s)),sh=Math.max(1,Math.round(h*s));
+ const c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);const data=x.getImageData(0,0,sw,sh).data;
+ const px=new Float64Array(sw),py=new Float64Array(sh),sat=new Uint32Array((sw+1)*(sh+1)),stride=sw+1;
+ for(let y=0;y<sh;y++){let sum=0;for(let z=0;z<sw;z++){const a=data[(y*sw+z)*4+3];px[z]+=a;py[y]+=a;sum+=a>0?1:0;sat[(y+1)*stride+z+1]=sat[y*stride+z+1]+sum}}
+ return {sw,sh,px,py,sat};
+}
+function estimateAxis(proj,original){
+ const len=proj.length,mean=proj.reduce((a,b)=>a+b,0)/len;if(!mean)return 1;
+ const max=Math.max(...proj);let best=1,scoreBest=-Infinity;
+ for(let n=1;n<=Math.min(40,Math.floor(original/8));n++){
+  if(original%n!==0)continue;
+  const step=len/n;if(step<4)continue;
+  const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Float64Array(bins);let boundary=0,low=0,nonempty=0;
+  for(let i=0;i<len;i++){const p=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[p]+=proj[i];counts[p]++}
+  for(let p=0;p<bins;p++)phase[p]/=counts[p]||1;
+  const peak=Math.max(...phase),avg=phase.reduce((a,b)=>a+b,0)/bins;
+  const phaseVar=phase.reduce((a,b)=>a+(b-avg)**2,0)/bins;
+  const varAll=proj.reduce((a,b)=>a+(b-mean)**2,0)/len;
+  let corr=0,den=0,lag=Math.round(step);
+  for(let i=0;i+lag<len;i++){corr+=(proj[i]-mean)*(proj[i+lag]-mean);den+=((proj[i]-mean)**2+(proj[i+lag]-mean)**2)/2}
+  for(let j=1;j<n;j++){const k=Math.round(j*step);let v=Infinity;for(let d=-1;d<=1;d++)v=Math.min(v,proj[clamp(k+d,0,len-1)]);boundary+=v/mean;if(v<mean*.25)low++}
+  for(let j=0;j<n;j++){let mass=0;for(let i=Math.floor(j*step);i<Math.floor((j+1)*step);i++)mass+=proj[i];if(mass>mean*step*.025)nonempty++}
+  // Favor repeated phases with clear boundaries; do not reward empty subdivisions.
+  const edge=n>1?boundary/(n-1):1,clear=n>1?low/(n-1):0;
+  const phases=peak>0?(phase[0]+phase[bins-1])/(2*peak):1;
+  const coherence=varAll?phaseVar/varAll:0;
+  let score=1.5*coherence+.75*(den?corr/den:0)+.65*clear-.9*edge-.5*phases-.9*(1-nonempty/n)+.08*Math.log(n);
+  if(n===1)score-=1.6;if(original/n%4===0)score+=.12;
+  if(score>scoreBest){scoreBest=score;best=n}
+ }
+ return best;
+}
+function occupancy(s,c,r,i){
+ const x=i%c,y=Math.floor(i/c),x0=Math.round(x*s.sw/c),x1=Math.round((x+1)*s.sw/c),y0=Math.round(y*s.sh/r),y1=Math.round((y+1)*s.sh/r),stride=s.sw+1,a=s.sat;
+ return a[y1*stride+x1]-a[y0*stride+x1]-a[y1*stride+x0]+a[y0*stride+x0];
+}
+function valid(m,w,h){return m&&Number.isInteger(m.cols)&&Number.isInteger(m.rows)&&Number.isInteger(m.frames)&&m.cols>=1&&m.rows>=1&&m.cols<=40&&m.rows<=40&&w%m.cols===0&&h%m.rows===0&&m.frames>=1&&m.frames<=m.cols*m.rows}
+function detectRows(s,w,h,cols){
+ const p=s.py,len=p.length,mean=p.reduce((a,b)=>a+b,0)/len;
+ if(!mean)return 1;
+ const variance=p.reduce((a,b)=>a+(b-mean)**2,0)/len;
+ const cw=w/cols;let best=1,bestScore=-Infinity;
+ for(let r=1;r<=Math.min(8,Math.floor(h/8));r++){
+  if(h%r!==0)continue;
+  const step=len/r,cellH=h/r;
+  const aspect=Math.log(cellH/cw);
+  const aspectPenalty=.13*Math.max(0,Math.abs(aspect)-.45)**2;
+  let score=-aspectPenalty;
+  if(r===1){score+=.36;}
+  else{
+   let seams=0,clear=0;
+   for(let j=1;j<r;j++){const k=Math.round(j*step);const a=p[clamp(k-1,0,len-1)],b=p[clamp(k,0,len-1)];const v=(a+b)/2/mean;seams+=v;clear+=v<.2?1:0;}
+   seams/=r-1;clear/=r-1;
+   const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Uint32Array(bins);
+   for(let i=0;i<len;i++){const z=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[z]+=p[i];counts[z]++}
+   for(let i=0;i<bins;i++)phase[i]/=counts[i]||1;
+   const phaseMean=phase.reduce((a,b)=>a+b,0)/bins,phaseVar=phase.reduce((a,b)=>a+(b-phaseMean)**2,0)/bins;
+   let corr=0,den=0,lag=Math.round(step);
+   for(let i=0;i+lag<len;i++){corr+=(p[i]-mean)*(p[i+lag]-mean);den+=((p[i]-mean)**2+(p[i+lag]-mean)**2)/2}
+   let occupiedRows=0,emptyInside=0,lastOccupied=-1;
+   for(let j=0;j<r;j++){let mass=0;for(let i=0;i<cols;i++)mass+=occupancy(s,cols,r,j*cols+i);if(mass>0){occupiedRows++;lastOccupied=j}}
+   for(let i=0;i<(lastOccupied+1)*cols;i++)if(!occupancy(s,cols,r,i))emptyInside++;
+   const partialPenalty=lastOccupied>0?Math.max(0,emptyInside-(cols-1))/(cols*r):0;
+   score+=.65*clear-.55*Math.min(2,seams)+.85*(variance?phaseVar/variance:0)+.5*(den?corr/den:0)-.6*(1-occupiedRows/r)-.45*partialPenalty-.06*Math.log(r);
+   if(cellH%2===0)score+=.08;
+  }
+  if(score>bestScore){bestScore=score;best=r}
+ }
+ return best;
+}
+function detect(f,img){
+ const w=img.naturalWidth,h=img.naturalHeight;const s=sample(img);
+ const defaultCols=w%8===0?8:estimateAxis(s.px,w);
+ let [cols,rows]=verified[f]||[defaultCols,detectRows(s,w,h,defaultCols)],frames=cols*rows;
+ // Preserve internal transparent frames; remove only empty trailing cells.
+ while(frames>1&&!occupancy(s,cols,rows,frames-1))frames--;
+ let m={cols,rows,frames,fps:DEFAULT_FPS,source:verified[f]?"Grade de referência":"Grade estimada automaticamente (ajustável)"};
+ if(valid(saved[f],w,h))m={...saved[f],fps:integer(saved[f].fps,DEFAULT_FPS,1,60),source:"Ajuste salvo"};
+ cache.set(f,m);return m;
+}
+function getMeta(f,img){return cache.get(f)||detect(f,img)}
+function draw(canvas,img,m,i,scale="fit"){
+ const ctx=canvas.getContext("2d"),w=img.naturalWidth/m.cols,h=img.naturalHeight/m.rows,W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
+ const factor=scale==="fit"?Math.min(W/w,H/h)*.9:Number(scale);
+ const dw=w*factor,dh=h*factor;
+ ctx.drawImage(img,(i%m.cols)*w,Math.floor(i/m.cols)*h,w,h,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);
+}
+let demoSerial=0;function mountVarkhan(){const root=document.getElementById("varkhan-scenes");if(!root)return;const token=++demoSerial;const configs=[["Crimson Cleave","scythe-reap.png"],["Executioner's Instinct","target-mark.png"],["Blood Fury","blood-nova.png"]];let start=performance.now();const boss=new Image();boss.src="mobs/bosses/varkhan.png";const scenes=configs.map(([name,f])=>{const a=document.createElement("article"),h=document.createElement("h3"),c=document.createElement("canvas"),p=document.createElement("p");h.textContent=name;c.width=360;c.height=240;c.style.cssText="width:100%;background:#171417;image-rendering:pixelated";p.textContent="Carregando sprite…";a.append(h,c,p);root.append(a);const o={c,p,f,img:null,m:null};loadImage(f).then(img=>{o.img=img;o.m=getMeta(f,img);p.textContent=o.m.frames+" frames · "+o.m.source}).catch(()=>p.textContent="Sprite indisponível");return o});document.getElementById("varkhan-replay").onclick=()=>start=performance.now();function tick(now){if(token!==demoSerial||!root.isConnected)return;const t=((now-start)/1000)%5;scenes.forEach((o,i)=>{const ctx=o.c.getContext("2d");ctx.clearRect(0,0,360,240);ctx.imageSmoothingEnabled=false;ctx.fillStyle="#292321";ctx.fillRect(0,174,360,66);const bx=i===1?105+Math.min(65,Math.max(0,t-1)*22):105;const by=160;if(boss.complete&&boss.naturalWidth){const w=72*boss.naturalWidth/boss.naturalHeight;ctx.drawImage(boss,bx-w/2,by-72,w,72);if(i===2&&t>1.6){ctx.save();ctx.globalAlpha=.16+.12*Math.sin(t*8);ctx.globalCompositeOperation="source-atop";ctx.fillStyle="#ff2525";ctx.fillRect(bx-w/2,by-72,w,72);ctx.restore()}}for(const [x,y] of [[220,150],[265,182]]){ctx.fillStyle="#a6a6a6";ctx.fillRect(x-7,y-22,14,22);ctx.fillStyle="#392929";ctx.fillRect(x-14,y-30,28,3);ctx.fillStyle="#b94747";ctx.fillRect(x-14,y-30,x===220?8:24,3)}if(i===0&&t<1.5){ctx.fillStyle="#a52b3538";ctx.fillRect(130,90,125,90);ctx.strokeStyle="#bc4a4a";ctx.strokeRect(130,90,125,90)}if(o.img&&o.m){const m=o.m,w=o.img.naturalWidth/m.cols,h=o.img.naturalHeight/m.rows;let elapsed=i===0?t-1.5:i===1?t-.5:t-1;let frame=Math.floor(elapsed*12);if(i===1&&frame>=0)frame%=m.frames;if(frame>=0&&frame<m.frames){const size=i===1?42:i===0?140:150,k=size/Math.max(w,h),x=i===0?185:i===1?220:bx,y=i===1?105:125;ctx.drawImage(o.img,(frame%m.cols)*w,Math.floor(frame/m.cols)*h,w,h,x-w*k/2,y-h*k/2,w*k,h*k)}}});requestAnimationFrame(tick)}requestAnimationFrame(tick)}let timer;const nav=document.getElementById('nav'),detail=document.getElementById('detail');function show(i){clearTimeout(timer);const b=data[i];nav.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));const reward={lesser:'5 Hero Souls · 10 Ashes · Common Contract',greater:'10 Hero Souls · 10 Ashes · Rare Contract · possível relíquia',supreme:'15 Hero Souls · 10 Ashes · Epic Contract',final:'25 Hero Souls · 20 Ashes · sem contrato ou relíquia'};detail.innerHTML='<section><small>'+b.tier.toUpperCase()+' · Depth '+b.depth+' (catálogo V2)</small><h2>'+b.name+'</h2><p>'+b.title+'</p><div class="hero"><div><div class="sprite"><img src="'+b.image+'" alt="Asset oficial de '+b.name+'" onerror="this.alt=\'Asset indisponível\'"></div><small>Asset oficial estático; animações e recortes de spritesheet pendentes de validação.</small></div><dl>'+[['HP',b.hp],['ATK',b.attack],['Attack interval',b.interval+' s'],['Move speed',b.speed],['Reach',b.reach+' px'],['Visual scale',b.visual_scale+'×'],['Minimum energy',b.minimum_max_energy]].map(x=>'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>').join('')+'</dl></div></section><section><h2>Special Skills</h2>'+b.skills.map((s,k)=>'<article><h3>'+s[0]+'</h3><table>'+['Dano','Geometria','Telegraph','Execução','Recovery','Cooldown'].map((n,j)=>'<tr><th>'+n+'</th><td>'+s[j+1]+'</td></tr>').join('')+'</table><p><button data-skill="'+k+'">Demonstrar telegraph</button></p></article>').join('')+'<div class="arena" id="arena" aria-label="Diagrama conceitual de área de efeito"><div class="bossdot"></div></div><p id="labstatus" class="muted">Demonstração esquemática, não simulação de combate nem VFX aprovado.</p></section><section><h2>Rewards & validation</h2><p>'+reward[b.tier]+'</p><p>Baseline histórico. XP coletiva +10 na baixa elegível; recompensa única. Implementação V2 e animações/VFX individuais: pendentes de validação.</p></section>';detail.insertAdjacentHTML('beforeend','<section><h2>Mechanics & VFX Library</h2><p>Direção de mecânicas V2 aprovada em 20/12/2026; VFX candidatos, parâmetros e runtime pendentes. Spritesheets originais completos, não animações validadas. A ordem dos assets indica a sequência candidata; efeitos persistentes precisam de loop e escala próprios.</p>'+mechanics[i].map(m=>'<article class="mechanic"><div class="status">'+(b.skills.some(s=>s[0]===m[0])?'Skill histórica · VFX proposto':m[0]==='Bone Gate'?'Direção aprovada · parâmetros propostos':'Mecânica V2 aprovada · VFX candidato')+'</div><h3>'+m[0]+'</h3><p>'+m[1]+'</p><div class="fxgrid">'+m.slice(2).map(f=>'<div class="fxcard"><a href="vfx-2.0/'+f+'.png" target="_blank" rel="noopener"><img loading="lazy" src="vfx-2.0/'+f+'.png" alt="Spritesheet '+f+'">'+f.replaceAll('-',' ')+' ↗</a></div>').join('')+'</div></article>').join('')+'<p class="muted">Validar frames, FPS, orientação, âncora, escala e correspondência entre telegraph e hit antes de implementar. Sem alteração de runtime.</p></section>');if(i===0){detail.insertAdjacentHTML("beforeend","<section id=\"varkhan-demo\"><h2>Varkhan — demonstração visual aprovada</h2><p>Seleção de assets aprovada; composição e timing ilustrativos, não runtime.</p><div id=\"varkhan-scenes\" style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px\"></div><button id=\"varkhan-replay\">Reproduzir novamente</button><p>Crimson Cleave: Scythe Reap · Executioner's Instinct: Target Mark · Blood Fury: Blood Nova + pulsação vermelha.</p></section>");mountVarkhan()}detail.querySelectorAll('[data-skill]').forEach(btn=>btn.onclick=()=>{clearTimeout(timer);const s=b.skills[Number(btn.dataset.skill)],a=document.getElementById('arena'),g=s[2].toLowerCase();a.innerHTML='<div class="zone '+(g.includes('anel')?'ring':g.includes('círculo')?'round':g.includes('frontal')?'front':'')+'"></div><div class="bossdot"></div>';document.getElementById('labstatus').textContent=s[0]+' — aviso esquemático: '+s[3];timer=setTimeout(()=>{a.querySelector('.zone').classList.add('hit');document.getElementById('labstatus').textContent='Impacto ilustrativo; geometria e sequência completas ainda não validadas.'},parseFloat(s[3].replace(',','.'))*1000)})}data.forEach((b,i)=>{const x=document.createElement('button');x.textContent=String(i+1).padStart(2,'0')+' · '+b.name;x.onclick=()=>show(i);nav.append(x)});show(0);</script></html>
