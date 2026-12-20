@@ -1,0 +1,264 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field Skills Lab — Ashen Souls V2</title><style>:root{color-scheme:dark;--bg:#141418;--panel:#242329;--line:#49434a;--gold:#dfc38d;--muted:#b8b3aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8e2d2;font:15px/1.5 system-ui}main{max-width:1400px;margin:auto;padding:32px clamp(16px,4vw,56px)}a{color:var(--gold)}h1,h2,h3{font-family:Georgia,serif;color:var(--gold)}h1{font-size:clamp(36px,5vw,62px);margin:12px 0}h2{border-bottom:1px solid var(--line);padding-bottom:10px}.note,article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}button,input,select{font:inherit;color:inherit;background:#19181e;border:1px solid var(--line);border-radius:6px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}article h3{margin:8px 0;font-size:23px}.tag{display:inline-block;border:1px solid #806c48;color:var(--gold);font-size:11px;padding:3px 7px;border-radius:4px;margin:2px}.sprites{display:flex;flex-wrap:wrap;gap:8px}.sprite{flex:1;min-width:90px;text-align:center;font-size:11px;overflow-wrap:anywhere}.sprite canvas{width:100%;height:100px;background:#101015;object-fit:contain;image-rendering:pixelated}.arena{width:100%;aspect-ratio:16/9;background:#101015;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px}dl{display:grid;grid-template-columns:100px 1fr;gap:6px;margin:12px 0}dt,small{color:var(--muted)}dd{margin:0}section{margin:32px 0}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}footer{color:var(--muted)}</style></head><body><main><a href="../">← Master GDD</a> · <a href="../vfx-2.0/">VFX 2.0</a> · <a href="https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/thematic-card-field-skills.md">Especificação V2</a><h1>Field Skills Lab</h1><p>14 classes · 70 cartas · proposta experimental V2</p><div class="note">Valores ilustrativos, não aprovados. ATK = ataque do herói da classe da carta no momento da ativação; HP = vida máxima do alvo. Cura e escudos não ressuscitam. Dano total não se multiplica por sobreposição visual. Chefes não são executados. Buffs de mesma origem renovam duração, não acumulam. Área é fração da arena de referência, independente do zoom. Simulação visual esquemática, não runtime Godot. Custos provisórios I–V: 1/1/2/3/3, capacidade inicial 3. Knight I–III preservados no runtime até aprovação.</div><div class="toolbar"><input id="search" placeholder="Buscar habilidade ou VFX"><select id="class"><option value="">Todas as classes</option></select><select id="filter"><option value="">Todas as habilidades</option><option value="component">Skill Componentizada</option><option value="support">Suporte coletivo</option></select><span id="count"></span></div><div id="list"></div><footer>Sprites originais VFX 2.0 · grade de referência ou estimada automaticamente · parâmetros sujeitos a validação.</footer></main><script>const rows=[{"cls":"Alchemist","rank":1,"name":"Acid Rain","fx":["acid-splash"],"area":"25","duration":1,"rules":"Dano: 100% ATK, uma vez","desc":"Ácido em toda a região"},{"cls":"Alchemist","rank":2,"name":"Toxic Cloud","fx":["poison-cloud"],"area":"25","duration":5,"rules":"Dano: 25% ATK/s, 5 pulsos","desc":"Nuvem de dano periódico"},{"cls":"Alchemist","rank":3,"name":"Combat Elixir","fx":["alchemy-bubbles","power-up-aura"],"area":"H","duration":6,"rules":"ATK +15%; ATK SPD +10%","desc":"Fortalece todos os heróis"},{"cls":"Alchemist","rank":4,"name":"Chain Reaction","fx":["cluster-bomb"],"area":"50","duration":2,"rules":"Dano: 130% ATK total","desc":"Explosões em sequência"},{"cls":"Alchemist","rank":5,"name":"Chemical Catastrophe","fx":["toxic-explosion"],"area":"75","duration":2,"rules":"Dano: 160% ATK total","desc":"Reação química massiva"},{"cls":"Archer","rank":1,"name":"Arrow Volley","fx":["arrow-flight","arrow-impact"],"area":"25","duration":1,"rules":"Dano: 100% ATK total","desc":"Saraivada regional"},{"cls":"Archer","rank":2,"name":"Piercing Barrage","fx":["arrow-flight","arrow-impact"],"area":"25","duration":1,"rules":"Dano: 120% ATK total","desc":"Faixas perfurantes"},{"cls":"Archer","rank":3,"name":"Crossfire","fx":["arrow-flight","arrow-impact"],"area":"50","duration":2,"rules":"Dano: 120% ATK total","desc":"Flechas de direções opostas"},{"cls":"Archer","rank":4,"name":"Endless Volley","fx":["arrow-flight","arrow-impact"],"area":"50","duration":4,"rules":"Dano: 40% ATK/s, 4 pulsos","desc":"Ondas de flechas"},{"cls":"Archer","rank":5,"name":"Skyfall","fx":["arrow-flight","arrow-impact"],"area":"100","duration":3,"rules":"Dano: 150% ATK total","desc":"Chuva global de flechas"},{"cls":"Assassin","rank":1,"name":"Shadow Blades","fx":["shadow-claw"],"area":"25","duration":1,"rules":"Dano: 110% ATK","desc":"Cortes sombrios"},{"cls":"Assassin","rank":2,"name":"Veil of Shadows","fx":["cloak-shimmer"],"area":"H","duration":5,"rules":"Dano recebido −15%","desc":"Proteção coletiva"},{"cls":"Assassin","rank":3,"name":"Mass Execution","fx":["quickdraw-slash","blood-slash"],"area":"50","duration":1,"rules":"Executa comuns com HP ≤15%; demais: 60% ATK","desc":"Execução regional"},{"cls":"Assassin","rank":4,"name":"Phantom Assault","fx":["shadow-step","dagger-slash"],"area":"75","duration":2,"rules":"Dano: 130% ATK total","desc":"Cortes em sequência"},{"cls":"Assassin","rank":5,"name":"Death's Judgment","fx":["shadow-explosion"],"area":"100","duration":2,"rules":"Executa comuns com HP ≤20%; demais: 100% ATK","desc":"Julgamento global"},{"cls":"Barbarian","rank":1,"name":"Savage Cleave","fx":["axe-smear"],"area":"25","duration":1,"rules":"Dano: 120% ATK","desc":"Cortes brutais"},{"cls":"Barbarian","rank":2,"name":"War Cry","fx":["berserk","enrage-flare"],"area":"H","duration":6,"rules":"ATK +20%","desc":"Fortalece todos os heróis"},{"cls":"Barbarian","rank":3,"name":"Whirlwind","fx":["spin-slash"],"area":"25","duration":4,"rules":"Dano: 40% ATK/s, 4 pulsos","desc":"Turbilhão regional"},{"cls":"Barbarian","rank":4,"name":"Earthbreaker","fx":["fissure"],"area":"50","duration":1.5,"rules":"Dano: 150% ATK","desc":"Ruptura do solo"},{"cls":"Barbarian","rank":5,"name":"Cataclysm","fx":["ground-slam","shockwave-ring"],"area":"100","duration":2,"rules":"Dano: 160% ATK","desc":"Terremoto global"},{"cls":"Bard","rank":1,"name":"Song of Courage","fx":["music-notes"],"area":"H","duration":6,"rules":"ATK +15%","desc":"Canção coletiva"},{"cls":"Bard","rank":2,"name":"Quick Tempo","fx":["haste"],"area":"H","duration":6,"rules":"ATK SPD +20%","desc":"Acelera ataques básicos"},{"cls":"Bard","rank":3,"name":"Resonant Wave","fx":["sonic-boom"],"area":"50","duration":1.5,"rules":"Dano: 100% ATK","desc":"Ondas sonoras"},{"cls":"Bard","rank":4,"name":"Anthem of Valor","fx":["power-up-aura"],"area":"H","duration":8,"rules":"ATK +15%; dano recebido −15%","desc":"Fortalecimento coletivo"},{"cls":"Bard","rank":5,"name":"Symphony of War","fx":["music-notes","buff-arrow"],"area":"H","duration":8,"rules":"ATK +20%; ATK SPD +20%; Skill CDR +15%","desc":"Sinfonia coletiva"},{"cls":"Cleric","rank":1,"name":"Prayer of Healing","fx":["heal-plus"],"area":"H","duration":1,"rules":"Cura imediata: 12% HP máximo","desc":"Cura todos os heróis"},{"cls":"Cleric","rank":2,"name":"Divine Blessing","fx":["blessed"],"area":"H","duration":6,"rules":"Cura imediata: 10% HP máximo; ATK +15% por 6 s","desc":"Cura e fortalece"},{"cls":"Cleric","rank":3,"name":"Sacred Ground","fx":["sanctuary"],"area":"50","duration":6,"rules":"Cura: 3% HP máximo/s, 6 pulsos","desc":"Cura aliados dentro da região"},{"cls":"Cleric","rank":4,"name":"Greater Restoration","fx":["holy-heal"],"area":"H","duration":1,"rules":"Cura: 20% HP máximo; mais ferido +15 pontos percentuais","desc":"Cura coletiva prioritária"},{"cls":"Cleric","rank":5,"name":"Divine Grace","fx":["angel-feathers","regen-aura"],"area":"H","duration":6,"rules":"Cura imediata: 20%; mais 3% HP máximo/s por 6 s","desc":"Cura e regeneração"},{"cls":"Druid","rank":1,"name":"Thorn Field","fx":["thorn-wall"],"area":"25","duration":1,"rules":"Dano: 100% ATK","desc":"Espinhos regionais"},{"cls":"Druid","rank":2,"name":"Nature's Embrace","fx":["bloom-heal"],"area":"H","duration":6,"rules":"Cura: 3% HP máximo/s, 6 pulsos","desc":"Regeneração coletiva"},{"cls":"Druid","rank":3,"name":"Wild Growth","fx":["sprout-burst"],"area":"50","duration":5,"rules":"Dano: 20% ATK/s; cura: 2% HP máximo/s, 5 pulsos","desc":"Cura e dano regionais"},{"cls":"Druid","rank":4,"name":"Wrath of Nature","fx":["earth-spike"],"area":"75","duration":2,"rules":"Dano: 140% ATK total","desc":"Espinhos em sequência"},{"cls":"Druid","rank":5,"name":"Ancient Awakening","fx":["leaf-storm","nature-cast"],"area":"100","duration":6,"rules":"Dano: 20% ATK/s; cura: 2% HP máximo/s, 6 pulsos","desc":"Tempestade e regeneração"},{"cls":"Fire Mage","rank":1,"name":"Flame Burst","fx":["fire-nova"],"area":"25","duration":1,"rules":"Dano: 120% ATK","desc":"Explosões regionais"},{"cls":"Fire Mage","rank":2,"name":"Burning Ground","fx":["ground-flames"],"area":"25","duration":5,"rules":"Dano: 30% ATK/s, 5 pulsos","desc":"Solo incendiado"},{"cls":"Fire Mage","rank":3,"name":"Pillars of Fire","fx":["fire-pillar"],"area":"50","duration":2,"rules":"Dano: 150% ATK total","desc":"Pilares distribuídos"},{"cls":"Fire Mage","rank":4,"name":"Inferno","fx":["fire-tornado"],"area":"75","duration":5,"rules":"Dano: 35% ATK/s, 5 pulsos","desc":"Tornados de fogo"},{"cls":"Fire Mage","rank":5,"name":"Meteor Storm","fx":["meteor-shadow","meteor-strike"],"area":"75","duration":3,"rules":"Dano: 200% ATK total","desc":"Impactos escalonados"},{"cls":"Guardian","rank":1,"name":"Shared Guard","fx":["block-guard"],"area":"H","duration":6,"rules":"Dano recebido −20%","desc":"Defesa coletiva"},{"cls":"Guardian","rank":2,"name":"Bubble Shield","fx":["bubble-shield"],"area":"H","duration":6,"rules":"Escudo: 20% HP máximo por herói","desc":"Escudos coletivos"},{"cls":"Guardian","rank":3,"name":"Tower Bastion","fx":["barrier-block"],"area":"T","duration":7,"rules":"Escudo: 15% HP máximo por alvo","desc":"Protege torre e heróis"},{"cls":"Guardian","rank":4,"name":"Guardian's Oath","fx":["shield-bubble"],"area":"H","duration":8,"rules":"Alvo: escudo 35% HP por 8 s; demais 15% por 4 s","desc":"Proteção prioritária"},{"cls":"Guardian","rank":5,"name":"Unbreakable Bastion","fx":["energy-shield"],"area":"T","duration":10,"rules":"Escudo: 30% HP máximo por alvo","desc":"Proteção reforçada"},{"cls":"Knight","rank":1,"name":"Blade Wave","fx":["greatsword-sweep"],"area":"25","duration":1,"rules":"Dano: 110% ATK","desc":"Ondas de cortes"},{"cls":"Knight","rank":2,"name":"Rallying Guard","fx":["block-guard","buff-arrow"],"area":"H","duration":6,"rules":"ATK +10%; dano recebido −15%","desc":"Ofensiva e defesa"},{"cls":"Knight","rank":3,"name":"Sword Storm","fx":["sword-combo"],"area":"50","duration":2,"rules":"Dano: 130% ATK total","desc":"Sequência de cortes"},{"cls":"Knight","rank":4,"name":"Royal Offensive","fx":["wind-slash-wave"],"area":"75","duration":2,"rules":"Dano: 140% ATK total","desc":"Ondas de lâminas"},{"cls":"Knight","rank":5,"name":"King's Judgment","fx":["quickdraw-slash","shockwave-ring"],"area":"100","duration":2,"rules":"Dano: 150% ATK total","desc":"Cortes globais"},{"cls":"Lancer","rank":1,"name":"Spear Line","fx":["spear-thrust"],"area":"25","duration":1,"rules":"Dano: 120% ATK","desc":"Faixa perfurante"},{"cls":"Lancer","rank":2,"name":"Piercing Formation","fx":["spear-thrust","rapier-flurry"],"area":"25","duration":1.5,"rules":"Dano: 140% ATK total","desc":"Faixas paralelas"},{"cls":"Lancer","rank":3,"name":"Crossed Lances","fx":["wind-slash-wave"],"area":"50","duration":2,"rules":"Dano: 140% ATK total","desc":"Corredores cruzados"},{"cls":"Lancer","rank":4,"name":"Lance Barrage","fx":["spear-thrust"],"area":"50","duration":4,"rules":"Dano: 40% ATK/s, 4 pulsos","desc":"Ondas de estocadas"},{"cls":"Lancer","rank":5,"name":"Heaven's Spears","fx":["wind-blade","shock-lines"],"area":"75","duration":2,"rules":"Dano: 170% ATK total","desc":"Formação espectral"},{"cls":"Mage","rank":1,"name":"Arcane Burst","fx":["arcane-burst"],"area":"25","duration":1,"rules":"Dano: 110% ATK","desc":"Explosões arcanas"},{"cls":"Mage","rank":2,"name":"Chain Lightning","fx":["chain-lightning"],"area":"50","duration":2,"rules":"Dano: 130% ATK total","desc":"Correntes regionais"},{"cls":"Mage","rank":3,"name":"Arcane Convergence","fx":["arcane-beam"],"area":"50","duration":2,"rules":"Dano: 150% ATK total","desc":"Feixes múltiplos"},{"cls":"Mage","rank":4,"name":"Arcane Rain","fx":["arcane-rain"],"area":"75","duration":4,"rules":"Dano: 40% ATK/s, 4 pulsos","desc":"Chuva arcana"},{"cls":"Mage","rank":5,"name":"Arcane Singularity","fx":["void-implosion"],"area":"75","duration":2,"rules":"Dano: 180% ATK total","desc":"Implosões distribuídas"},{"cls":"Necromancer","rank":1,"name":"Bone Field","fx":["bone-spike-erupt"],"area":"25","duration":1,"rules":"Dano: 110% ATK","desc":"Espinhos de ossos"},{"cls":"Necromancer","rank":2,"name":"Raise Dead","fx":["grave-rise"],"area":"50","duration":12,"rules":"Invoca 3 esqueletos por 12 s","desc":"Invocação regional"},{"cls":"Necromancer","rank":3,"name":"Soul Harvest","fx":["soul-harvest"],"area":"50","duration":2,"rules":"Dano: 100% ATK; cura 1% HP máximo por inimigo atingido, máximo 15% por herói","desc":"Dano e cura coletiva"},{"cls":"Necromancer","rank":4,"name":"Army of the Dead","fx":["necro-summon-circle"],"area":"100","duration":15,"rules":"Invoca 6 esqueletos por 15 s","desc":"Invocação em setores"},{"cls":"Necromancer","rank":5,"name":"Death's Dominion","fx":["dark-mist","shadow-tendrils","grave-rise"],"area":"75","duration":8,"rules":"Dano: 20% ATK/s por 8 s; invoca 4 esqueletos por 8 s","desc":"Dano e invocação"},{"cls":"Paladin","rank":1,"name":"Sacred Strike","fx":["holy-smite"],"area":"25","duration":1,"rules":"Dano: 110% ATK","desc":"Golpes sagrados"},{"cls":"Paladin","rank":2,"name":"Divine Protection","fx":["halo-crown"],"area":"H","duration":6,"rules":"Dano recebido −20%","desc":"Proteção coletiva"},{"cls":"Paladin","rank":3,"name":"Sacred Explosion","fx":["holy-explosion"],"area":"50","duration":1.5,"rules":"Dano: 140% ATK","desc":"Explosões sagradas"},{"cls":"Paladin","rank":4,"name":"Divine Judgment","fx":["holy-sword-fall"],"area":"75","duration":2,"rules":"Dano: 160% ATK total","desc":"Espadas celestiais"},{"cls":"Paladin","rank":5,"name":"Heaven's Wrath","fx":["divine-beam","holy-nova"],"area":"100","duration":6,"rules":"Dano imediato: 140% ATK; dano recebido −15% por 6 s","desc":"Julgamento e proteção"}];const verified={
+  "acid-glob-flight.png": [
+    8,
+    1
+  ],
+  "acid-glob-impact.png": [
+    8,
+    3
+  ],
+  "aoe-circle-loop.png": [
+    8,
+    3
+  ],
+  "arcane-beam.png": [
+    8,
+    1
+  ],
+  "sword-combo.png": [
+    8,
+    2
+  ],
+  "campfire.png": [
+    8,
+    2
+  ],
+  "meteor-strike.png": [
+    8,
+    4
+  ],
+  "fireball-impact-2.png": [
+    8,
+    2
+  ],
+  "waterfall.png": [
+    8,
+    2
+  ],
+  "arrow-flight.png": [
+    8,
+    1
+  ],
+  "alert-exclaim.png": [
+    8,
+    2
+  ],
+  "spear-thrust.png": [
+    8,
+    2
+  ],
+  "dash-dust.png": [
+    8,
+    2
+  ],
+  "holy-sword-fall.png": [
+    8,
+    2
+  ],
+  "frost-breath.png": [
+    8,
+    2
+  ],
+  "shield-bubble.png": [
+    8,
+    2
+  ],
+  "magic-circle.png": [
+    8,
+    3
+  ],
+  "laser-beam.png": [
+    8,
+    1
+  ],
+  "rain.png": [
+    8,
+    3
+  ],
+  "heart-pickup.png": [
+    8,
+    2
+  ],
+  "level-up.png": [
+    8,
+    3
+  ],
+  "time-stop.png": [
+    8,
+    4
+  ],
+  "water-jet.png": [
+    8,
+    3
+  ],
+  "void-rift.png": [
+    8,
+    3
+  ],
+  "candle-flame.png": [
+    8,
+    2
+  ],
+  "aoe-line-warn.png": [
+    8,
+    3
+  ],
+  "dust-motes.png": [
+    8,
+    4
+  ],
+  "fog-bank.png": [
+    8,
+    15
+  ],
+  "cloud-drift.png": [
+    8,
+    12
+  ],
+  "rising-embers.png": [
+    8,
+    4
+  ],
+  "snowfall.png": [
+    8,
+    12
+  ],
+  "underwater-caustics.png": [
+    8,
+    3
+  ],
+  "sunbeams.png": [
+    8,
+    4
+  ],
+  "sleep.png": [
+    8,
+    4
+  ],
+  "resurrect.png": [
+    8,
+    3
+  ],
+  "implosion.png": [
+    8,
+    4
+  ],
+  "freeze-encase.png": [
+    8,
+    3
+  ],
+  "fireball-flight.png": [
+    6,
+    1
+  ],
+  "ice-shard-flight.png": [
+    6,
+    1
+  ],
+  "shadow-bolt-flight.png": [
+    6,
+    1
+  ],
+  "teleport-beam.png": [
+    8,
+    2
+  ],
+  "water-bolt-flight.png": [
+    6,
+    1
+  ],
+  "dagger-slash.png": [
+    7,
+    1
+  ]
+};
+const cache=new Map(),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let saved={};const DEFAULT_FPS=12;function sample(img){
+ const w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),sw=Math.max(1,Math.round(w*s)),sh=Math.max(1,Math.round(h*s));
+ const c=document.createElement("canvas");c.width=sw;c.height=sh;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);const data=x.getImageData(0,0,sw,sh).data;
+ const px=new Float64Array(sw),py=new Float64Array(sh),sat=new Uint32Array((sw+1)*(sh+1)),stride=sw+1;
+ for(let y=0;y<sh;y++){let sum=0;for(let z=0;z<sw;z++){const a=data[(y*sw+z)*4+3];px[z]+=a;py[y]+=a;sum+=a>0?1:0;sat[(y+1)*stride+z+1]=sat[y*stride+z+1]+sum}}
+ return {sw,sh,px,py,sat};
+}
+function estimateAxis(proj,original){
+ const len=proj.length,mean=proj.reduce((a,b)=>a+b,0)/len;if(!mean)return 1;
+ const max=Math.max(...proj);let best=1,scoreBest=-Infinity;
+ for(let n=1;n<=Math.min(40,Math.floor(original/8));n++){
+  if(original%n!==0)continue;
+  const step=len/n;if(step<4)continue;
+  const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Float64Array(bins);let boundary=0,low=0,nonempty=0;
+  for(let i=0;i<len;i++){const p=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[p]+=proj[i];counts[p]++}
+  for(let p=0;p<bins;p++)phase[p]/=counts[p]||1;
+  const peak=Math.max(...phase),avg=phase.reduce((a,b)=>a+b,0)/bins;
+  const phaseVar=phase.reduce((a,b)=>a+(b-avg)**2,0)/bins;
+  const varAll=proj.reduce((a,b)=>a+(b-mean)**2,0)/len;
+  let corr=0,den=0,lag=Math.round(step);
+  for(let i=0;i+lag<len;i++){corr+=(proj[i]-mean)*(proj[i+lag]-mean);den+=((proj[i]-mean)**2+(proj[i+lag]-mean)**2)/2}
+  for(let j=1;j<n;j++){const k=Math.round(j*step);let v=Infinity;for(let d=-1;d<=1;d++)v=Math.min(v,proj[clamp(k+d,0,len-1)]);boundary+=v/mean;if(v<mean*.25)low++}
+  for(let j=0;j<n;j++){let mass=0;for(let i=Math.floor(j*step);i<Math.floor((j+1)*step);i++)mass+=proj[i];if(mass>mean*step*.025)nonempty++}
+  // Favor repeated phases with clear boundaries; do not reward empty subdivisions.
+  const edge=n>1?boundary/(n-1):1,clear=n>1?low/(n-1):0;
+  const phases=peak>0?(phase[0]+phase[bins-1])/(2*peak):1;
+  const coherence=varAll?phaseVar/varAll:0;
+  let score=1.5*coherence+.75*(den?corr/den:0)+.65*clear-.9*edge-.5*phases-.9*(1-nonempty/n)+.08*Math.log(n);
+  if(n===1)score-=1.6;if(original/n%4===0)score+=.12;
+  if(score>scoreBest){scoreBest=score;best=n}
+ }
+ return best;
+}
+function occupancy(s,c,r,i){
+ const x=i%c,y=Math.floor(i/c),x0=Math.round(x*s.sw/c),x1=Math.round((x+1)*s.sw/c),y0=Math.round(y*s.sh/r),y1=Math.round((y+1)*s.sh/r),stride=s.sw+1,a=s.sat;
+ return a[y1*stride+x1]-a[y0*stride+x1]-a[y1*stride+x0]+a[y0*stride+x0];
+}
+function valid(m,w,h){return m&&Number.isInteger(m.cols)&&Number.isInteger(m.rows)&&Number.isInteger(m.frames)&&m.cols>=1&&m.rows>=1&&m.cols<=40&&m.rows<=40&&w%m.cols===0&&h%m.rows===0&&m.frames>=1&&m.frames<=m.cols*m.rows}
+function detectRows(s,w,h,cols){
+ const p=s.py,len=p.length,mean=p.reduce((a,b)=>a+b,0)/len;
+ if(!mean)return 1;
+ const variance=p.reduce((a,b)=>a+(b-mean)**2,0)/len;
+ const cw=w/cols;let best=1,bestScore=-Infinity;
+ for(let r=1;r<=Math.min(8,Math.floor(h/8));r++){
+  if(h%r!==0)continue;
+  const step=len/r,cellH=h/r;
+  const aspect=Math.log(cellH/cw);
+  const aspectPenalty=.13*Math.max(0,Math.abs(aspect)-.45)**2;
+  let score=-aspectPenalty;
+  if(r===1){score+=.36;}
+  else{
+   let seams=0,clear=0;
+   for(let j=1;j<r;j++){const k=Math.round(j*step);const a=p[clamp(k-1,0,len-1)],b=p[clamp(k,0,len-1)];const v=(a+b)/2/mean;seams+=v;clear+=v<.2?1:0;}
+   seams/=r-1;clear/=r-1;
+   const bins=Math.min(32,Math.max(4,Math.floor(step))),phase=new Float64Array(bins),counts=new Uint32Array(bins);
+   for(let i=0;i<len;i++){const z=Math.min(bins-1,Math.floor(((i+.5)/step%1)*bins));phase[z]+=p[i];counts[z]++}
+   for(let i=0;i<bins;i++)phase[i]/=counts[i]||1;
+   const phaseMean=phase.reduce((a,b)=>a+b,0)/bins,phaseVar=phase.reduce((a,b)=>a+(b-phaseMean)**2,0)/bins;
+   let corr=0,den=0,lag=Math.round(step);
+   for(let i=0;i+lag<len;i++){corr+=(p[i]-mean)*(p[i+lag]-mean);den+=((p[i]-mean)**2+(p[i+lag]-mean)**2)/2}
+   let occupiedRows=0,emptyInside=0,lastOccupied=-1;
+   for(let j=0;j<r;j++){let mass=0;for(let i=0;i<cols;i++)mass+=occupancy(s,cols,r,j*cols+i);if(mass>0){occupiedRows++;lastOccupied=j}}
+   for(let i=0;i<(lastOccupied+1)*cols;i++)if(!occupancy(s,cols,r,i))emptyInside++;
+   const partialPenalty=lastOccupied>0?Math.max(0,emptyInside-(cols-1))/(cols*r):0;
+   score+=.65*clear-.55*Math.min(2,seams)+.85*(variance?phaseVar/variance:0)+.5*(den?corr/den:0)-.6*(1-occupiedRows/r)-.45*partialPenalty-.06*Math.log(r);
+   if(cellH%2===0)score+=.08;
+  }
+  if(score>bestScore){bestScore=score;best=r}
+ }
+ return best;
+}
+function detect(f,img){
+ const w=img.naturalWidth,h=img.naturalHeight;const s=sample(img);
+ const defaultCols=w%8===0?8:estimateAxis(s.px,w);
+ let [cols,rows]=verified[f]||[defaultCols,detectRows(s,w,h,defaultCols)],frames=cols*rows;
+ // Preserve internal transparent frames; remove only empty trailing cells.
+ while(frames>1&&!occupancy(s,cols,rows,frames-1))frames--;
+ let m={cols,rows,frames,fps:DEFAULT_FPS,source:verified[f]?"Grade de referência":"Grade estimada automaticamente (ajustável)"};
+ if(valid(saved[f],w,h))m={...saved[f],fps:integer(saved[f].fps,DEFAULT_FPS,1,60),source:"Ajuste salvo"};
+ cache.set(f,m);return m;
+}
+function getMeta(f,img){return cache.get(f)||detect(f,img)}
+function draw(canvas,img,m,i,scale="fit"){
+ const ctx=canvas.getContext("2d"),w=img.naturalWidth/m.cols,h=img.naturalHeight/m.rows,W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;
+ const factor=scale==="fit"?Math.min(W/w,H/h)*.9:Number(scale);
+ const dw=w*factor,dh=h*factor;
+ ctx.drawImage(img,(i%m.cols)*w,Math.floor(i/m.cols)*h,w,h,Math.round((W-dw)/2),Math.round((H-dh)/2),dw,dh);
+}
+const images=new Map();function load(f){if(!images.has(f))images.set(f,new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>{try{resolve({img,m:getMeta(f,img)})}catch(e){reject(e)}};img.onerror=reject;img.src='../vfx-2.0/'+f}));return images.get(f)}const list=document.querySelector('#list'),classes=[...new Set(rows.map(r=>r.cls))];for(const c of classes)document.querySelector('#class').add(new Option(c,c));let active=new Map(),observer=new IntersectionObserver(es=>{for(const e of es){let a=e.target._demo;if(e.isIntersecting){active.set(e.target,a);if(!a.loaded){a.loaded=true;Promise.allSettled(a.r.fx.map(f=>load(f+'.png'))).then(v=>{a.assets=v.map(x=>x.status==='fulfilled'?x.value:null);if(a.assets.some(x=>!x))a.status.textContent='Algum PNG indisponível';})}}else active.delete(e.target)}},{rootMargin:'100px'});const support=r=>isNaN(+r.area),component=r=>true;function render(){observer.disconnect();active.clear();list.replaceChildren();let q=document.querySelector('#search').value.toLowerCase(),c=document.querySelector('#class').value,f=document.querySelector('#filter').value;let selected=rows.filter(r=>(!c||r.cls===c)&&(!f||f==='component'&&component(r)||f==='support'&&support(r))&&JSON.stringify(r).toLowerCase().includes(q));document.querySelector('#count').textContent=selected.length+' / 70';for(const cl of classes){let rr=selected.filter(r=>r.cls===cl);if(!rr.length)continue;let sec=document.createElement('section');sec.innerHTML='<h2>'+cl+'</h2><div class="grid"></div>';list.append(sec);for(const r of rr){let el=document.createElement('article');let area=support(r)?(r.area==='T'?'Todos os heróis vivos + torre':'Todos os heróis vivos') :r.area+'% da arena';el.innerHTML='<span class="tag">Grau '+['I','II','III','IV','V'][r.rank-1]+'</span><span class="tag">Skill Componentizada</span><h3>'+r.name+'</h3><p>'+r.desc+'.</p><div class="sprites">'+r.fx.map(f=>'<div class="sprite"><canvas width="160" height="100"></canvas><a href="../vfx-2.0/'+f+'.png" target="_blank" rel="noopener">'+f+'.png</a></div>').join('')+'</div><p><small>Simulação em campo · área dourada = região efetiva</small></p><canvas class="arena" width="480" height="270"></canvas><div class="controls"><button class="play">Reproduzir</button><button class="pause">Pausar</button><small class="status">Prévia</small></div><dl><dt>Alcance</dt><dd>'+area+'</dd><dt>Duração</dt><dd>'+r.duration+' s (inclui janela visual para efeitos instantâneos)</dd><dt>Regras</dt><dd>'+r.rules+'</dd><dt>Ativação</dt><dd>'+(r.name==="Guardian's Oath"?'Selecionar herói prioritário':support(r)||r.area==='100'?'Global, sem alvo regional':'Selecionar região válida')+'</dd><dt>Energia</dt><dd>'+[1,1,2,3,3][r.rank-1]+' (proposta)</dd></dl>';sec.lastChild.append(el);let a={r,el,can:el.querySelector('.arena'),sprites:[...el.querySelectorAll('.sprite canvas')],status:el.querySelector('.status'),assets:[],start:performance.now(),paused:false};el._demo=a;el.querySelector('.play').onclick=()=>{a.start=performance.now();a.paused=false};el.querySelector('.pause').onclick=()=>{a.paused=true};observer.observe(el)}}}function sprite(ctx,a,t,x,y,w,h){if(!a)return;let {img,m}=a,fw=img.width/m.cols,fh=img.height/m.rows,i=Math.floor(Math.max(0,t)*12)%m.frames,k=Math.min(w/fw,h/fh);ctx.drawImage(img,i%m.cols*fw,Math.floor(i/m.cols)*fh,fw,fh,x-fw*k/2,y-fh*k/2,fw*k,fh*k)}function tick(now){for(const a of active.values()){if(a.paused)continue;let r=a.r,t=((now-a.start)/1000)%(r.duration+1.5),ctx=a.can.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#16191b';ctx.fillRect(0,0,480,270);let heroes=[[190,125],[260,175],[310,85]],p=support(r)?100:+r.area,w=480*Math.sqrt(p/100),h=270*Math.sqrt(p/100),x=(480-w)/2,y=(270-h)/2;ctx.fillStyle='#c9a45b22';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#c9a45b';ctx.strokeRect(x,y,w,h);for(let i=0;i<60;i++){let ex=12+(i*73)%456,ey=12+(i*47)%246;ctx.fillStyle='#a65b52';ctx.fillRect(ex,ey,5,5)}ctx.fillStyle='#aaa49a';ctx.fillRect(230,125,20,20);for(const [hx,hy] of heroes){ctx.fillStyle='#6ea6c9';ctx.fillRect(hx-4,hy-4,8,8)}if(t<r.duration){let pts=support(r)?(r.area==='T'?[...heroes,[240,135]]:heroes):Array.from({length:Math.ceil(p/10)},(_,i)=>[x+w*(.12+.76*((i*37%101)/100)),y+h*(.12+.76*((i*61%101)/100))]);if(r.name==='Heaven\'s Wrath'||r.name==='Ancient Awakening'||r.name==='Soul Harvest'||r.name==='Wild Growth')pts=[...pts,...heroes];pts.forEach(([px,py],i)=>{if(t<i*.045)return;let z=t-i*.045;for(let j=0;j<a.assets.length;j++)sprite(ctx,a.assets[j],z,px,py,support(r)?65:100,support(r)?65:100)});}ctx.fillStyle='#e8e2d2';ctx.font='12px system-ui';ctx.fillText('■ Torre   • Heróis (azul)   • Inimigos (vermelho)',10,260);a.status.textContent=t<r.duration?t.toFixed(1)+' / '+r.duration+' s':'Intervalo';a.sprites.forEach((c,i)=>{let z=c.getContext('2d');z.clearRect(0,0,160,100);z.imageSmoothingEnabled=false;sprite(z,a.assets[i],now/1000,80,50,150,95)})}requestAnimationFrame(tick)}for(const id of ['search','class','filter'])document.querySelector('#'+id).addEventListener('input',render);render();requestAnimationFrame(tick);</script></body></html>
