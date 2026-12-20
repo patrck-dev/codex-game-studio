@@ -1,5 +1,8 @@
 # Ashen Souls — Design técnico da expansão
 
+**Aceite visual — 19/12/2026:** [Field Skills Lab](https://codex-game-studio.vercel.app/ashen-souls/field-skills/) aprovado pelo desenvolvedor. [Catálogo técnico consolidado](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/thematic-card-field-skills.md) substitui propostas anteriores de conteúdo visual. 70 cartas atuais; cinco por classe não é exigência futura. Balanceamento, IDs/desbloqueios, integração e testes Godot pendentes; nenhum avanço operacional ou migração autorizado por este aceite.
+
+
 **Ashen Souls V2 · Documento técnico canônico** · Atualização de 19/12/2026. Direção conceitual consolidada; implementação incremental no novo projeto Godot. Este documento substitui as propostas incompatíveis da V1, mas não migra código ou saves. Valores ilustrativos não são balanceamento final.
 
 **Documentos V2:** [GDD visual](gdd.html) · [Plano operacional](https://github.com/patrck-dev/ashen-souls-v2/blob/main/docs/development-plan.md) · [Protótipo das telas](screens.html) · [Experiência guiada](guided-experience.html). **Runtime:** https://github.com/patrck-dev/ashen-souls-v2 . A V1 permanece preservada.
@@ -92,7 +95,7 @@ Card Selection ocorre nas transições entre ondas: três opções, escolher uma
 
 ## 5. Collection e progressão das cartas
 
-Elenco: Alchemist, Archer, Assassin, Barbarian, Bard, Cleric, Druid, Fire Mage, Guardian, Knight, Lancer, Mage, Necromancer, Paladin. Todos disponíveis desde o início. Exatamente cinco cartas temáticas por classe, 70 no total, 14 iniciais (Card I), 56 conquistáveis. Ordem fixa I→II→III→IV→V, sem packs, duplicatas ou Deck Builder. Cartas contextuais de herói são 14 definições separadas, não ocupam os cinco espaços colecionáveis.
+Elenco: Alchemist, Archer, Assassin, Barbarian, Bard, Cleric, Druid, Fire Mage, Guardian, Knight, Lancer, Mage, Necromancer, Paladin. Todos disponíveis desde o início. Catálogo atual de cinco cartas temáticas por classe, 70 no total (quantidade igual por classe não é requisito futuro), 14 iniciais (Card I), 56 conquistáveis. Ordem fixa I→II→III→IV→V, sem packs, duplicatas ou Deck Builder. Cartas contextuais de herói são 14 definições separadas, não ocupam os cinco espaços colecionáveis.
 
 Potencial crescente de impacto/utilidade; não tornar cartas iniciais obsoletas. Custos geralmente crescentes, exemplos I 1, II 1–2, III 2, IV 2–3, V 3–5; números ilustrativos. Preservar eficiência situacional das cartas baratas. Catálogo de nomes, efeitos, custos, alvos e duração pendente. Não confundir progressão de cartas com superioridade de classes. Filtrar ofertas impossíveis de pagar pela capacidade efetiva, considerando exceções legítimas de relíquias; saldo momentâneo não é filtro obrigatório.
 
